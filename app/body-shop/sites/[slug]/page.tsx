@@ -3,8 +3,7 @@ import { notFound } from 'next/navigation';
 import { requireUser } from '@/lib/auth';
 import { sql } from '@/lib/db';
 import TopBar from '@/components/TopBar';
-import { getSite, siteChanged, canPublish, ASSET_MANIFEST, type BsPage } from '@/lib/bodyshop';
-import SiteTools from './SiteTools';
+import { getSite, siteChanged, type BsPage } from '@/lib/bodyshop';
 
 export const dynamic = 'force-dynamic';
 
@@ -24,34 +23,29 @@ export default async function SitePage({ params }: { params: Promise<{ slug: str
     select id, path, title, published_at, published_by, status,
       (edits <> live_edits or meta <> live_meta or status = 'draft') as changed, jsonb_array_length(edits)::int as n
     from bs_pages where site_id = ${site.id} order by path`;
-  const redirects = await sql<{ id: number; from_path: string; to_path: string; note: string | null; created_by: string | null }[]>`
-    select id, from_path, to_path, note, created_by from bs_redirects where site_id = ${site.id} order by from_path`;
-  const requests = await sql<{ id: number; user_name: string; note: string | null; created_at: string; page_title: string | null }[]>`
-    select r.id, r.user_name, r.note, r.created_at, p.title as page_title from bs_requests r left join bs_pages p on p.id = r.page_id
-    where r.site_id = ${site.id} and r.resolved_at is null order by r.created_at desc`;
-  const others = await sql<{ slug: string; name: string }[]>`select slug, name from bs_sites where id <> ${site.id} order by name`;
-  const publisher = await canPublish(user);
   const waiting = pages.filter((p) => p.changed).length + (siteChanged(site) ? 1 : 0);
 
   return (
     <>
-      <TopBar user={user} on="bs-sites" />
+      <TopBar user={user} on="bs-sites" bs={{ site: site.slug, sub: 'pages' }} />
       <main className="wrap">
         <div className="head">
           <div>
-            <div className="eyebrow"><Link href="/body-shop/sites">Sites</Link></div>
-            <h1 className="title">{site.name}</h1>
-            <p className="sub">{site.city} · {site.domains[0]} · {pages.length} pages</p>
+            <div className="eyebrow"><Link href="/body-shop/sites">Sites</Link> · {site.name}</div>
+            <h1 className="title">Pages</h1>
+            <p className="sub">{site.city} · {site.domains[0]} · {pages.length} pages. Click a page to edit its content.</p>
           </div>
           <div className="row">
             <a className="btn" href={`/s/${site.slug}/`} target="_blank" rel="noreferrer">View live site ↗</a>
           </div>
         </div>
 
-        <SiteTools slug={site.slug} edits={site.edits} liveEdits={site.live_edits} domains={site.domains} waiting={waiting} redirects={redirects}
-          canPublish={publisher} publishAt={site.publish_at ? new Date(site.publish_at).toISOString() : null} publishBy={site.publish_by} requests={JSON.parse(JSON.stringify(requests))}
-          announce={site.announce} liveAnnounce={site.live_announce} others={others}
-          isAdmin={user.role === 'admin'} files={(ASSET_MANIFEST as Record<string, { path: string; size: number }[]>)[site.slug] ?? []} assetBase={site.asset_base} />
+        {waiting > 0 && (
+          <div className="bs-waiting">
+            <span>{waiting} {waiting === 1 ? 'change is' : 'changes are'} waiting to be published.</span>
+            <Link className="btn sm dark" href={`/body-shop/sites/${site.slug}/settings`}>Publish in Settings</Link>
+          </div>
+        )}
 
         {GROUPS.map(([label, test]) => {
           const list = pages.filter((p) => test(p.path));

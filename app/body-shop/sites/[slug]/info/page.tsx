@@ -13,11 +13,11 @@ export default async function SiteInfoPage({ params }: { params: Promise<{ slug:
   if (!site) notFound();
   return (
     <>
-      <TopBar user={user} on="bs-sites" />
+      <TopBar user={user} on="bs-sites" bs={{ site: site.slug, sub: 'settings' }} />
       <main className="wrap" style={{ maxWidth: 980 }}>
         <div className="head">
           <div>
-            <div className="eyebrow"><Link href="/body-shop/sites">Sites</Link> · <Link href={`/body-shop/sites/${site.slug}`}>{site.name}</Link></div>
+            <div className="eyebrow"><Link href="/body-shop/sites">Sites</Link> · <Link href={`/body-shop/sites/${site.slug}/settings`}>{site.name} settings</Link></div>
             <h1 className="title">Site info</h1>
             <p className="sub">The shop’s details in one place. A change here updates every page that shows it: header, footer, contact blocks, hours lists and the business details Google reads.</p>
           </div>
