@@ -179,6 +179,27 @@ create table if not exists bs_leads (
   sent_at     timestamptz
 );
 create index if not exists bs_leads_idx on bs_leads(site_id, created_at desc);
+-- Leads brought over from an old WordPress site (Gravity Forms): which entry each came from, so a
+-- second import skips it, and the original export files, downloadable by signed-in staff only.
+alter table bs_leads add column if not exists source_ref text;
+create unique index if not exists bs_leads_source_ref on bs_leads(site_id, source_ref) where source_ref is not null;
+create table if not exists bs_lead_exports (
+  id          serial primary key,
+  site_id     int not null references bs_sites(id) on delete cascade,
+  filename    text not null,
+  form_title  text,
+  csv         text not null,
+  rows        int not null default 0,
+  created_by  text,
+  created_at  timestamptz not null default now()
+);
+-- Short-lived tokens that let an old WordPress admin page hand its export to the studio.
+create table if not exists bs_import_tokens (
+  token       text primary key,
+  site_id     int not null references bs_sites(id) on delete cascade,
+  created_by  text,
+  expires_at  timestamptz not null
+);
 -- Share links for unpublished changes: anyone with the link sees the draft, until it expires.
 create table if not exists bs_previews (
   token       text primary key,

@@ -28,9 +28,10 @@ export default function LeadList({ rows }: { rows: Row[] }) {
               </div>
               <span className="row" style={{ gap: 6, flexWrap: 'nowrap' }}>
                 {r.test && <span className="chip">Test</span>}
+                {r.status === 'imported' ? <span className="chip">From WordPress</span> : (
                 <span className={'chip ' + (r.status === 'sent' ? 'ok' : r.status === 'failed' ? 'bad' : 'warn')}>
                   {r.status === 'sent' ? 'Forwarded' : r.status === 'failed' ? 'Not forwarded' : 'Sending'}
-                </span>
+                </span>)}
               </span>
             </div>
             {open === r.id && (
@@ -41,6 +42,7 @@ export default function LeadList({ rows }: { rows: Row[] }) {
                     {p.damage.photos.map((u) => <a key={u} href={u} target="_blank" rel="noreferrer"><img src={u} alt="" style={{ width: 96, height: 72, objectFit: 'cover', borderRadius: 8 }} /></a>)}
                   </div>
                 )}
+                {r.status !== 'imported' && <>
                 <div className="bs-change-by">Forwarding: {r.response ?? 'not tried yet'} · {r.attempts} {r.attempts === 1 ? 'try' : 'tries'}</div>
                 <div className="row">
                   <button className="btn sm" disabled={busy === r.id} onClick={async () => {
@@ -48,6 +50,7 @@ export default function LeadList({ rows }: { rows: Row[] }) {
                     try { await api('/api/body-shop/leads', { action: 'resend', id: r.id }); router.refresh(); } finally { setBusy(null); }
                   }}>{busy === r.id ? 'Sending…' : r.status === 'failed' ? 'Resend' : 'Send again'}</button>
                 </div>
+                </>}
               </div>
             )}
           </div>
