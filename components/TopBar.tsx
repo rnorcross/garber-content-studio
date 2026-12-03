@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { SessionUser } from '@/lib/auth';
+import { sql } from '@/lib/db';
 
 export type Section =
   | 'library' | 'dealerships' | 'new' | 'media' | 'templates' | 'team' | 'account'
@@ -27,8 +28,17 @@ function Icon({ d }: { d: string }) {
   );
 }
 
+/** Body shop: which shop and which part of it (Pages or Settings) is open, for the nested menu. */
+export type BsNav = { site?: string; sub?: 'pages' | 'settings' };
+
 /** The app's left-hand navigation (kept under its old name so every page keeps working). */
-export default function TopBar({ user, on }: { user: SessionUser; on?: Section }) {
+export default async function TopBar({ user, on, bs }: { user: SessionUser; on?: Section; bs?: BsNav }) {
+  // Under Body Shop › Sites: every shop, and under the open one (or the only one) its Pages and Settings.
+  let shops: { slug: string; name: string }[] = [];
+  if (on === 'bs-sites') {
+    try { shops = await sql<{ slug: string; name: string }[]>`select slug, name from bs_sites order by name`; } catch {}
+  }
+  const openShop = bs?.site ?? (shops.length === 1 ? shops[0].slug : undefined);
   const groups: { label: string; items: [Section, string, string][] }[] = [
     {
       label: 'Body Shop Websites',
@@ -72,12 +82,39 @@ export default function TopBar({ user, on }: { user: SessionUser; on?: Section }
           {groups.map((g) => (
             <div key={g.label} className="side-group">
               <div className="side-label">{g.label}</div>
-              {g.items.map(([id, href, label]) => (
-                <Link key={id} href={href} className={'side-link' + (on === id ? ' on' : '')} aria-current={on === id ? 'page' : undefined}>
-                  <Icon d={I[id]} />
-                  <span>{label}</span>
-                </Link>
-              ))}
+              {g.items.map(([id, href, label]) => {
+                // "Sites" is only the highlighted pill on the list of sites itself; inside a shop the shop's row is.
+                const here = on === id && !(id === 'bs-sites' && bs?.site);
+                return (
+                  <div key={id}>
+                    <Link href={href} className={'side-link' + (here ? ' on' : on === id ? ' open' : '')} aria-current={here ? 'page' : undefined}>
+                      <Icon d={I[id]} />
+                      <span>{label}</span>
+                    </Link>
+                    {id === 'bs-sites' && shops.length > 0 && (
+                      <div className="side-sub">
+                        {shops.map((sh) => {
+                          const open = openShop === sh.slug;
+                          return (
+                            <div key={sh.slug}>
+                              <Link href={`/body-shop/sites/${sh.slug}`} className={'side-sub-link side-shop' + (open ? ' open' : '')}>
+                                <span className="side-caret">{open ? '▾' : '▸'}</span>
+                                <span className="side-sub-text">{sh.name.replace(/^Garber Collision Center of /, '')}</span>
+                              </Link>
+                              {open && (
+                                <div className="side-sub2">
+                                  <Link href={`/body-shop/sites/${sh.slug}`} className={'side-sub-link' + (bs?.site === sh.slug && bs.sub === 'pages' ? ' on' : '')}>Pages</Link>
+                                  <Link href={`/body-shop/sites/${sh.slug}/settings`} className={'side-sub-link' + (bs?.site === sh.slug && bs.sub === 'settings' ? ' on' : '')}>Settings</Link>
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           ))}
         </nav>

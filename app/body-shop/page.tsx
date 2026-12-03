@@ -58,7 +58,7 @@ export default async function BodyShopOverview() {
             <div className="section-title">Waiting on someone</div>
             <div className="card" style={{ marginBottom: 18 }}>
               {requests.map((r) => (
-                <Link key={`r${r.id}`} href={r.page_id ? `/body-shop/sites/${r.slug}/p/${r.page_id}` : `/body-shop/sites/${r.slug}`} className="bs-row">
+                <Link key={`r${r.id}`} href={r.page_id ? `/body-shop/sites/${r.slug}/p/${r.page_id}` : `/body-shop/sites/${r.slug}/settings`} className="bs-row">
                   <div>
                     <div className="bs-row-title">{r.user_name} asked to publish {r.title ? `“${r.title}”` : 'the site'}</div>
                     <div className="bs-row-sub">{r.site}{r.note ? ` · “${r.note}”` : ''}</div>
@@ -67,7 +67,7 @@ export default async function BodyShopOverview() {
                 </Link>
               ))}
               {scheduled.map((s) => (
-                <Link key={`s${s.id}`} href={`/body-shop/sites/${s.slug}`} className="bs-row">
+                <Link key={`s${s.id}`} href={`/body-shop/sites/${s.slug}/settings`} className="bs-row">
                   <div>
                     <div className="bs-row-title">{s.name} publishes {new Date(s.publish_at!).toLocaleString('en-US', { timeZone: 'America/Detroit', dateStyle: 'medium', timeStyle: 'short' })}</div>
                     <div className="bs-row-sub">Scheduled{s.publish_by ? ` by ${s.publish_by}` : ''}</div>
