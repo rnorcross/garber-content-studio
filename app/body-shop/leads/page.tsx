@@ -53,7 +53,7 @@ export default async function Leads({ searchParams }: { searchParams: Promise<Q>
         <div className="eyebrow">Body Shop Websites</div>
         <h1 className="title">Leads</h1>
         <p className="sub" style={{ maxWidth: 760 }}>
-          Estimate requests and contact messages from the body shop sites, saved here and forwarded to <code>{LEADS_URL()}</code>.
+          Leads forwarded to {LEADS_URL()}.
         </p>
 
         <LeadFilters params={params} sites={sites} />
