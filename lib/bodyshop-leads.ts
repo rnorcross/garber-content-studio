@@ -120,8 +120,8 @@ export async function savePhoto(slug: string, file: File) {
 
 /** Sends a stored lead to the functions app and records the result. */
 export async function forwardLead(id: number) {
-  const [row] = await sql<{ payload: Lead; attempts: number }[]>`select payload, attempts from bs_leads where id = ${id}`;
-  if (!row) return false;
+  const [row] = await sql<{ payload: Lead; attempts: number }[]>`select payload, attempts from bs_leads where id = ${id} and status <> 'imported'`;
+  if (!row) return false; // old WordPress entries are kept, never forwarded
   let ok = false, response = '';
   try {
     const r = await fetch(LEADS_URL(), {
