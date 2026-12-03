@@ -11,7 +11,7 @@ export default function LeadList({ rows }: { rows: Row[] }) {
   const router = useRouter();
   const [open, setOpen] = useState<number | null>(null);
   const [busy, setBusy] = useState<number | null>(null);
-  if (!rows.length) return <div className="card card-pad"><p className="sub">No leads yet. Submit the estimate or contact form on a site to test it.</p></div>;
+  if (!rows.length) return <div className="card card-pad"><p className="sub">No leads here. Try another type or source, or clear the search.</p></div>;
   return (
     <div className="card">
       {rows.map((r) => {
