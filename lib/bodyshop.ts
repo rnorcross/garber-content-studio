@@ -165,6 +165,20 @@ alter table users add column if not exists bs_publish boolean not null default f
 -- Media uploaded for a body shop site, and where a site's own images/video live once moved to Blob.
 alter table media add column if not exists bs_site_id int references bs_sites(id) on delete set null;
 alter table bs_sites add column if not exists asset_base text;
+-- Every form submission from a body shop site, kept even if forwarding to the functions app fails.
+create table if not exists bs_leads (
+  id          serial primary key,
+  site_id     int not null references bs_sites(id) on delete cascade,
+  kind        text not null,                    -- estimate | contact
+  test        boolean not null default false,   -- sent from the studio preview or a share link
+  payload     jsonb not null,
+  status      text not null default 'pending',  -- pending | sent | failed | spam
+  response    text,
+  attempts    int not null default 0,
+  created_at  timestamptz not null default now(),
+  sent_at     timestamptz
+);
+create index if not exists bs_leads_idx on bs_leads(site_id, created_at desc);
 -- Share links for unpublished changes: anyone with the link sees the draft, until it expires.
 create table if not exists bs_previews (
   token       text primary key,
@@ -264,6 +278,51 @@ else{el.setAttribute('href',e.to);if(e.newTab===true){el.setAttribute('target','
 m.push(e.id);el.setAttribute('data-ws',m.join(' '));if(e.kind==='move')break}}
 if(L){var as=root.querySelectorAll('a[href^="/"]');for(var k=0;k<as.length;k++){var h=as[k].getAttribute('href');if(!/^\\/(\\/|s\\/|sites\\/|preview\\/)/.test(h))as[k].setAttribute('href',L+h)}}};
 if(document.readyState!=='loading')window.__wsApply(document.getElementById('app'));else document.addEventListener('DOMContentLoaded',function(){window.__wsApply(document.getElementById('app'))});})();`;
+
+/** The estimate and contact forms' finish lines, and what they become (see renderPage step 1b). */
+const ESTIMATE_EXTRA = `{ appt: (s.mode === 'call' || !dayObj ? '' : dayObj.long + ' at ' + s.time), kindName: kindName, zoneNames: zoneNames }`;
+const FORM_HOOKS: [string, string][] = [
+  [`window.location.assign('/request-estimate/confirmation/');`,
+    `return void window.__wsLeadGo('estimate', s, ${ESTIMATE_EXTRA}, '/request-estimate/confirmation/');`],
+  [`this.set({ step: n, reached: Math.max(s.reached, n) });`,
+    `if (n === 5 && window.__wsLead) { window.__wsLead('estimate', s, ${ESTIMATE_EXTRA}).then(() => this.set({ step: n, reached: Math.max(s.reached, n) }), function () {}); return; } this.set({ step: n, reached: Math.max(s.reached, n) });`],
+  [`window.location.assign('/contact-us/confirmation/');`,
+    `return void window.__wsLeadGo('contact', f, {}, '/contact-us/confirmation/');`],
+  [`this.setState({ sent: true });`,
+    `if (window.__wsLead) { window.__wsLead('contact', f, {}).then(() => this.setState({ sent: true }), function () {}); return; } this.setState({ sent: true });`],
+];
+
+/**
+ * Sends a form's lead to the site's /ws-lead (window.__WSLEAD), with estimate photos shrunk to
+ * 1600px JPEGs first. Shows "Sending…" while it works and, if it fails, a message with the shop's
+ * phone number; the promise rejects so the form stays put. Also remembers first-touch UTM/click ids.
+ */
+const LEAD_JS = `(function(){
+var T='ws-touch';try{var q=new URLSearchParams(location.search),t={};['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','fbclid','msclkid'].forEach(function(k){if(q.get(k))t[k]=q.get(k)});
+ if(Object.keys(t).length&&!sessionStorage.getItem(T)){t.landing=location.href;t.referrer=document.referrer;sessionStorage.setItem(T,JSON.stringify(t))}}catch(e){}
+function box(html,close){var d=document.getElementById('ws-lead-box');if(!html){if(d)d.remove();return}
+ if(!d){d=document.createElement('div');d.id='ws-lead-box';d.setAttribute('role','alertdialog');d.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(0,20,60,.55);display:flex;align-items:center;justify-content:center;padding:20px;font:500 16px/1.45 Roboto,Arial,sans-serif';document.body.appendChild(d)}
+ d.innerHTML='<div style="background:#fff;color:#101828;border-radius:16px;padding:26px 28px;max-width:380px;text-align:center;box-shadow:0 12px 48px rgba(0,0,0,.3)">'+html+(close?'<div style="margin-top:16px"><button type="button" style="border:0;border-radius:999px;background:#1273e6;color:#fff;font:600 15px Roboto,Arial,sans-serif;padding:11px 22px;cursor:pointer">OK</button></div>':'')+'</div>';
+ if(close)d.querySelector('button').onclick=function(){box('')}}
+function shrink(url){return fetch(url).then(function(r){return r.blob()}).then(function(b){
+ if(!/^image\\//.test(b.type)||!window.createImageBitmap)return b;
+ return createImageBitmap(b).then(function(bm){var k=Math.min(1,1600/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+  return new Promise(function(res){c.toBlob(function(o){res(o||b)},'image/jpeg',0.8)})}).catch(function(){return b})})}
+function val(f,n){var e=f&&f.elements&&f.elements[n];return e?String(e.value||''):''}
+window.__wsLead=function(type,src,extra){
+ var data={},photos=[];
+ if(type==='contact'){['given-name','family-name','email','tel','message'].forEach(function(n){data[n]=val(src,n)});data.hp=val(src,'company')}
+ else{for(var k in src)if(k!=='photos'&&typeof src[k]!=='function')data[k]=src[k];photos=(src.photos||[]).slice(0,8)}
+ var touch={};try{touch=JSON.parse(sessionStorage.getItem(T)||'{}')}catch(e){}
+ box('<div style="font-weight:700;font-size:18px">Sending…</div><div style="color:#4a5565;margin-top:6px">'+(photos.length?'Uploading your photos. This can take a few seconds.':'One moment.')+'</div>');
+ return Promise.all(photos.map(function(p){return shrink(p.url).catch(function(){return null})})).then(function(blobs){
+  var fd=new FormData();fd.append('lead',JSON.stringify({type:type,data:data,extra:extra||{},page:location.href,tracking:touch,hp:data.hp||''}));
+  blobs.forEach(function(b,i){if(b)fd.append('photo',b,'photo-'+(i+1)+'.jpg')});
+  return fetch(window.__WSLEAD,{method:'POST',body:fd})}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||!j.ok)throw new Error(j.error||r.status);box('');return j})})
+ .catch(function(e){var ph=window.__WSPHONE||'',tel=ph.replace(/[^0-9+]/g,'');
+  box('<div style="font-weight:700;font-size:18px">We couldn’t send that</div><div style="color:#4a5565;margin-top:6px">Please try again in a moment'+(ph?', or call us at <a href="tel:'+tel+'" style="color:#1273e6;font-weight:700;white-space:nowrap">'+ph+'</a>':'')+'.</div>',true);throw e})};
+window.__wsLeadGo=function(type,src,extra,path){window.__wsLead(type,src,extra).then(function(){location.assign((window.__WSL||'')+path)},function(){})}
+})();`;
 
 /** The server half of the overlay: the same rules as APPLY_JS, on the parsed page. */
 /**
@@ -368,6 +427,11 @@ export function renderPage(
     html = html.split(e.from).join(e.to);
   }
 
+  // 1b. Connect the estimate and contact forms (not while editing): where they would jump to their
+  //     thank-you page, they first send the lead through LEAD_JS. Exact strings from the forms' code;
+  //     a page without them is unchanged.
+  if (mode !== 'edit') for (const [a, b] of FORM_HOOKS) html = html.split(a).join(b);
+
   // 2. Asset paths: scripts and fonts live under /sites/<slug>/ in this app; images, share images
   //    and video too, unless they've been moved to Blob (asset_base).
   const base = `/sites/${site.slug}`;
@@ -428,6 +492,10 @@ export function renderPage(
     $('body').append(`<script>${EDIT_JS}</script><script>${SELECT_JS}</script>`);
   } else {
     $('head').append('<style>[data-ws-hidden]{display:none!important}</style>');
+    // Where the forms send leads: the shop's own /ws-lead, or the studio's (marked as tests).
+    const leadUrl = lb.startsWith('/preview/') || (!lb && !live) ? `/s/${site.slug}/ws-lead` : `${lb}/ws-lead`;
+    const phone = (live ? site.live_info : site.info)?.phone ?? '';
+    $('head').append(`<script>window.__WSLEAD=${JSON.stringify(leadUrl)};window.__WSPHONE=${JSON.stringify(phone)};${LEAD_JS}</script>`);
     $('head').append(`<script>window.__WSB=${JSON.stringify(media)};window.__WSS=${JSON.stringify(base)};window.__WSL=${JSON.stringify(lb)};window.__WS=${JSON.stringify(overlay).replace(/</g, '\\u003c')};${APPLY_JS}</script>`);
     if (!live) $('head').append('<meta name="robots" content="noindex">');
   }
