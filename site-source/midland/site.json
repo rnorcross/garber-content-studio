@@ -1,0 +1,72 @@
+{
+  "slug": "midland",
+  "name": "Garber Midland Body Shop",
+  "shortName": "Garber Midland Body Shop",
+  "domain": "garbermidlandbodyshop.com",
+  "city": "Midland",
+  "region": "MI",
+  "street": "1832 N Saginaw Rd",
+  "zip": "48640",
+  "phone": "(989) 625-9320",
+  "geo": [
+    43.643187,
+    -84.248598
+  ],
+  "mapUrl": "https://www.google.com/maps/place/?q=place_id:ChIJDy0tsmDVI4gRflgt3YcA0ZA",
+  "gtm": "GTM-TB49RHK",
+  "social": [
+    "https://www.facebook.com/GarberChevroletMidland/",
+    "https://www.instagram.com/garbermidland/",
+    "https://www.tiktok.com/@garbermidland",
+    "https://www.youtube.com/@GarberChevroletMidland",
+    "https://www.linkedin.com/company/garber-chevrolet-midland/"
+  ],
+  "area": [
+    "Midland",
+    "Bay City",
+    "Saginaw",
+    "Auburn"
+  ],
+  "county": "Midland County, Michigan",
+  "brands": [
+    "Acura",
+    "Audi",
+    "Buick",
+    "Cadillac",
+    "Chevrolet",
+    "Chrysler",
+    "Dodge",
+    "Ford",
+    "GMC",
+    "Honda",
+    "Hyundai",
+    "Jeep",
+    "Kia",
+    "Lexus",
+    "Lincoln",
+    "Mazda",
+    "Nissan",
+    "RAM",
+    "Subaru",
+    "Toyota",
+    "Volkswagen",
+    "Volvo"
+  ],
+  "gmBrands": [
+    "Buick",
+    "Chevrolet",
+    "GMC"
+  ],
+  "images": {
+    "logo": "a1d1a0de00000000000000000000a001",
+    "hero": "a1d1a0de00000000000000000000e004"
+  },
+  "heroVideos": [
+    "https://www.garbercareers.com/wp-content/uploads/2019/07/Midland-Body-Floor.mp4",
+    "https://www.garbercareers.com/wp-content/uploads/2019/07/Midland-Body-Staff.mp4"
+  ],
+  "descriptions": {
+    "WP-ReviewsPage": "Read customer reviews of Garber Midland Body Shop, the I-CAR Gold Class certified collision center on N. Saginaw Road in Midland, MI.",
+    "WP-About": "Garber Midland Body Shop is an I-CAR Gold Class certified body shop at 1832 N Saginaw Rd in Midland, MI, backed by over a century of Garber automotive experience."
+  }
+}

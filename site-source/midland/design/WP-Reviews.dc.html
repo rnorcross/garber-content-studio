@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reviews band</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Poppins:wght@300;400;700&amp;family=Roboto:wght@100;300;400;600&amp;family=Work+Sans:wght@300;400;600;800;900&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<section aria-labelledby="reviews-h" style="{{sectionStyle}}">
+  <sc-if value="{{banner}}" hint-placeholder-val="{{banner}}">
+  <img src="/_blob/d579753efdf0005e74b6bf2f7dbae4e0" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
+  </sc-if>
+  <div style="{{innerStyle}}">
+    <h2 id="reviews-h" style="{{headStyle}}">Hear From Customers Just Like You</h2>
+    <sc-if value="{{intro}}" hint-placeholder-val="{{intro}}">
+      <div style="display: flex; flex-direction: column; gap: 14px; text-align: left; font-family: Poppins, sans-serif; font-size: 16px; line-height: 36.8px; font-weight: 300; color: #000000;">
+        <p style="margin: 0;">Garber Midland Body Shop on Saginaw Road is proud to offer Great Lakes Bay Region drivers exceptional customer service when they’re having their vehicle repaired following an accident. Our 4.0-star rating on Google shows we are committed to exceeding your expectations throughout the entire repair process, ensuring you leave our shop satisfied.</p>
+        <p style="margin: 0;">On all of our review platforms, you’ll find our customers repeating certain sentiments again and again. Many of them note how simple our team makes the repair process, with one reviewer highlighting that we made it easy to work with their insurance to get their claim covered. Others mentioned how they found our team understanding and that we made the experience as low stress as possible. Many describe our team as eager to help and get your vehicle back on the road as soon as possible.</p>
+        <p style="margin: 0;">If you’ve had a positive experience with Garber Midland Body Shop, consider leaving us a review online! Whether it was because of how easy we made the repair process or our commitment to high-quality work, we would love to hear your story of how we earned your business.</p>
+      </div>
+    </sc-if>
+    <div class="embedsocial-reviews" data-ref="" style="max-width: 1381px; width: 100%; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; align-items: start;">
+      <sc-for list="{{cols}}" as="col" hint-placeholder-count="4">
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <sc-for list="{{col.cards}}" as="c" hint-placeholder-count="2">
+            <div style="background: #ffffff; border-radius: 10px; padding: 22px 20px 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; font-family: Poppins, sans-serif; text-align: center;">
+              <span aria-hidden="true" style="{{c.avatar}}">{{c.initial}}</span>
+              <span style="font-size: 15px; font-weight: 600; color: #222222;">Google reviewer</span>
+              <span aria-label="5 stars" style="color: #f6bb06; font-size: 18px; letter-spacing: 2px;">★★★★★</span>
+              <span style="{{c.line1}}"></span>
+              <span style="{{c.line2}}"></span>
+              <span style="{{c.line3}}"></span>
+              <span style="display: inline-flex; gap: 6px; align-items: center; font-size: 12px; color: #8a8f98; padding-top: 4px;"><span style="font-family: Roboto, sans-serif; font-weight: 700; color: #4285f4;">G</span>Google review</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display: flex; justify-content: center; gap: 10px;" aria-hidden="true">
+      <span style="width: 12px; height: 12px; border-radius: 999px; background: #0d6eff; box-shadow: 0 0 0 2px #ffffff;"></span>
+      <span style="width: 12px; height: 12px; border-radius: 999px; background: #ffffff;"></span>
+      <span style="width: 12px; height: 12px; border-radius: 999px; background: #ffffff;"></span>
+      <span style="width: 12px; height: 12px; border-radius: 999px; background: #ffffff;"></span>
+      <span style="width: 12px; height: 12px; border-radius: 999px; background: #ffffff;"></span>
+    </div>
+    <p style="margin: 0; text-align: center; font-family: Poppins, sans-serif; font-size: 13px; color: rgba(255,255,255,0.85);">[Live feed: EmbedSocial reviews widget, data-ref (Midland feed not set yet), loaded by embedsocial.com/embedscript/ri.js. Cards shown are a preview.]</p>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"intro":{"editor":"boolean","default":false},"white":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const colors = ['#8e9aa8', '#7b5cc4', '#8d6e63', '#3b8b5a', '#c2185b', '#5c6bc0', '#00897b', '#6d4c41'];
+    const letters = ['P', 'J', 'R', 'M', 'C', 'T', 'S', 'K'];
+    const lens = [[92, 88, 60], [96, 90, 74], [80, 70, 0], [94, 86, 52], [70, 0, 0], [88, 72, 0], [90, 84, 40], [76, 0, 0], [92, 80, 66], [84, 60, 0], [90, 92, 70], [66, 0, 0]];
+    const bar = (w) => w ? 'display: block; height: 9px; width: ' + w + '%; border-radius: 6px; background: #e3e7ee;' : 'display: none;';
+    const cols = [0, 1, 2, 3].map(ci => ({
+      cards: [0, 1, 2].map(ri => {
+        const i = ci * 3 + ri;
+        const l = lens[i % lens.length];
+        return {
+          initial: letters[i % letters.length],
+          avatar: 'width: 56px; height: 56px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-size: 22px; font-weight: 500; font-family: Roboto, sans-serif; background: ' + colors[i % colors.length] + ';',
+          line1: bar(l[0]), line2: bar(l[1]), line3: bar(l[2])
+        };
+      })
+    }));
+    const page = !!this.props.intro || !!this.props.white;
+    return {
+      cols, intro: !!this.props.intro, banner: !page,
+      sectionStyle: page
+        ? 'position: relative; width: 100%; background: #ffffff; padding: ' + (this.props.intro ? '0' : '75px') + ' 24px 100px; box-sizing: border-box;'
+        : 'position: relative; width: 100%; overflow: hidden; background: #1e5bd6; padding: 100px 0 125px; box-sizing: border-box;',
+      innerStyle: page
+        ? 'position: relative; max-width: 1500px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px; padding: 0 10px;'
+        : 'position: relative; display: flex; flex-direction: column; gap: 32px; padding: 0 22px;',
+      headStyle: 'margin: 0; text-align: center; font-family: \'Work Sans\', sans-serif; font-size: 54px; line-height: 48.6px; font-weight: 800; color: ' + (page ? '#1e2c5d' : '#ffffff') + ';'
+    };
+  }
+}
+</script>
+</body>
+</html>
