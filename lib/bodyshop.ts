@@ -345,6 +345,37 @@ window.__wsLead=function(type,src,extra){
 window.__wsLeadGo=function(type,src,extra,path){window.__wsLead(type,src,extra).then(function(){location.assign((window.__WSL||'')+path)},function(){})}
 })();`;
 
+/**
+ * The EmbedSocial reviews widget sometimes stalls on a spinner (their side, or after a back-button
+ * visit). Once the section is near the screen: if the widget hasn't drawn after 10s, reload it once;
+ * after 20s, cover the spinner with a "Read our reviews on Google" card (the shop's map link from
+ * Site info). If the widget finishes later, it takes over again.
+ */
+const REVIEWS_JS = `(function(){
+function box(){return document.querySelector('.embedsocial-reviews')}
+function ok(){var b=box();if(!b)return true;var f=b.querySelector('iframe');return !!(f&&f.offsetHeight>200)}
+var started=false,retried=false,fb=null;
+function fallback(){var b=box();if(!b||fb)return;
+ fb=document.createElement('div');fb.className='ws-reviews-fallback';
+ fb.style.cssText='max-width:720px;margin:24px auto;background:#fff;border-radius:16px;padding:32px 28px;text-align:center;font-family:Roboto,Arial,sans-serif;color:#101828;box-shadow:0 10px 30px rgba(0,0,0,.18)';
+ var map=window.__WSMAP||'https://www.google.com/maps/search/'+encodeURIComponent(document.title);
+ fb.innerHTML='<div style="font-size:30px;color:#f5b301;letter-spacing:4px">&#9733;&#9733;&#9733;&#9733;&#9733;</div><div style="font-size:22px;font-weight:700;margin:10px 0 6px">See what our customers say</div><div style="font-size:15px;color:#4a5565;margin-bottom:18px">Read real reviews from drivers we\\'ve helped, or share your own.</div><a href="'+map+'" target="_blank" rel="noopener" style="display:inline-block;background:#1273e6;color:#fff;font-weight:600;text-decoration:none;padding:13px 26px;border-radius:999px">Read our reviews on Google</a>';
+ b.style.display='none';b.parentNode.insertBefore(fb,b)}
+function recover(){var b=box();if(fb&&ok()){fb.remove();fb=null;b.style.display=''}}
+function retry(){retried=true;var b=box();if(!b)return;var f=b.querySelector('iframe');
+ if(f){var u=f.src;f.src='about:blank';setTimeout(function(){f.src=u},50);return}
+ var old=document.getElementById('EmbedSocialReviewsScript');if(old)old.remove();
+ var js=document.createElement('script');js.id='EmbedSocialReviewsScript';js.src='https://embedsocial.com/embedscript/ri.js?r='+Date.now();document.head.appendChild(js)}
+function start(){if(started)return;started=true;var t=0;var iv=setInterval(function(){t++;
+ if(ok()){recover();if(t>40)clearInterval(iv);return}
+ if(t===10&&!retried)retry();if(t===20)fallback();if(t>120)clearInterval(iv)},1000)}
+function watch(){var b=box();if(!b)return;if(!('IntersectionObserver' in window)){setTimeout(start,4000);return}
+ var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();start()}},{rootMargin:'600px 0px'});io.observe(b)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch);else watch();
+// Coming back with the browser's back button can leave the widget stuck: check again.
+window.addEventListener('pageshow',function(e){if(e.persisted){started=false;retried=false;watch()}});
+})();`;
+
 /** The server half of the overlay: the same rules as APPLY_JS, on the parsed page. */
 /**
  * An image address without where the site's files are kept, so an edit made when they were
@@ -517,6 +548,11 @@ export function renderPage(
     const leadUrl = lb.startsWith('/preview/') || (!lb && !live) ? `/s/${site.slug}/ws-lead` : `${lb}/ws-lead`;
     const phone = (live ? site.live_info : site.info)?.phone ?? '';
     $('head').append(`<script>window.__WSLEAD=${JSON.stringify(leadUrl)};window.__WSPHONE=${JSON.stringify(phone)};${LEAD_JS}</script>`);
+    // Reviews widget safety net, on pages that have it.
+    if (html.includes('embedsocial-reviews')) {
+      const map = (live ? site.live_info : site.info)?.mapUrl ?? '';
+      $('body').append(`<script>window.__WSMAP=${JSON.stringify(map)};${REVIEWS_JS}</script>`);
+    }
     $('head').append(`<script>window.__WSB=${JSON.stringify(media)};window.__WSS=${JSON.stringify(base)};window.__WSL=${JSON.stringify(lb)};window.__WS=${JSON.stringify(overlay).replace(/</g, '\\u003c')};${APPLY_JS}</script>`);
     if (!live) $('head').append('<meta name="robots" content="noindex">');
   }
