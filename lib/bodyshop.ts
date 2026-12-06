@@ -351,6 +351,22 @@ window.__wsLeadGo=function(type,src,extra,path){window.__wsLead(type,src,extra).
  * after 20s, cover the spinner with a "Read our reviews on Google" card (the shop's map link from
  * Site info). If the widget finishes later, it takes over again.
  */
+/**
+ * Multi-step estimate form: when the step changes (Next, Previous or a step tab), scroll the form
+ * card back to its top, below any sticky header, so the next step starts at its title on phones.
+ */
+const STEP_JS = `(function(){
+var last=null,t=0;
+function key(){var c=document.querySelector('[aria-current="step"]'),h=document.getElementById('step-title');return (c?c.textContent:'')+'|'+(h?h.textContent:'done')}
+function card(){return document.querySelector('section[aria-labelledby="step-title"]')}
+function check(){t=0;var k=key();if(last===null||!card()){last=k;return}if(k===last)return;last=k;
+ var el=card(),off=12,hd=document.querySelectorAll('header,[class*="header"],[class*="nav"]');
+ for(var i=0;i<hd.length;i++){var cs=getComputedStyle(hd[i]),r=hd[i].getBoundingClientRect();if((cs.position==='fixed'||cs.position==='sticky')&&r.top<=0&&r.bottom>0&&r.height<200)off=Math.max(off,r.bottom+12)}
+ var top=el.getBoundingClientRect().top+window.pageYOffset-off;
+ if(Math.abs(el.getBoundingClientRect().top-off)>4)window.scrollTo({top:Math.max(0,top),behavior:'smooth'})}
+new MutationObserver(function(){if(!t)t=requestAnimationFrame(check)}).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-current']});
+document.addEventListener('DOMContentLoaded',check);})();`;
+
 const REVIEWS_JS = `(function(){
 function box(){return document.querySelector('.embedsocial-reviews')}
 function ok(){var b=box();if(!b)return true;var f=b.querySelector('iframe');return !!(f&&f.offsetHeight>200)}
@@ -548,6 +564,8 @@ export function renderPage(
     const leadUrl = lb.startsWith('/preview/') || (!lb && !live) ? `/s/${site.slug}/ws-lead` : `${lb}/ws-lead`;
     const phone = (live ? site.live_info : site.info)?.phone ?? '';
     $('head').append(`<script>window.__WSLEAD=${JSON.stringify(leadUrl)};window.__WSPHONE=${JSON.stringify(phone)};${LEAD_JS}</script>`);
+    // Estimate form: back to the top of the card on each step.
+    if (html.includes('step-title')) $('body').append(`<script>${STEP_JS}</script>`);
     // Reviews widget safety net, on pages that have it.
     if (html.includes('embedsocial-reviews')) {
       const map = (live ? site.live_info : site.info)?.mapUrl ?? '';
