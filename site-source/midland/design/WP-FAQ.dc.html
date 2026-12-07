@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Frequently Asked Questions — current design</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Poppins:wght@300;400;700&amp;family=Roboto:wght@100;300;400;600&amp;family=Work+Sans:wght@300;400;600;800;900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0085cf}
+</style>
+</helmet>
+<div style="width: 100%; background: #ffffff; color: #000000; font-family: Poppins, sans-serif;">
+
+  <dc-import name="WP-Header" active="faq" hint-size="100%,124px"></dc-import>
+  <dc-import name="WP-Hero" title="Frequently Asked Questions" hint-size="100%,367px"></dc-import>
+  <div style="position: relative; z-index: 1; margin-top: -112px;">
+    <dc-import name="WP-InfoBar" hint-size="100%,189px"></dc-import>
+  </div>
+
+  <section style="padding: 100px 75px 0;">
+    <div style="max-width: 1175px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 20px;">
+      <h2 style="margin: 0; font-family: 'Work Sans', sans-serif; font-size: 54px; line-height: 48.6px; font-weight: 800; color: #1e2c5d; text-align: center; max-width: 1000px;">Collision Repair FAQ's</h2>
+        
+        <div style="width: 100%; max-width: 1140px;"><dc-import name="WP-ServiceList" set="faq" hint-size="100%,1000px"></dc-import></div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;">
+          <a href="WP-Estimate.dc.html" style="width: 190px; white-space: nowrap; box-sizing: border-box; text-align: center; padding: 12px 24px; font-family: 'Work Sans', sans-serif; font-size: 13px; line-height: 13px; text-transform: uppercase; text-decoration: none; background: #0085cf; border: 1px solid #0085cf; color: #ffffff;">Request Estimate</a>
+          <a href="WP-Contact.dc.html" style="width: 190px; white-space: nowrap; box-sizing: border-box; text-align: center; padding: 12px 24px; font-family: 'Work Sans', sans-serif; font-size: 13px; line-height: 13px; text-transform: uppercase; text-decoration: none; border: 1px solid #0085cf; color: #0085cf;">Contact Us</a>
+        </div>
+        <p style="margin: 0; font-size: 13px; line-height: 16.9px; text-align: center;">or call us at <a href="tel:+19896259320" style="color: #000000; text-decoration: none;">(989) 625-9320</a></p>
+    </div>
+  </section>
+
+  <div style="padding-top: 100px;">
+    <dc-import name="WP-Reviews" hint-size="100%,1180px"></dc-import>
+  </div>
+
+  <div style="padding-top: 75px;">
+    <dc-import name="WP-Footer" hint-size="100%,880px"></dc-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3700}}'>
+class Component extends DCLogic {
+  renderVals() { return { yes: true }; }
+}
+</script>
+</body>
+</html>

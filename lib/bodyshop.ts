@@ -222,12 +222,17 @@ create table if not exists bs_requests (
 `;
 
 let ready: Promise<void> | null = null;
-/** Creates the body shop tables and imports Saginaw the first time anything asks for them. */
+/**
+ * Creates the body shop tables and, the first time anything asks for them, imports every shop
+ * whose pages are in sites/<slug>/pages and that isn't in the database yet.
+ */
 export function ensureBodyShop() {
   return (ready ??= (async () => {
     await sql.unsafe(SCHEMA);
-    const [has] = await sql`select 1 from bs_sites where slug = 'saginaw'`;
-    if (!has) await importSite('saginaw');
+    const have = new Set((await sql<{ slug: string }[]>`select slug from bs_sites`).map((r) => r.slug));
+    for (const r of ROSTER) {
+      if (!have.has(r.slug) && existsSync(path.join(sitesDir(), r.slug, 'pages'))) await importSite(r.slug);
+    }
   })().catch((e) => { ready = null; throw e; }));
 }
 

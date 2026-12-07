@@ -1,0 +1,26 @@
+# Body shop site sources
+
+Each body shop site in Website Studio is a set of pre-rendered pages (`sites/<slug>/pages`) plus its
+files (`public/sites/<slug>/`). This folder holds what those are built from.
+
+- `build/` – the builder (same one the Saginaw site was made with, now driven by a site's `site.json`).
+- `<slug>/site.json` – the shop's name, phone, address, map link, socials, tag manager ID, brand list.
+- `<slug>/design/` – the page and component designs (`.dc.html`) with that shop's content.
+
+## Rebuild a site
+
+```bash
+cd site-source/build && npm install
+mkdir -p /tmp/out && cp -r ../../public/sites/midland/img /tmp/out/img && cp ../../public/sites/midland/favicon.webp /tmp/out/
+node build.js ../midland /tmp/out          # needs Google Chrome (set CHROME=/path/to/chrome if it isn't /usr/bin/google-chrome)
+```
+
+Then copy every `index.html` from the output into `sites/<slug>/pages/` and `img/ og/ fonts/ js/` into
+`public/sites/<slug>/`. Pages already imported into the studio's database are not re-imported, so after
+the first import make content changes in the studio editor instead.
+
+## Add the next shop
+
+1. Copy `midland/` to `<slug>/`, update `site.json`, and replace the content in `design/`.
+2. Build as above, copy the output into `sites/<slug>/pages` and `public/sites/<slug>/`.
+3. Make sure the shop is in `ROSTER` (lib/bodyshop.ts) and its domains are in lib/site-hosts.ts. It is imported the first time the studio runs after deploy.
