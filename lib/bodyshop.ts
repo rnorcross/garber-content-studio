@@ -560,8 +560,9 @@ export function renderPage(
     $('head').append(`<style>${EDIT_CSS}</style>`);
     $('body').append(`<script>${EDIT_JS}</script><script>${SELECT_JS}</script>`);
   } else {
-    // "or call us at …" under the stacked phone buttons: centered on phones, on every page.
-    $('head').append('<style>[data-ws-hidden]{display:none!important}@media (max-width:767px){#app p.ws-callus{text-align:center!important}}</style>');
+    // Phones: "or call us at …" under the stacked buttons is centered, and the header (phone number,
+    // logo, menu) stays at the top while scrolling.
+    $('head').append('<style>[data-ws-hidden]{display:none!important}@media (max-width:767px){#app p.ws-callus{text-align:center!important}#app header{position:sticky!important;top:0;box-shadow:0 2px 12px rgba(2,18,43,.12)}}</style>');
     $('p').each((_, el) => { if (/^\s*or call us at/i.test($(el).text())) $(el).addClass('ws-callus'); });
     // Where the forms send leads: the shop's own /ws-lead, or the studio's (marked as tests).
     const leadUrl = lb.startsWith('/preview/') || (!lb && !live) ? `/s/${site.slug}/ws-lead` : `${lb}/ws-lead`;
