@@ -312,6 +312,12 @@ const FORM_HOOKS: [string, string][] = [
     `return void window.__wsLeadGo('contact', f, {}, '/contact-us/confirmation/');`],
   [`this.setState({ sent: true });`,
     `if (window.__wsLead) { window.__wsLead('contact', f, {}).then(() => this.setState({ sent: true }), function () {}); return; } this.setState({ sent: true });`],
+  // Estimate photos: the same file picked twice is added once, and × removes that photo by its own
+  // address (not its position), from the latest list, so one tap always takes it off.
+  [`const add = files.map(f => ({ name: f.name, url: URL.createObjectURL(f) }));`,
+    `const seen = new Set(s.photos.map(p => p.key)); const add = files.filter(f => { const k = f.name + '|' + f.size + '|' + f.lastModified; if (seen.has(k)) return false; seen.add(k); return true; }).map(f => ({ name: f.name, key: f.name + '|' + f.size + '|' + f.lastModified, url: URL.createObjectURL(f) }));`],
+  [`remove: () => this.set({ photos: s.photos.filter((_, j) => j !== i) })`,
+    `remove: (e) => { if (e) { e.preventDefault(); e.stopPropagation(); } const left = (this.state.photos || []).filter(q => q.url !== p.url); try { URL.revokeObjectURL(p.url); } catch (x) {} this.set({ photos: left }); }`],
 ];
 
 /**
