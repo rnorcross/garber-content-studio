@@ -1,0 +1,36 @@
+{
+  "dealership": "nissan-of-bradenton",
+  "versionNote": "Nissan of Bradenton pages with 8 customer testimonial videos (Dec 8, 2026)",
+  "pages": [
+    {
+      "file": "about.html",
+      "title": "Nissan of Bradenton About Us",
+      "pageType": "about",
+      "liveUrl": "https://www.nissanofbradenton.com/dealership/about.htm"
+    },
+    {
+      "file": "reviews.html",
+      "title": "Nissan of Bradenton Dealership Reviews",
+      "pageType": "reviews",
+      "liveUrl": "https://www.nissanofbradenton.com/nissan-of-bradenton-dealership-reviews.htm"
+    },
+    {
+      "file": "history.html",
+      "title": "Nissan of Bradenton History of Our Dealership",
+      "pageType": "history",
+      "liveUrl": "https://www.nissanofbradenton.com/nissan-of-bradenton-history-of-our-dealership.htm"
+    },
+    {
+      "file": "community.html",
+      "title": "Nissan of Bradenton Commitment to Community",
+      "pageType": "community",
+      "liveUrl": "https://www.nissanofbradenton.com/nissan-of-bradenton-commitment-to-community.htm"
+    },
+    {
+      "file": "mission.html",
+      "title": "Nissan of Bradenton Mission Vision Values",
+      "pageType": "mission",
+      "liveUrl": "https://www.nissanofbradenton.com/nissan-of-bradenton-mission-vision-values.htm"
+    }
+  ]
+}
