@@ -1,0 +1,36 @@
+{
+  "dealership": "sunrise-chevrolet",
+  "versionNote": "Sunrise Chevrolet pages (Dec 8, 2026)",
+  "pages": [
+    {
+      "file": "about.html",
+      "title": "Sunrise Chevrolet About Us",
+      "pageType": "about",
+      "liveUrl": "https://www.sunrisechevrolet.com/dealership/about.htm"
+    },
+    {
+      "file": "reviews.html",
+      "title": "Sunrise Chevrolet Dealership Reviews",
+      "pageType": "reviews",
+      "liveUrl": "https://www.sunrisechevrolet.com/sunrise-chevrolet-dealership-reviews.htm"
+    },
+    {
+      "file": "history.html",
+      "title": "Sunrise Chevrolet History of Our Dealership",
+      "pageType": "history",
+      "liveUrl": "https://www.sunrisechevrolet.com/sunrise-chevrolet-history-of-our-dealership.htm"
+    },
+    {
+      "file": "community.html",
+      "title": "Sunrise Chevrolet Commitment to Community",
+      "pageType": "community",
+      "liveUrl": "https://www.sunrisechevrolet.com/sunrise-chevrolet-commitment-to-community.htm"
+    },
+    {
+      "file": "mission.html",
+      "title": "Sunrise Chevrolet Mission Vision Values",
+      "pageType": "mission",
+      "liveUrl": "https://www.sunrisechevrolet.com/sunrise-chevrolet-mission-vision-values.htm"
+    }
+  ]
+}
