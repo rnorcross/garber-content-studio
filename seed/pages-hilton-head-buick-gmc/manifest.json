@@ -1,0 +1,36 @@
+{
+  "dealership": "hilton-head-buick-gmc",
+  "versionNote": "Hilton Head Buick GMC pages with 3 customer testimonial videos (Dec 8, 2026)",
+  "pages": [
+    {
+      "file": "about.html",
+      "title": "Hilton Head Buick GMC About Us",
+      "pageType": "about",
+      "liveUrl": "https://www.hiltonheadauto.com/dealership/about.htm"
+    },
+    {
+      "file": "reviews.html",
+      "title": "Hilton Head Buick GMC Dealership Reviews",
+      "pageType": "reviews",
+      "liveUrl": "https://www.hiltonheadauto.com/hilton-head-buick-gmc-dealership-reviews.htm"
+    },
+    {
+      "file": "history.html",
+      "title": "Hilton Head Buick GMC History of Our Dealership",
+      "pageType": "history",
+      "liveUrl": "https://www.hiltonheadauto.com/hilton-head-buick-gmc-history-of-our-dealership.htm"
+    },
+    {
+      "file": "community.html",
+      "title": "Hilton Head Buick GMC Commitment to Community",
+      "pageType": "community",
+      "liveUrl": "https://www.hiltonheadauto.com/hilton-head-buick-gmc-commitment-to-community.htm"
+    },
+    {
+      "file": "mission.html",
+      "title": "Hilton Head Buick GMC Mission Vision Values",
+      "pageType": "mission",
+      "liveUrl": "https://www.hiltonheadauto.com/hilton-head-buick-gmc-mission-vision-values.htm"
+    }
+  ]
+}

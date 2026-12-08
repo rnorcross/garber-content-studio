@@ -1,0 +1,36 @@
+{
+  "dealership": "hilton-head-cadillac",
+  "versionNote": "Hilton Head Cadillac pages with 3 customer testimonial videos (Dec 8, 2026)",
+  "pages": [
+    {
+      "file": "about.html",
+      "title": "Hilton Head Cadillac About Us",
+      "pageType": "about",
+      "liveUrl": "https://www.hiltonheadcadillac.com/dealership/about.htm"
+    },
+    {
+      "file": "reviews.html",
+      "title": "Hilton Head Cadillac Dealership Reviews",
+      "pageType": "reviews",
+      "liveUrl": "https://www.hiltonheadcadillac.com/hilton-head-cadillac-dealership-reviews.htm"
+    },
+    {
+      "file": "history.html",
+      "title": "Hilton Head Cadillac History of Our Dealership",
+      "pageType": "history",
+      "liveUrl": "https://www.hiltonheadcadillac.com/hilton-head-cadillac-history-of-our-dealership.htm"
+    },
+    {
+      "file": "community.html",
+      "title": "Hilton Head Cadillac Commitment to Community",
+      "pageType": "community",
+      "liveUrl": "https://www.hiltonheadcadillac.com/hilton-head-cadillac-commitment-to-community.htm"
+    },
+    {
+      "file": "mission.html",
+      "title": "Hilton Head Cadillac Mission Vision Values",
+      "pageType": "mission",
+      "liveUrl": "https://www.hiltonheadcadillac.com/hilton-head-cadillac-mission-vision-values.htm"
+    }
+  ]
+}
