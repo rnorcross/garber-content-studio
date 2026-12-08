@@ -1,0 +1,36 @@
+{
+  "dealership": "volvo-cars-rochester",
+  "versionNote": "Volvo Cars Rochester pages (Dec 8, 2026)",
+  "pages": [
+    {
+      "file": "about.html",
+      "title": "Volvo Cars Rochester About Us",
+      "pageType": "about",
+      "liveUrl": "https://www.volvocarsrochester.com/dealership/about.htm"
+    },
+    {
+      "file": "reviews.html",
+      "title": "Volvo Cars Rochester Dealership Reviews",
+      "pageType": "reviews",
+      "liveUrl": "https://www.volvocarsrochester.com/volvo-cars-rochester-dealership-reviews.htm"
+    },
+    {
+      "file": "history.html",
+      "title": "Volvo Cars Rochester History of Our Dealership",
+      "pageType": "history",
+      "liveUrl": "https://www.volvocarsrochester.com/volvo-cars-rochester-history-of-our-dealership.htm"
+    },
+    {
+      "file": "community.html",
+      "title": "Volvo Cars Rochester Commitment to Community",
+      "pageType": "community",
+      "liveUrl": "https://www.volvocarsrochester.com/volvo-cars-rochester-commitment-to-community.htm"
+    },
+    {
+      "file": "mission.html",
+      "title": "Volvo Cars Rochester Mission Vision Values",
+      "pageType": "mission",
+      "liveUrl": "https://www.volvocarsrochester.com/volvo-cars-rochester-mission-vision-values.htm"
+    }
+  ]
+}
