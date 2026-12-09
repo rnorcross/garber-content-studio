@@ -227,7 +227,16 @@ create table if not exists bs_requests (
  * raise the shop's number here: the next deploy then replaces the base pages whose file changed.
  * Edits made in the studio are kept on top of the new pages (run "Check edits" for that shop afterwards).
  */
-const PAGES_REV: Record<string, number> = { saginaw: 3, midland: 6, 'saginaw-gratiot': 4, 'bay-city': 3, rochester: 3, 'rf-collision': 5, 'ft-pierce': 5, 'green-cove': 3 };
+const PAGES_REV: Record<string, number> = { saginaw: 4, midland: 7, 'saginaw-gratiot': 5, 'bay-city': 4, rochester: 4, 'rf-collision': 6, 'ft-pierce': 6, 'green-cove': 4 };
+
+/**
+ * Built pages whose address changed, old then new. Applied to every shop the next time its
+ * PAGES_REV is raised (see refreshBasePages).
+ */
+const PAGE_MOVES: [string, string][] = [
+  // WordPress had added "-2" to the glass page's address; the new sites had copied it.
+  ['/collision-repair-services/auto-glass-repair-2/', '/collision-repair-services/auto-glass-repair/'],
+];
 
 let ready: Promise<void> | null = null;
 /**
@@ -275,6 +284,25 @@ async function refreshBasePages(slug: string, rev: number) {
   await sql.begin(async (tx) => {
     const [site] = await tx<{ id: number }[]>`select id from bs_sites where slug = ${slug} for update`;
     if (!site) return;
+    // A page whose address changed keeps its edits and history: it moves to the new address, and
+    // the old address redirects there. Only when the new address is among the shop's page files.
+    for (const [from, to] of PAGE_MOVES) {
+      if (!files.some((f) => f.path === to)) continue;
+      await tx`
+        update bs_pages set path = ${to}, updated_at = now()
+        where site_id = ${site.id} and path = ${from}
+          and not exists (select 1 from bs_pages where site_id = ${site.id} and path = ${to})`;
+      await tx`
+        update bs_pages
+        set edits = replace(edits::text, ${from}, ${to})::jsonb, live_edits = replace(live_edits::text, ${from}, ${to})::jsonb
+        where site_id = ${site.id} and (edits::text like ${'%' + from + '%'} or live_edits::text like ${'%' + from + '%'})`;
+      await tx`delete from bs_redirects where site_id = ${site.id} and from_path in (${to}, ${to.replace(/\/$/, '')})`;
+      await tx`update bs_redirects set to_path = ${to} where site_id = ${site.id} and to_path in (${from}, ${from.replace(/\/$/, '')})`;
+      await tx`
+        insert into bs_redirects (site_id, from_path, to_path, note, created_by)
+        values (${site.id}, ${from}, ${to}, 'Page address changed', 'Website Studio')
+        on conflict (site_id, from_path) do update set to_path = excluded.to_path`;
+    }
     for (const { path: p, html } of files) {
       await tx`
         update bs_pages set base_html = ${html}, updated_at = now()
