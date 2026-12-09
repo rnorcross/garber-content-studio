@@ -32,7 +32,7 @@ const SYSTEM = /^(Created By \(User Id\)|Date Updated|Transaction Id|Payment Amo
 const digits = (v = '') => v.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
 const fmtPhone = (d: string) => (d.length === 10 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : d);
 
-/** Gravity Forms writes "2025-07-18 14:22:10" in the site's time zone (Michigan). */
+/** Gravity Forms writes "2025-07-18 14:22:10" in the site's time zone (Eastern for every shop). */
 function entryDate(v: string) {
   const m = v.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?/);
   if (!m) return null;
@@ -54,10 +54,18 @@ function rowToLead(site: BsSite, form: ImportForm, header: string[], row: string
     if (!v || SYSTEM.test(h)) return;
     answers.push({ label: h || `Field ${i + 1}`, value: v });
   });
-  const first = get(/^Name \(First\)$/), last = get(/^Name \(Last\)$/);
+  // Some forms split the name (Name (First) / Name (Last)); others have one "Name" field.
+  let first = get(/^Name \(First\)$/), last = get(/^Name \(Last\)$/);
+  if (!first && !last) {
+    const whole = get(/^(Full )?Name$/i).replace(/\s+/g, ' ');
+    const sp = whole.indexOf(' ');
+    first = sp > 0 ? whole.slice(0, sp) : whole;
+    last = sp > 0 ? whole.slice(sp + 1) : '';
+  }
   const ph = digits(get(/^Phone/i));
   const estimate = !/contact/i.test(form.title);
-  const vehicle = header.map((h, i) => (/vehicle|year/i.test(h) ? (row[i] ?? '').trim() : '')).filter(Boolean).join(' ');
+  // Vehicle fields: "Vehicle", or Year + Make + the per-make "<Make> Model" columns some forms use.
+  const vehicle = header.map((h, i) => (/vehicle|year|^make$|model/i.test(h) ? (row[i] ?? '').trim() : '')).filter(Boolean).join(' ');
   const message = get(/message|comment|describe/i);
   const claim = get(/claim/i);
   const submitted = entryDate(get(/^Entry Date$/));
@@ -65,9 +73,9 @@ function rowToLead(site: BsSite, form: ImportForm, header: string[], row: string
     `From WordPress · ${form.title} · ${site.name}`,
     `Name: ${[first, last].filter(Boolean).join(' ')}`, `Phone: ${fmtPhone(ph)}`, `Email: ${get(/email/i)}`,
     vehicle && `Vehicle: ${vehicle}`, claim && `Claim #: ${claim}`,
-    ...answers.filter((a) => !/^(Name|Email|Phone|Entry Id|Entry Date|Source Url)|vehicle|year|message|claim/i.test(a.label)).map((a) => `${a.label}: ${a.value}`),
+    ...answers.filter((a) => !/^(Name|Email|Phone|Entry Id|Entry Date|Source Url|Make$)|vehicle|year|model|message|claim/i.test(a.label)).map((a) => `${a.label}: ${a.value}`),
     message && `\n${message}`,
-    `\nSubmitted: ${get(/^Entry Date$/)} (Michigan time) · Gravity Forms entry ${get(/^Entry Id$/)}`,
+    `\nSubmitted: ${get(/^Entry Date$/)} (Eastern time) · Gravity Forms entry ${get(/^Entry Id$/)}`,
     get(/^Source Url$/) && `From: ${get(/^Source Url$/)}`,
   ].filter((x): x is string => !!x);
   return {
