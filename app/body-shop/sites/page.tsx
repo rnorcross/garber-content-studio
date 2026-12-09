@@ -30,8 +30,7 @@ export default async function Sites({ searchParams }: { searchParams: Promise<{ 
         <div className="head">
           <div>
             <div className="eyebrow">Body Shop Websites</div>
-            <h1 className="title">Every Garber collision center</h1>
-            <p className="sub">{ROSTER.length} sites · {inStudio} in the studio. Shops join the studio one at a time; open one to edit its pages.</p>
+            <h1 className="title">Garber Collision Center Websites</h1>
           </div>
         </div>
         <form className="row" style={{ marginBottom: 16 }}>

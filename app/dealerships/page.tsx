@@ -27,8 +27,7 @@ export default async function Dealerships({ searchParams }: { searchParams: Prom
         <div className="head">
           <div>
             <div className="eyebrow">Dealerships</div>
-            <h1 className="title">Every Garber store</h1>
-            <p className="sub">{dealers.length} dealerships · {withPages} with pages. Open one to see its pages, settings and what’s live.</p>
+            <h1 className="title">Garber Dealerships</h1>
           </div>
         </div>
         <form className="row" style={{ marginBottom: 16 }}>
