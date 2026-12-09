@@ -1,10 +1,11 @@
 import Link from 'next/link';
 import type { SessionUser } from '@/lib/auth';
 import { sql } from '@/lib/db';
+import { shortName } from '@/lib/bs-names';
 
 export type Section =
   | 'library' | 'dealerships' | 'new' | 'media' | 'templates' | 'team' | 'account'
-  | 'overview' | 'bs-sites' | 'bs-leads';
+  | 'overview' | 'bs-sites' | 'bs-leads' | 'bs-reports';
 
 // Line icons (24px grid, stroke only).
 const I: Record<string, string> = {
@@ -28,13 +29,7 @@ function Icon({ d }: { d: string }) {
   );
 }
 
-// Shops are labelled by location in the sidebar so they fit; full names are on the Sites page.
-const SHORT: Record<string, string> = {
-  saginaw: 'Saginaw · State St', 'saginaw-gratiot': 'Saginaw · Gratiot', midland: 'Midland', 'bay-city': 'Bay City',
-  rochester: 'Rochester, NY', 'rf-collision': 'RF Collision', 'ft-pierce': 'Ft. Pierce', 'green-cove': 'Green Cove Springs',
-  group: 'Group site',
-};
-const shortName = (sh: { slug: string; name: string }) => SHORT[sh.slug] ?? sh.name;
+
 
 /** Body shop: which shop and which part of it (Pages or Settings) is open, for the site switcher. */
 export type BsNav = { site?: string; sub?: 'pages' | 'settings' };
@@ -96,13 +91,20 @@ export default async function TopBar({ user, on, bs }: { user: SessionUser; on?:
               <div className="side-label">{g.label}</div>
               {g.items.map(([id, href, label]) => {
                 // "Sites" is only the highlighted pill on the list of sites itself; inside a shop the shop's row is.
-                const here = on === id && !(id === 'bs-sites' && bs?.site);
+                const here = on === id && !(id === 'bs-sites' && bs?.site) && id !== 'bs-leads';
+                const inLeads = id === 'bs-leads' && (on === 'bs-leads' || on === 'bs-reports');
                 return (
                   <div key={id}>
-                    <Link href={href} className={'side-link' + (here ? ' on' : on === id ? ' open' : '')} aria-current={here ? 'page' : undefined}>
+                    <Link href={href} className={'side-link' + (here ? ' on' : on === id || inLeads ? ' open' : '')} aria-current={here ? 'page' : undefined}>
                       <Icon d={I[id]} />
                       <span>{label}</span>
                     </Link>
+                    {id === 'bs-leads' && (
+                      <div className="side-nest">
+                        <Link href="/body-shop/leads" className={'side-nest-link' + (on === 'bs-leads' ? ' on' : '')} aria-current={on === 'bs-leads' ? 'page' : undefined}>Inbox</Link>
+                        <Link href="/body-shop/leads/reports" className={'side-nest-link' + (on === 'bs-reports' ? ' on' : '')} aria-current={on === 'bs-reports' ? 'page' : undefined}>Reports</Link>
+                      </div>
+                    )}
                     {id === 'bs-sites' && current && (
                       <div className="side-site">
                         <details className="side-site-pick">
