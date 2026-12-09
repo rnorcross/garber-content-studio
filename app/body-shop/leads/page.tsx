@@ -5,6 +5,7 @@ import { ensureBodyShop } from '@/lib/bodyshop';
 import { LEADS_URL, type Lead } from '@/lib/bodyshop-leads';
 import LeadFilters from './LeadFilters';
 import LeadList from './LeadList';
+import ImportCard from './ImportCard';
 
 export const dynamic = 'force-dynamic';
 
@@ -57,6 +58,8 @@ export default async function Leads({ searchParams }: { searchParams: Promise<Q>
         </p>
 
         <LeadFilters params={params} sites={sites} />
+
+        {wp && user.role === 'admin' && <ImportCard sites={sites} site={site} />}
 
         <div className="card lead-card">
           <div className="lead-head">

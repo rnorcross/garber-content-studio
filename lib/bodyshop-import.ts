@@ -29,6 +29,7 @@ export function parseCsv(text: string): string[][] {
 }
 
 const SYSTEM = /^(Created By \(User Id\)|Date Updated|Transaction Id|Payment Amount|Payment Date|Payment Status|Post Id|User Agent|User IP|Submission Speed \(ms\))$/;
+const PLACEHOLDER = /^select vehicle (make|model)$/i;
 const digits = (v = '') => v.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
 const fmtPhone = (d: string) => (d.length === 10 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : d);
 
@@ -51,21 +52,35 @@ function rowToLead(site: BsSite, form: ImportForm, header: string[], row: string
   const get = (re: RegExp) => { const i = header.findIndex((h) => re.test(h)); return i >= 0 ? (row[i] ?? '').trim() : ''; };
   header.forEach((h, i) => {
     const v = (row[i] ?? '').trim();
-    if (!v || SYSTEM.test(h)) return;
+    // An untouched dropdown exports its placeholder ("Select Vehicle Model"): not an answer.
+    if (!v || SYSTEM.test(h) || PLACEHOLDER.test(v)) return;
     answers.push({ label: h || `Field ${i + 1}`, value: v });
   });
-  const first = get(/^Name \(First\)$/), last = get(/^Name \(Last\)$/);
+  // Some forms have one "Name" field instead of first and last.
+  const whole = get(/^Name$/);
+  const first = get(/^Name \(First\)$/) || whole.split(/\s+/)[0] || '';
+  const last = get(/^Name \(Last\)$/) || whole.split(/\s+/).slice(1).join(' ');
   const ph = digits(get(/^Phone/i));
   const estimate = !/contact/i.test(form.title);
-  const vehicle = header.map((h, i) => (/vehicle|year/i.test(h) ? (row[i] ?? '').trim() : '')).filter(Boolean).join(' ');
-  const message = get(/message|comment|describe/i);
+  // Forms with a Make dropdown keep the model in "<Make> Model", "Model" or "Type Make & Model".
+  const clean = (v: string) => (PLACEHOLDER.test(v) ? '' : v);
+  const hasMake = header.some((h) => /^Make$/i.test(h));
+  const make = clean(get(/^Make$/i));
+  const typed = clean(get(/^Type Make & Model$/i));
+  const byMake = make && !/^other$/i.test(make) ? clean((row[header.findIndex((h) => h.toLowerCase() === `${make.toLowerCase()} model`)] ?? '').trim()) : '';
+  const model = byMake || clean(get(/^Model$/i)) || typed;
+  const makeModel = typed && (!make || /^other$/i.test(make)) ? typed : [/^other$/i.test(make) ? '' : make, model].filter(Boolean).join(' ');
+  const vehicle = hasMake
+    ? [get(/^Year$/i), makeModel].filter(Boolean).join(' ')
+    : header.map((h, i) => (/vehicle|year/i.test(h) ? (row[i] ?? '').trim() : '')).filter(Boolean).join(' ');
+  const message = get(/message|comment|describe|repairs needed/i);
   const claim = get(/claim/i);
   const submitted = entryDate(get(/^Entry Date$/));
   const lines = [
     `From WordPress · ${form.title} · ${site.name}`,
     `Name: ${[first, last].filter(Boolean).join(' ')}`, `Phone: ${fmtPhone(ph)}`, `Email: ${get(/email/i)}`,
     vehicle && `Vehicle: ${vehicle}`, claim && `Claim #: ${claim}`,
-    ...answers.filter((a) => !/^(Name|Email|Phone|Entry Id|Entry Date|Source Url)|vehicle|year|message|claim/i.test(a.label)).map((a) => `${a.label}: ${a.value}`),
+    ...answers.filter((a) => !/^(Name|Email|Phone|Entry Id|Entry Date|Source Url)|vehicle|year|message|claim|repairs needed/i.test(a.label) && !(hasMake && /^(Make|Model|Type Make & Model|.+ Model)$/i.test(a.label))).map((a) => `${a.label}: ${a.value}`),
     message && `\n${message}`,
     `\nSubmitted: ${get(/^Entry Date$/)} (Michigan time) · Gravity Forms entry ${get(/^Entry Id$/)}`,
     get(/^Source Url$/) && `From: ${get(/^Source Url$/)}`,
@@ -80,7 +95,7 @@ function rowToLead(site: BsSite, form: ImportForm, header: string[], row: string
       site: { slug: site.slug, name: site.name, domain: site.domains[0] ?? '', phone: site.live_info?.phone ?? '' },
       recipients: [],
       customer: { firstName: first, lastName: last, fullName: [first, last].filter(Boolean).join(' '), email: get(/email/i).toLowerCase(), phone: fmtPhone(ph), phoneDigits: ph, preferredContact: '' },
-      ...(estimate ? { vehicle: { year: '', make: '', model: vehicle, vin: '' } } : {}),
+      ...(estimate ? { vehicle: hasMake ? { year: get(/^Year$/i), make: /^other$/i.test(make) ? '' : make, model: makeModel.replace(new RegExp('^' + make.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s+', 'i'), '') || model, vin: '' } : { year: '', make: '', model: vehicle, vin: '' } } : {}),
       message: message || undefined,
       page: get(/^Source Url$/),
       tracking: {},
