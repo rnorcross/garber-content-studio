@@ -204,7 +204,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 ${seoHead({ cfg: CFG, name, route: routes[name], title, heroImg: HERO, faq: FAQ, routes, brandContent: BRAND_CONTENT })}
 <link rel="icon" href="/favicon.webp" type="image/webp">
 <!--LCP-->
-${PRELOAD_FONTS.map(f => `<link rel="preload" href="/fonts/${f}" as="font" type="font/woff2" crossorigin>`).join('\n')}
+${name === 'WP-ReviewsPage' ? '<link rel="preconnect" href="https://embedsocial.com" crossorigin>\n' : ''}${PRELOAD_FONTS.map(f => `<link rel="preload" href="/fonts/${f}" as="font" type="font/woff2" crossorigin>`).join('\n')}
 <style>
 ${fontCss(usesInter)}
 ${styles}
@@ -251,7 +251,9 @@ ${usesReviews ? `<script>
     js.src = 'https://embedsocial.com/embedscript/ri.js'; document.head.appendChild(js);
   }
   function watch() {
-    var el = document.querySelector('.embedsocial-reviews');
+    var el = document.querySelector('.embedsocial-reviews');${name === 'WP-ReviewsPage' ? `
+    // On the Reviews page the reviews are what the visitor came for: load them straight away.
+    if (el) { load(); return; }` : ''}
     if (!el || !('IntersectionObserver' in window)) { window.addEventListener('load', function () { setTimeout(load, 3000); }); return; }
     var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); load(); } }, { rootMargin: '800px 0px' });
     io.observe(el);
