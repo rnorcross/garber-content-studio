@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reviews — current design</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Poppins:wght@300;400;700&amp;family=Roboto:wght@100;300;400;600&amp;family=Work+Sans:wght@300;400;600;800;900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0085cf}
+</style>
+</helmet>
+<div style="width: 100%; background: #ffffff; color: #000000; font-family: Poppins, sans-serif;">
+
+  <dc-import name="WP-Header" active="reviews" hint-size="100%,124px"></dc-import>
+  <dc-import name="WP-Hero" title="Reviews" hint-size="100%,367px"></dc-import>
+  <div style="position: relative; z-index: 1; margin-top: -112px;">
+    <dc-import name="WP-InfoBar" hint-size="100%,189px"></dc-import>
+  </div>
+
+
+  <div style="padding-top: 75px;">
+    <dc-import name="WP-Reviews" intro="{{yes}}" hint-size="100%,1460px"></dc-import>
+  </div>
+
+  <div style="padding-top: 75px;">
+    <dc-import name="WP-Footer" hint-size="100%,880px"></dc-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3000}}'>
+class Component extends DCLogic {
+  renderVals() { return { yes: true }; }
+}
+</script>
+</body>
+</html>

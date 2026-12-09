@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rental Vehicles — current design</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Poppins:wght@300;400;700&amp;family=Roboto:wght@100;300;400;600&amp;family=Work+Sans:wght@300;400;600;800;900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0085cf}
+</style>
+</helmet>
+<div style="width: 100%; background: #ffffff; color: #000000; font-family: Poppins, sans-serif;">
+
+  <dc-import name="WP-Header" active="insurance" hint-size="100%,124px"></dc-import>
+  <dc-import name="WP-Hero" title="Rental Vehicles" hint-size="100%,367px"></dc-import>
+  <div style="position: relative; z-index: 1; margin-top: -112px;">
+    <dc-import name="WP-InfoBar" hint-size="100%,189px"></dc-import>
+  </div>
+
+  <section style="padding: 100px 75px 0;">
+    <div style="max-width: 1275px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px 60px; align-items: flex-start;">
+      <img src="/_blob/138a582a5a1d83ad4824dfc0c991caea" alt="Customer picking up a rental vehicle" style="flex: 1 1 480px; min-width: 0; width: 100%; max-width: 618px; aspect-ratio: 618 / 558; object-fit: cover; border-radius: 10px; display: block; margin-top: 10px;">
+      <div style="flex: 1 1 440px; min-width: 0; max-width: 538px; display: flex; flex-direction: column; gap: 20px; padding-top: 40px;">
+        <h2 style="margin: 0; font-family: 'Work Sans', sans-serif; font-size: 54px; line-height: 48.6px; font-weight: 800; color: #1e2c5d;">Get a Rental Car</h2>
+        <div style="font-size: 16px; line-height: 36.8px; font-weight: 300; display: flex; flex-direction: column; gap: 14px;">
+          <p style="margin: 0;">Garber Collision Center in Green Cove Springs is proud to be an I-CAR Gold Class Certified repair facility, a distinction that shows we stand alongside the top body shops in the nation. We offer a plethora of additional services to make the process of getting your vehicle repaired following an accident as easy as possible. That includes helping you secure a rental vehicle while yours is in the shop, so there’s as little interruption to your daily routine as possible.</p>
+          <p style="margin: 0;">If you’ll need a rental vehicle while yours is out of commission, let us know when you drop your car off or make your appointment. We’ll contact your insurance provider to see if your policy includes rental reimbursement insurance. This type of policy covers the cost of a rental vehicle and will vary depending on who your vehicle is insured through. Our expert team will help you navigate your insurance policy’s language, so you know exactly what is and isn’t covered.</p>
+          <p style="margin: 0;">Even if rental reimbursement isn’t included in your policy, our team can still help you get the loaner vehicle you need while yours is in the shop. We maintain close relationships with local rental companies, which allows us to secure a competitive rate for our customers, so you can stay on the move without breaking the bank.</p>
+          <p style="margin: 0;">When you drop your vehicle off, a member of our team can shuttle you to the rental facility to pick up your loaner car. No scrambling around trying to find a friend or family member to give you a ride – we make the process stress free. It’s all part of our commitment to being the best in our industry at serving our customers.</p>
+          <p style="margin: 0;">Schedule an appointment online or give us a call at (904) 892-7682 if you have any questions about securing a rental vehicle while yours is in our shop being repaired!</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <a href="WP-Estimate.dc.html" style="width: 190px; white-space: nowrap; box-sizing: border-box; text-align: center; padding: 12px 24px; font-family: 'Work Sans', sans-serif; font-size: 13px; line-height: 13px; text-transform: uppercase; text-decoration: none; background: #0085cf; border: 1px solid #0085cf; color: #ffffff;">Request Estimate</a>
+          <a href="WP-Contact.dc.html" style="width: 190px; white-space: nowrap; box-sizing: border-box; text-align: center; padding: 12px 24px; font-family: 'Work Sans', sans-serif; font-size: 13px; line-height: 13px; text-transform: uppercase; text-decoration: none; border: 1px solid #0085cf; color: #0085cf;">Contact Us</a>
+        </div>
+        <p style="margin: 0; font-size: 13px; line-height: 16.9px;">or call us at <a href="tel:+19048927682" style="color: #000000; text-decoration: none;">(904) 892-7682</a></p>
+      </div>
+    </div>
+  </section>
+
+  <div style="padding-top: 100px;">
+    <dc-import name="WP-Reviews" hint-size="100%,1180px"></dc-import>
+  </div>
+
+  <div style="padding-top: 75px;">
+    <dc-import name="WP-Footer" hint-size="100%,880px"></dc-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4300}}'>
+class Component extends DCLogic {
+  renderVals() { return { yes: true }; }
+}
+</script>
+</body>
+</html>
