@@ -58,12 +58,11 @@
     "GMC"
   ],
   "images": {
-    "logo": "a1d1a0de00000000000000000000a001",
-    "hero": "a1d1a0de00000000000000000000e004"
+    "logo": "a1d1a0de00000000000000000000a101",
+    "hero": "a1d1a0de00000000000000000000e104"
   },
   "heroVideos": [
-    "https://www.garbercareers.com/wp-content/uploads/2019/07/Midland-Body-Floor.mp4",
-    "https://www.garbercareers.com/wp-content/uploads/2019/07/Midland-Body-Staff.mp4"
+    "/video/header.mp4"
   ],
   "descriptions": {
     "WP-ReviewsPage": "Read customer reviews of Garber Midland Body Shop, the I-CAR Gold Class certified collision center on N. Saginaw Road in Midland, MI.",

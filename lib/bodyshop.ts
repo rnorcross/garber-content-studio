@@ -165,6 +165,8 @@ alter table users add column if not exists bs_publish boolean not null default f
 -- Media uploaded for a body shop site, and where a site's own images/video live once moved to Blob.
 alter table media add column if not exists bs_site_id int references bs_sites(id) on delete set null;
 alter table bs_sites add column if not exists asset_base text;
+-- Which build of a shop's page files (sites/<slug>/pages) the stored base pages come from. See PAGES_REV.
+alter table bs_sites add column if not exists pages_rev int not null default 1;
 -- Every form submission from a body shop site, kept even if forwarding to the functions app fails.
 create table if not exists bs_leads (
   id          serial primary key,
@@ -221,43 +223,80 @@ create table if not exists bs_requests (
 );
 `;
 
+/**
+ * A shop's stored base pages are imported from sites/<slug>/pages once. After rebuilding those files,
+ * raise the shop's number here: the next deploy then replaces the base pages whose file changed.
+ * Edits made in the studio are kept on top of the new pages (run "Check edits" for that shop afterwards).
+ */
+const PAGES_REV: Record<string, number> = { midland: 2 };
+
 let ready: Promise<void> | null = null;
 /**
  * Creates the body shop tables and, the first time anything asks for them, imports every shop
- * whose pages are in sites/<slug>/pages and that isn't in the database yet.
+ * whose pages are in sites/<slug>/pages and that isn't in the database yet, and refreshes the
+ * base pages of a shop whose PAGES_REV was raised.
  */
 export function ensureBodyShop() {
   return (ready ??= (async () => {
     await sql.unsafe(SCHEMA);
-    const have = new Set((await sql<{ slug: string }[]>`select slug from bs_sites`).map((r) => r.slug));
+    const rows = await sql<{ slug: string; pages_rev: number }[]>`select slug, pages_rev from bs_sites`;
+    const have = new Map(rows.map((r) => [r.slug, r.pages_rev]));
     for (const r of ROSTER) {
-      if (!have.has(r.slug) && existsSync(path.join(sitesDir(), r.slug, 'pages'))) await importSite(r.slug);
+      if (!existsSync(path.join(sitesDir(), r.slug, 'pages'))) continue;
+      const rev = PAGES_REV[r.slug] ?? 1;
+      if (!have.has(r.slug)) {
+        await importSite(r.slug);
+        if (rev > 1) await sql`update bs_sites set pages_rev = ${rev} where slug = ${r.slug}`;
+      } else if (rev > have.get(r.slug)!) {
+        await refreshBasePages(r.slug, rev);
+      }
     }
   })().catch((e) => { ready = null; throw e; }));
 }
 
 function sitesDir() { return path.join(process.cwd(), 'sites'); }
 
-/** Loads a site's pre-rendered pages from sites/<slug>/pages into the database. */
-export async function importSite(slug: string) {
-  const r = ROSTER.find((x) => x.slug === slug);
-  const dir = path.join(sitesDir(), slug, 'pages');
-  if (!r || !existsSync(dir)) throw new Error(`No files to import for ${slug}`);
+/** Every page file under a shop's pages folder, as the page address and its HTML. */
+function pageFiles(dir: string) {
   const files: string[] = [];
   const walk = (d: string) => readdirSync(d).forEach((f) => {
     const p = path.join(d, f);
     if (statSync(p).isDirectory()) walk(p); else if (f === 'index.html') files.push(p);
   });
   walk(dir);
+  return files.map((f) => {
+    const rel = path.relative(dir, path.dirname(f)).split(path.sep).join('/');
+    return { path: rel ? `/${rel}/` : '/', html: readFileSync(f, 'utf8') };
+  });
+}
+
+/** Replaces the stored base pages that differ from the shop's page files. Pages made in the studio are untouched. */
+async function refreshBasePages(slug: string, rev: number) {
+  const files = pageFiles(path.join(sitesDir(), slug, 'pages'));
+  await sql.begin(async (tx) => {
+    const [site] = await tx<{ id: number }[]>`select id from bs_sites where slug = ${slug} for update`;
+    if (!site) return;
+    for (const { path: p, html } of files) {
+      await tx`
+        update bs_pages set base_html = ${html}, updated_at = now()
+        where site_id = ${site.id} and path = ${p} and md5(base_html) <> md5(${html}::text)`;
+    }
+    await tx`update bs_sites set pages_rev = ${rev} where id = ${site.id}`;
+  });
+}
+
+/** Loads a site's pre-rendered pages from sites/<slug>/pages into the database. */
+export async function importSite(slug: string) {
+  const r = ROSTER.find((x) => x.slug === slug);
+  const dir = path.join(sitesDir(), slug, 'pages');
+  if (!r || !existsSync(dir)) throw new Error(`No files to import for ${slug}`);
+  const files = pageFiles(dir);
   await sql.begin(async (tx) => {
     const [site] = await tx<{ id: number }[]>`
       insert into bs_sites (slug, name, city, domains, published_at)
       values (${slug}, ${r.name}, ${r.city}, ${[r.domain, 'www.' + r.domain]}, now())
       on conflict (slug) do update set name = excluded.name returning id`;
-    for (const f of files) {
-      const html = readFileSync(f, 'utf8');
-      const rel = path.relative(dir, path.dirname(f)).split(path.sep).join('/');
-      const p = rel ? `/${rel}/` : '/';
+    for (const { path: p, html } of files) {
       const title = (html.match(/<title>([^<]*)<\/title>/)?.[1] ?? p).split(' | ')[0].trim();
       await tx`
         insert into bs_pages (site_id, path, title, base_html, published_at, published_by)
