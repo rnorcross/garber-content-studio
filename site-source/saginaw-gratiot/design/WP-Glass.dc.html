@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Auto Glass Repair — current design</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Poppins:wght@300;400;700&amp;family=Roboto:wght@100;300;400;600&amp;family=Work+Sans:wght@300;400;600;800;900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0085cf}
+</style>
+</helmet>
+<div style="width: 100%; background: #ffffff; color: #000000; font-family: Poppins, sans-serif;">
+
+  <dc-import name="WP-Header" active="services" hint-size="100%,124px"></dc-import>
+  <dc-import name="WP-Hero" title="Auto Glass Repair" hint-size="100%,367px"></dc-import>
+  <div style="position: relative; z-index: 1; margin-top: -112px;">
+    <dc-import name="WP-InfoBar" hint-size="100%,189px"></dc-import>
+  </div>
+
+  <section style="padding: 100px 75px 0;">
+    <div style="max-width: 1275px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px 60px; align-items: flex-start;">
+      <img src="/_blob/92b1ed0eafa62b8f61907545ef57f4c1" alt="Technician repairing auto glass" style="flex: 1 1 480px; min-width: 0; width: 100%; max-width: 618px; aspect-ratio: 618 / 558; object-fit: cover; border-radius: 10px; display: block; margin-top: 10px;">
+      <div style="flex: 1 1 440px; min-width: 0; max-width: 538px; display: flex; flex-direction: column; gap: 20px; padding-top: 40px;">
+        <h2 style="margin: 0; font-family: 'Work Sans', sans-serif; font-size: 54px; line-height: 48.6px; font-weight: 800; color: #1e2c5d;">Auto Glass Repair Services</h2>
+        <div style="font-size: 16px; line-height: 36.8px; font-weight: 300; display: flex; flex-direction: column; gap: 14px;">
+          <p style="margin: 0;">Your windshield is a working part of your vehicle’s structure. It supports the roof in a rollover, gives the passenger airbag a surface to deploy against, and keeps occupants inside the vehicle in a crash. A chip or crack weakens all of that, which is why glass damage deserves attention sooner rather than later. The certified technicians at Garber Saginaw Body Shop can repair or replace it for you.</p>
+          <p style="margin: 0;">Windshields are made of laminated safety glass: two sheets of glass bonded to a clear layer of polyvinyl butyral. When laminated glass breaks, the pieces stay stuck to that inner layer instead of flying into the cabin. Side and rear windows are usually tempered glass, which is heat-treated to crumble into small, blunt pieces. Each type calls for its own repair approach.</p>
+          <p style="margin: 0;">Small chips and short cracks can often be repaired. If the damage is small, away from the edge of the glass, and not in front of a camera or sensor, we inject a clear resin that fills the break and bonds with the glass, then cure it with ultraviolet light. The repair restores strength, keeps the crack from spreading, and is hard to find afterward.</p>
+          <p style="margin: 0;">Larger cracks, damage in the driver’s line of sight, and broken tempered glass call for replacement. We remove the damaged glass, prepare the opening with the correct primers, and set the new glass with urethane adhesive following the manufacturer’s procedures. We vacuum the interior thoroughly to pick up any fragments, and the same service is available for side windows and back glass.</p>
+          <p style="margin: 0;">As an I-CAR Gold Class Certified collision center, Garber Saginaw Body Shop provides auto glass repair for drivers throughout Saginaw and the Great Lakes Bay Region. Our work is backed by a written lifetime warranty, and we work with all insurance providers. Many policies cover glass repair with little or no deductible.</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <a href="WP-Estimate.dc.html" style="width: 190px; white-space: nowrap; box-sizing: border-box; text-align: center; padding: 12px 24px; font-family: 'Work Sans', sans-serif; font-size: 13px; line-height: 13px; text-transform: uppercase; text-decoration: none; background: #0085cf; border: 1px solid #0085cf; color: #ffffff;">Request Estimate</a>
+          <a href="WP-Contact.dc.html" style="width: 190px; white-space: nowrap; box-sizing: border-box; text-align: center; padding: 12px 24px; font-family: 'Work Sans', sans-serif; font-size: 13px; line-height: 13px; text-transform: uppercase; text-decoration: none; border: 1px solid #0085cf; color: #0085cf;">Contact Us</a>
+        </div>
+        <p style="margin: 0; font-size: 13px; line-height: 16.9px;">or call us at <a href="tel:+19896237215" style="color: #000000; text-decoration: none;">(989) 623-7215</a></p>
+      </div>
+    </div>
+  </section>
+
+  <div style="padding-top: 50px;">
+    <dc-import name="WP-Reviews" hint-size="100%,1180px"></dc-import>
+  </div>
+
+  <div style="padding-top: 75px;">
+    <dc-import name="WP-Footer" hint-size="100%,880px"></dc-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5000}}'>
+class Component extends DCLogic {
+  renderVals() { return { yes: true }; }
+}
+</script>
+</body>
+</html>
