@@ -227,7 +227,7 @@ create table if not exists bs_requests (
  * raise the shop's number here: the next deploy then replaces the base pages whose file changed.
  * Edits made in the studio are kept on top of the new pages (run "Check edits" for that shop afterwards).
  */
-const PAGES_REV: Record<string, number> = { saginaw: 4, midland: 7, 'saginaw-gratiot': 5, 'bay-city': 5, rochester: 4, 'rf-collision': 6, 'ft-pierce': 6, 'green-cove': 4 };
+const PAGES_REV: Record<string, number> = { saginaw: 4, midland: 7, 'saginaw-gratiot': 6, 'bay-city': 5, rochester: 4, 'rf-collision': 6, 'ft-pierce': 6, 'green-cove': 4 };
 
 /**
  * Built pages whose address changed, old then new. Applied to every shop the next time its
@@ -238,6 +238,8 @@ const PAGE_MOVES: [string, string][] = [
   ['/collision-repair-services/auto-glass-repair-2/', '/collision-repair-services/auto-glass-repair/'],
   // Bay City keeps its old site's About address (only Bay City has a page file there).
   ['/about-garber-collision-center/', '/about-garber-bay-city-body-shop/'],
+  // Garber Saginaw Body Shop keeps its old site's About address (only that shop has this page file).
+  ['/about-garber-collision-center/', '/about-garber-saginaw-body-shop/'],
 ];
 
 /**
@@ -246,6 +248,7 @@ const PAGE_MOVES: [string, string][] = [
  */
 const SHOP_REDIRECTS: Record<string, [string, string][]> = {
   'bay-city': [['/book-appointment/', '/request-estimate/']],
+  'saginaw-gratiot': [['/book-appointment/', '/request-estimate/']],
 };
 
 let ready: Promise<void> | null = null;
