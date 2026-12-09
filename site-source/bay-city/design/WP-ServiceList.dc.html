@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Services accordion</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Poppins:wght@300;400;700&amp;family=Roboto:wght@100;300;400;600&amp;family=Work+Sans:wght@300;400;600;800;900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0085cf}
+</style>
+</helmet>
+<div style="width: 100%; display: flex; flex-direction: column; font-family: Poppins, sans-serif; color: #000000;">
+        <sc-for list="{{faq}}" as="f" hint-placeholder-count="9">
+          <div style="border-bottom: 1px solid #ececec;">
+            <button type="button" onClick="{{f.toggle}}" aria-expanded="{{f.expanded}}" style="width: 100%; display: flex; align-items: center; gap: 16px; padding: 30px; border: 0; background: none; cursor: pointer; text-align: left; font-family: 'Work Sans', sans-serif; font-size: 21px; font-weight: 600; color: #000000;">
+              <span aria-hidden="true" style="flex: 0 0 auto; width: 16px; font-size: 22px; line-height: 1; color: #0085cf;">{{f.icon}}</span>
+              <span>{{f.title}}</span>
+            </button>
+            <sc-if value="{{f.open}}" hint-placeholder-val="{{no}}">
+              <p style="margin: 0; padding: 0 30px 30px 62px; font-size: 16px; line-height: 30px; font-weight: 300;">{{f.body}}</p>
+            </sc-if>
+          </div>
+        </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"set":{"editor":"enum","options":["services","process","faq"],"default":"services"},"$preview":{"width":1140,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { open: -1 }; }
+  componentDidUpdate(prev) { if (prev.set !== this.props.set && this.state.open !== -1) this.setState({ open: -1 }); }
+  renderVals() {
+    const sets = {};
+    sets.process = [
+      ["Traditional Dent Removal","When your vehicle has taken a significant hit that stretched the metal, or a dent is too deep to work out, traditional dent repair is the right solution. Our team removes the body panels, taillights, and interior components needed to reach the dent, fills and shapes the damaged area, and finishes with precision painting using our computerized paint-matching system."],
+      ["Bumper Repair","Bumpers protect your vehicle’s structure by absorbing impact during a collision. At Garber Bay City Body Shop, our technicians restore your bumper to its original factory finish, with precise paint blending for a seamless result."],
+      ["Fender Repair","We know how important it is to get your vehicle back to its pre-accident condition. Our technicians reshape and fit your fender to its original specifications, then prime, sand, and paint it using computerized paint matching for a finish that blends with the rest of your vehicle."],
+      ["Auto Paint Repair","Paint chips, scratches, and dings are frustrating to look at. We start with a careful cleaning of the damaged area, followed by prep work, primer, and paint mixed with our computerized color-matching system. A final buff and polish completes the job."],
+      ["Paintless Dent Repair","Paintless dent repair is a less invasive alternative to traditional dent removal that works with the flexibility of your vehicle’s original factory paint. Our technicians work the dent out with techniques like kneading and suction, leaving the paint undamaged. The result is a cost-effective repair with a shorter turnaround time."],
+      ["Aluminum Body Repair","Aluminum is strong, reactive, and needs extra care when it comes to repairs. Garber Bay City Body Shop follows the manufacturer’s repair procedures for aluminum panels to ensure the work is performed properly."],
+      ["Auto Glass Repair","Whether you’re dealing with a crack, a chip, or glass shattered in a collision, prompt repair matters for the safety of you and your passengers. Our technicians repair both laminated and tempered glass, using quality resins and tools to ensure proper sealing."],
+      ["Auto Painting","From minor dings, dents, and stone chips to restoring entire panels to factory specifications, our team has extensive experience in auto painting. Using computerized color-matching software, our technicians prepare, prime, paint, and blend to achieve a seamless finish."],
+      ["Windshield Repairs","Your windshield is made of two sheets of glass bonded by a layer of polyvinyl butyral, and it supports a significant portion of your vehicle’s weight in a rollover accident. Even minor chips and cracks can compromise its strength. Our technicians handle windshield repair and replacement to manufacturer specifications, so you can drive with peace of mind."]
+    ];
+    sets.faq = [
+      ["What is your average repair time?","Most repairs take four to five days from start to finish. If there is ever a delay, the Garber Bay City Body Shop team will keep you informed."],
+      ["Can my insurance company tell me what repair shop to use, or can I pick one for myself?","The choice is yours. Michigan law gives you the right to choose which facility repairs your vehicle. Garber Bay City Body Shop works with all major insurance companies."],
+      ["Do your technicians use OEM or aftermarket parts?","We use both OEM and aftermarket parts, depending on your insurance company’s direction."],
+      ["What are my options for a rental car while my vehicle is being repaired?","We coordinate rental vehicles with your insurance company. Let us know when you schedule your repair that you’ll need one, and we’ll help get it lined up."],
+      ["Do you offer a shuttle?","Yes. Garber Bay City Body Shop offers a complimentary shuttle service if you need help getting to work or back home after dropping off your vehicle."],
+      ["What training do your technicians have?","Our Garber Bay City Body Shop technicians are insured and state licensed, with paint, ASE, and I-CAR training."],
+      ["How do I set up an appointment or get an estimate?","Request an estimate online in a couple of minutes, or call us at (989) 963-5671. Tell us about your vehicle and the damage, and pick a day and time that works for you."],
+      ["Do you stand behind your work?","Yes. Garber Bay City Body Shop stands behind the workmanship on our repairs. Parts are covered by the manufacturer’s warranty or, for alternative parts, your insurance company’s warranty. Ask our team what coverage applies to your repair."],
+      ["I’m unsure how to approach my insurance company about my claim. Can Garber Bay City Body Shop help?","Of course. We assist with insurance claims and payments, and our estimators work with your insurance provider on the estimate and approvals so you don’t have to be the go-between."],
+      ["I have a few other dings and dents that aren’t related to my claim. Can I get them repaired at the same time?","Yes. We can put together a separate quote for damage that isn’t part of your claim, so you can decide whether to have it all taken care of in one visit."]
+    ];
+    sets.services = [
+      ["Traditional Dent Removal","At Garber Bay City Body Shop in Bay City, Michigan, you can depend on our auto dent removal service. Whether your vehicle has endured an impact that stretched the metal or has a deep-seated dent, traditional dent repair offers the ideal solution. Our team carefully disassembles the necessary body panels, taillights, and interior components to reach the dent, fills and shapes the area, and paints it using our computerized paint-matching system."],
+      ["Bumper Repair","Bumpers play a crucial role in protecting your vehicle’s structure by absorbing impact during collisions. At Garber Bay City Body Shop, our technicians restore your bumper to its original factory finish. Our repair process includes precise paint blending for a seamless result."],
+      ["Fender Repair","We recognize the importance of restoring your vehicle to its pre-accident condition. Our skilled technicians reshape and fit your fender to its original specifications. Using computer paint-match technology, we prime, sand, and paint the repaired fender for a finish that revitalizes your vehicle’s appearance."],
+      ["Auto Paint Repair","We understand how frustrating it can be to see paint chips, scratches, and dings on your vehicle. We start with a meticulous cleaning of the damaged area, followed by precise prep work, priming, and painting with our computerized color-matching system. We complete the process with a final buff and polish."],
+      ["Paintless Dent Repair","Our paintless dent repair method offers a less invasive alternative to traditional dent removal by using the flexibility of your vehicle’s original factory paint. Our technicians work the dent out using techniques like kneading and suction, so the paint remains undamaged. It’s a cost-effective, efficient repair that reduces turnaround time and gets you back on the road sooner."],
+      ["Aluminum Body Repair","Aluminum is strong, reactive, and needs extra care when it comes to repairs. Garber Bay City Body Shop follows the manufacturer’s repair procedures for aluminum panels to ensure the work is performed properly."],
+      ["Auto Glass Repair","We recognize how important it is to repair damaged glass on your vehicle. Whether you’re dealing with a crack, a chip, or glass shattered in a collision, prompt repair is essential for the safety of you and your passengers. Our technicians repair both laminated and tempered glass, using quality resins and tools to ensure proper sealing."],
+      ["Auto Painting","Our team has extensive experience in auto painting and handles a range of repairs, from minor dings, dents, and stone chips to restoring entire vehicle panels to factory specifications. Using computerized color-matching software, our technicians prepare, prime, paint, and blend to achieve a seamless finish."],
+      ["Windshield Repairs","Your windshield is composed of two sheets of glass bonded by a layer of polyvinyl butyral, which supports a significant portion of your vehicle’s weight during a rollover accident. Even minor chips and cracks can compromise its structural integrity. Our technicians handle windshield repair and replacement, using quality materials and following manufacturer specifications, whether you need a minor repair or a complete replacement."]
+    ];
+    const items = sets[this.props.set ?? 'services'] || sets.services;
+    const faq = items.map(([title, body], k) => {
+      const open = this.state.open === k;
+      return { title, body, open, expanded: String(open), icon: open ? '−' : '+', toggle: () => this.setState({ open: open ? -1 : k }) };
+    });
+    return { no: false, faq };
+  }
+}
+</script>
+</body>
+</html>

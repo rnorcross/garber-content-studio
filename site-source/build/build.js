@@ -293,11 +293,11 @@ for (const f of fs.readdirSync(path.join(OUT, 'img'))) {
     const file = path.join(OUT, routes[name], 'index.html');
     await page.goto('http://localhost:8099' + routes[name] + '?prerender', { waitUntil: 'load' });
     await page.waitForFunction(() => document.getElementById('app').children.length > 0);
-    OG_ITEMS.push(await page.evaluate(({ route, brand }) => {
+    OG_ITEMS.push(await page.evaluate(({ route, brand, estTitle }) => {
       const h1 = document.querySelector('#app h1');
       const logo = brand ? document.querySelector('#app img[alt="' + brand + '"]') : null;
-      return { route, title: route === '/request-estimate/' ? 'Request a Free Collision Repair Estimate' : /confirmation/.test(route) ? 'Request a Free Collision Repair Estimate' : (h1 ? h1.textContent : document.title.split(' | ')[0]).replace(/\s+/g, ' ').trim(), brandLogo: logo ? logo.getAttribute('src') : null };
-    }, { route: routes[name], brand: (brands.find(x => 'WP-' + x === name) || null) }));
+      return { route, title: route === '/request-estimate/' ? estTitle : /confirmation/.test(route) ? estTitle : (h1 ? h1.textContent : document.title.split(' | ')[0]).replace(/\s+/g, ' ').trim(), brandLogo: logo ? logo.getAttribute('src') : null };
+    }, { route: routes[name], estTitle: CFG.estimateTitle || 'Request a Free Collision Repair Estimate', brand: (brands.find(x => 'WP-' + x === name) || null) }));
     // Mark images that sit in the first screen (desktop or phone) as eager; the biggest gets high priority.
     const firstScreen = async (w, h) => {
       await page.setViewportSize({ width: w, height: h });
