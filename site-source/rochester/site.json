@@ -1,0 +1,80 @@
+{
+  "slug": "rochester",
+  "name": "Garber Collision Center",
+  "shortName": "Garber Collision Center",
+  "domain": "garbercollisioncenter.com",
+  "city": "Rochester",
+  "region": "NY",
+  "street": "3890 W Henrietta Rd",
+  "zip": "14623",
+  "phone": "(585) 252-5822",
+  "geo": [
+    43.0793,
+    -77.6338
+  ],
+  "mapUrl": "https://www.google.com/maps/place/Garber+Collision/data=!4m2!3m1!1s0x0:0x35a3a7cdc1b63b1e",
+  "gtm": "GTM-PZ75HWT",
+  "social": [
+    "https://www.facebook.com/GarberHonda/",
+    "https://www.instagram.com/garberhondany/",
+    "https://www.tiktok.com/@garberhondany/",
+    "https://www.youtube.com/@GarberHondaRochester",
+    "https://www.linkedin.com/company/garber-honda"
+  ],
+  "area": [
+    "Rochester",
+    "Henrietta",
+    "Brighton",
+    "Pittsford"
+  ],
+  "county": "Monroe County, New York",
+  "brands": [
+    "Acura",
+    "Audi",
+    "BMW",
+    "Buick",
+    "Cadillac",
+    "Chevrolet",
+    "Chrysler",
+    "Dodge",
+    "Ford",
+    "GMC",
+    "Honda",
+    "Hyundai",
+    "Jeep",
+    "Kia",
+    "Lexus",
+    "Lincoln",
+    "Mazda",
+    "Mercedes-Benz",
+    "Nissan",
+    "Porsche",
+    "RAM",
+    "Subaru",
+    "Tesla",
+    "Toyota",
+    "Volkswagen",
+    "Volvo"
+  ],
+  "gmBrands": [],
+  "images": {
+    "logo": "a1d1a0de00000000000000000000a001",
+    "hero": "a1d1a0de00000000000000000000e004"
+  },
+  "heroVideos": [
+    "https://www.garbercareers.com/wp-content/uploads/2019/07/Honda-Body-Header.mp4"
+  ],
+  "descriptions": {
+    "WP-ReviewsPage": "Read customer reviews of Garber Collision Center, the I-CAR Gold Class certified collision center on W. Henrietta Road in Rochester, NY.",
+    "WP-About": "Garber Collision Center is an I-CAR Gold Class certified body shop at 3890 W Henrietta Rd in Rochester, NY, backed by over a century of Garber automotive experience.",
+    "WP-Article8Things": "Eight things to know before getting your car repaired after an accident: your right to choose a body shop, estimates, New York no-fault insurance, warranties and more.",
+    "WP-Brands": "Collision repair for every major make in Rochester, NY, including Honda, Acura, Audi, Porsche, Chevrolet, Ford, Toyota, BMW, Mercedes-Benz and more."
+  },
+  "stateName": "New York",
+  "areaName": "Greater Rochester area",
+  "hours": {
+    "opens": "07:00",
+    "closes": "17:00",
+    "label": "7am\u20135pm"
+  }
+}

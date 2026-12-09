@@ -1,21 +1,26 @@
 // SEO head tags + schema.org JSON-LD for every page.
 // Canonical URLs point at the production domain so the Vercel copy never competes with it.
-let CFG, BASE, NAME, BIZ, PHONE, SOCIAL, MAP, AREA, BRANDS;
+let CFG, BASE, NAME, BIZ, PHONE, SOCIAL, MAP, AREA, BRANDS, STATE, AREA_NAME, HOURS;
+const brandFile = b => 'WP-' + b.replace(/[^A-Za-z]/g, '');
 const SAG = 'Garber Collision Center of Saginaw';
 // The descriptions below are written for the first shop; loc() turns them into this shop's.
 function loc(t) {
   return t.split(SAG).join(CFG.name).split('5895 State St').join(CFG.street).split('Saginaw, MI 48603').join(`${CFG.city}, ${CFG.region} ${CFG.zip}`)
-    .split('(989) 474-3816').join(CFG.phone).split('Saginaw').join(CFG.city);
+    .split('(989) 474-3816').join(CFG.phone).split('Saginaw, MI').join(`${CFG.city}, ${CFG.region}`).split('Saginaw').join(CFG.city)
+    .split('Great Lakes Bay Region').join(AREA_NAME).split('Michigan').join(STATE).split('7:30am–5:30pm').join(HOURS.label);
 }
 function setup(cfg) {
   CFG = cfg; BASE = 'https://' + cfg.domain; NAME = cfg.name; BIZ = BASE + '/#business';
   PHONE = '+1-' + cfg.phone.replace(/\D/g, '').replace(/(\d{3})(\d{3})(\d{4})/, '$1-$2-$3');
   SOCIAL = cfg.social; MAP = cfg.mapUrl; BRANDS = cfg.brands;
-  AREA = cfg.area.map(name => ({ '@type': 'City', name, containedInPlace: { '@type': 'State', name: 'Michigan' } }))
-    .concat([{ '@type': 'AdministrativeArea', name: cfg.county }, { '@type': 'Place', name: 'Great Lakes Bay Region, Michigan' }]);
+  // Optional per shop; the defaults are the Michigan shops' values.
+  STATE = cfg.stateName || 'Michigan'; AREA_NAME = cfg.areaName || 'Great Lakes Bay Region';
+  HOURS = Object.assign({ opens: '07:30', closes: '17:30', label: '7:30am–5:30pm' }, cfg.hours || {});
+  AREA = cfg.area.map(name => ({ '@type': 'City', name, containedInPlace: { '@type': 'State', name: STATE } }))
+    .concat([{ '@type': 'AdministrativeArea', name: cfg.county }, { '@type': 'Place', name: AREA_NAME + ', ' + STATE }]);
   for (const b of BRANDS) {
     const n = b === 'RAM' ? 'Ram' : b;
-    DESC['WP-' + b] = `${n} body shop in ${cfg.city}, ${cfg.region}. ${cfg.gmBrands.includes(b) ? 'GM certified and I-CAR Gold Class' : 'I-CAR Gold Class certified'} ${n} collision repair with OEM parts and a written lifetime warranty. Free estimates.`;
+    DESC[brandFile(b)] = `${n} body shop in ${cfg.city}, ${cfg.region}. ${cfg.gmBrands.includes(b) ? 'GM certified and I-CAR Gold Class' : 'I-CAR Gold Class certified'} ${n} collision repair with OEM parts and a written lifetime warranty. Free estimates.`;
   }
 }
 
@@ -56,13 +61,13 @@ function business(img) {
     url: BASE + '/',
     logo: BASE + '/img/' + CFG.images.logo + '.webp',
     image: img,
-    description: `I-CAR Gold Class certified collision repair and auto body shop in ${CFG.city}, Michigan, serving the Great Lakes Bay Region.`,
+    description: `I-CAR Gold Class certified collision repair and auto body shop in ${CFG.city}, ${STATE}, serving the ${AREA_NAME}.`,
     telephone: PHONE,
     address: { '@type': 'PostalAddress', streetAddress: CFG.street, addressLocality: CFG.city, addressRegion: CFG.region, postalCode: CFG.zip, addressCountry: 'US' },
     geo: { '@type': 'GeoCoordinates', latitude: CFG.geo[0], longitude: CFG.geo[1] },
     hasMap: MAP,
     sameAs: [MAP, ...SOCIAL],
-    openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '07:30', closes: '17:30' }],
+    openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: HOURS.opens, closes: HOURS.closes }],
     areaServed: AREA,
     hasCredential: { '@type': 'EducationalOccupationalCredential', name: 'I-CAR Gold Class', credentialCategory: 'certification', recognizedBy: { '@type': 'Organization', name: 'I-CAR', url: 'https://www.i-car.com' } },
     knowsAbout: ['Collision repair', 'Auto body repair', 'Paintless dent repair', 'Auto painting', 'Aluminum body repair', 'Auto glass repair', 'Insurance claims'],
@@ -86,7 +91,7 @@ function seoHead({ cfg, name, route, title, heroImg, faq, routes, brandContent }
   const img = BASE + '/img/' + heroImg + '.webp';
   const ogImg = BASE + '/og/' + require('./og.js').slugFor(route) + '.jpg';
   const crumbs = [{ name: 'Home', url: BASE + '/' }];
-  const brand = BRANDS.find(b => 'WP-' + b === name);
+  const brand = BRANDS.find(b => brandFile(b) === name);
   const pageName = title.split(' | ')[0];
   const bc = brand && brandContent ? brandContent[brand.toLowerCase()] : null;
   const pageFaq = name === 'WP-FAQ' ? faq : bc ? bc.faq : null;

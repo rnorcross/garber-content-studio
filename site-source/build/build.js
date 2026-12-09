@@ -26,7 +26,9 @@ const routes = {
   'WP-EstimateThanks': '/request-estimate/confirmation/', 'WP-ContactThanks': '/contact-us/confirmation/',
   'WP-Article8Things': '/8-things-you-should-know-before-having-your-car-repaired/'
 };
-brands.forEach(b => { routes['WP-' + b] = S + b.toLowerCase() + '-collision-repair/'; });
+// A brand's design file is WP-<letters of its name> (Mercedes-Benz -> WP-MercedesBenz).
+const brandFile = b => 'WP-' + b.replace(/[^A-Za-z]/g, '');
+brands.forEach(b => { routes[brandFile(b)] = S + b.toLowerCase() + '-collision-repair/'; });
 
 function linkify(s) {
   return s.replace(/(WP-[A-Za-z]+)\.dc\.html/g, (m, n) => routes[n] || m);
@@ -114,7 +116,7 @@ function pageTitle(name, c) {
   if (name === 'WP-Home') return `${SITE} | Collision Repair in ${PLACE}`;
   let t = c.heroTitle;
   if (!t || t.includes('{{')) {
-    const b = brands.find(x => 'WP-' + x === name);
+    const b = brands.find(x => brandFile(x) === name);
     if (b) return `${b === 'RAM' ? 'Ram' : b} Collision Repair & Body Shop in ${PLACE} | ${CFG.shortName}`;
     t = c.title.replace(/ — current design$/, '');
   }
@@ -297,7 +299,7 @@ for (const f of fs.readdirSync(path.join(OUT, 'img'))) {
       const h1 = document.querySelector('#app h1');
       const logo = brand ? document.querySelector('#app img[alt="' + brand + '"]') : null;
       return { route, title: route === '/request-estimate/' ? 'Request a Free Collision Repair Estimate' : /confirmation/.test(route) ? 'Request a Free Collision Repair Estimate' : (h1 ? h1.textContent : document.title.split(' | ')[0]).replace(/\s+/g, ' ').trim(), brandLogo: logo ? logo.getAttribute('src') : null };
-    }, { route: routes[name], brand: (brands.find(x => 'WP-' + x === name) || null) }));
+    }, { route: routes[name], brand: (brands.find(x => brandFile(x) === name) || null) }));
     // Mark images that sit in the first screen (desktop or phone) as eager; the biggest gets high priority.
     const firstScreen = async (w, h) => {
       await page.setViewportSize({ width: w, height: h });

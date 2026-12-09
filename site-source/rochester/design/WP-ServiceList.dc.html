@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Services accordion</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Poppins:wght@300;400;700&amp;family=Roboto:wght@100;300;400;600&amp;family=Work+Sans:wght@300;400;600;800;900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0085cf}
+</style>
+</helmet>
+<div style="width: 100%; display: flex; flex-direction: column; font-family: Poppins, sans-serif; color: #000000;">
+        <sc-for list="{{faq}}" as="f" hint-placeholder-count="9">
+          <div style="border-bottom: 1px solid #ececec;">
+            <button type="button" onClick="{{f.toggle}}" aria-expanded="{{f.expanded}}" style="width: 100%; display: flex; align-items: center; gap: 16px; padding: 30px; border: 0; background: none; cursor: pointer; text-align: left; font-family: 'Work Sans', sans-serif; font-size: 21px; font-weight: 600; color: #000000;">
+              <span aria-hidden="true" style="flex: 0 0 auto; width: 16px; font-size: 22px; line-height: 1; color: #0085cf;">{{f.icon}}</span>
+              <span>{{f.title}}</span>
+            </button>
+            <sc-if value="{{f.open}}" hint-placeholder-val="{{no}}">
+              <p style="margin: 0; padding: 0 30px 30px 62px; font-size: 16px; line-height: 30px; font-weight: 300;">{{f.body}}</p>
+            </sc-if>
+          </div>
+        </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"set":{"editor":"enum","options":["services","process","faq"],"default":"services"},"$preview":{"width":1140,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { open: -1 }; }
+  componentDidUpdate(prev) { if (prev.set !== this.props.set && this.state.open !== -1) this.setState({ open: -1 }); }
+  renderVals() {
+    const sets = {};
+    sets.process = [
+      ["Traditional Dent Removal", "Traditional dent repair is an excellent choice when the metal of your vehicle is stretched upon impact or when the dent is too deep to extract, damaging the paint. We remove the body panels, taillights, and interior panels as necessary to reach the dent, apply Bondo to fill it and then use Garber Collision Center’s computerized paint-matching system to finish it off."],
+      ["Bumper Repair", "The bumper is a vital part of your vehicle, designed to protect the structure by absorbing impact forces during an accident. That’s why you should trust the I-CAR Gold Class certified technicians at Garber Collision Center to repair it for you. We’ll repair or replace it using Original Equipment Manufacturer parts, while our computerized paint-matching technology restores its original factory finish."],
+      ["Fender Repair", "Whether your vehicle is made of aluminum, steel, or carbon fiber, Garber Collision Center’s expert technicians can restore the fender to its pre-accident condition. Our I-CAR Gold Class certified team repairs the fender by manipulating the material to its original shape and fit. Once the fender is repaired, it’s primed, sanded, and painted using state-of-the-art computerized paint matching, ensuring your vehicle looks as good as new."],
+      ["Auto Paint Repair", "No one likes paint chips, scratches, or dings on their car. That’s why the I-CAR Gold Class certified Garber Collision Center provides paint-finishing services to get your vehicle looking new again. Our technicians prep, prime, and paint the affected area using an advanced computerized color-matching system. They finish off with a final buff and polish before sending you on your way with a written lifetime warranty."],
+      ["Paintless Dent Repair", "Garber Collision Center leads the industry in paintless dent repair. A less invasive alternative to traditional dent removal, paintless dent repair works with the flexibility of the original factory paint to restore the vehicle to like-new condition. During the repair process, the technician will knead or use suction to remove the dent without affecting the paint, making for a quick and inexpensive repair."],
+      ["Aluminum Body Repair", "Aluminum body repair requires special handling. Aluminum is strong, reactive, and needs extra care when it comes to repairs. Garber Collision Center in Rochester is I-CAR Gold Class Certified in aluminum repairs, providing an isolated repair space and state-of-the-art equipment to ensure the work is performed properly. Your repair also comes with a written lifetime warranty and complimentary vehicle detailing."],
+      ["Auto Glass Repair", "If your vehicle’s laminated glass becomes cracked, chipped, or shattered, timely repair is essential to ensure the safety of you and your passengers. As an I-CAR Gold Class certified facility, Garber Collision Center’s technicians are experts in laminated and tempered glass repair. We’re committed to restoring your vehicle’s glass to its original factory specifications by using OEM resins and high-quality tools to ensure proper sealing."],
+      ["Auto Painting", "Automotive painting is an art, demanding meticulous care and attention to detail. Whether we’re repairing minor dings and dents or restoring entire sheets to factory specifications, Garber Collision Center’s expert technicians have you covered. Using advanced computerized color-matching software, our techs can prep, prime, paint, and blend to ensure a flawless finish. It’s the gold standard in automotive painting and you’ll only get it at Garber Collision Center."],
+      ["Windshield Repairs", "The windshield consists of two sheets of glass held together by a layer of resin and supports up to 70% of the vehicle’s weight in a rollover accident. Chips and cracks can severely compromise the structural integrity of the windshield, posing a serious safety risk in the event of an accident. As an I-CAR Gold Class certified body shop, Garber Collision Center is dedicated to the safety of you and your passengers. Our technicians can repair or replace your windshield to the standards set by the vehicle manufacturer in no time at all."]
+    ];
+    sets.faq = [
+      ["What vehicle options do I have while my car is in the shop?", "Garber Collision Center can help keep you moving while your vehicle is being repaired. When you drop your vehicle off, just let us know if you’ll need a rental vehicle while yours is being repaired, and we’ll get the process started for you. We’ll work with your insurance company to secure rental reimbursement and even shuttle you right over to the car rental facility."],
+      ["What if I do not have rental coverage on my insurance policy?", "You can still rent a car while yours is being repaired, even if you don’t have rental coverage included in your insurance policy. Just let us know you don’t have rental reimbursement through your insurance provider and we’ll secure a competitive rate through a local rental company."],
+      ["How are the technicians at Garber Collision Center trained and certified?", "Garber Collision Center’s technicians are experts in the field, standing apart from the competition by offering the following certifications: I-CAR Gold Class: Garber Collision Center is proud to be an I-CAR Gold Class service center. I-CAR Gold Class recognition is the highest level of distinction in the body shop industry, indicating the shop prioritizes complete, safe, and quality repairs that support original equipment manufacturer standards. Honda and Acura Certified Collision Repair: With a dedication to quality, customer satisfaction, and genuine Honda and Acura parts, Garber Collision Center is a certified collision repair facility for Honda and Acura vehicles. ASE Certification: ASE certification promotes excellence in vehicle repair, service, and parts distribution. By becoming ASE-certified, our techs have proven themselves as knowledgeable professionals in the field of automotive repair."],
+      ["What kind of parts do you use?", "Garber Collision Center is committed to using Original Equipment Manufacturer parts on every repair possible. OEM parts offer greater quality assurance because the replaced part is identical to the original and features a manufacturer-backed warranty."],
+      ["Do you warranty your work?", "Absolutely! Every repair performed at Garber Collision Center in Rochester is backed by a written lifetime warranty. If you have any questions or concerns about your repair, just give us a call and we’ll get you taken care of."],
+      ["I’m unsure how to approach my insurance company about my claim. Can Garber Collision Center help?", "Of course! We have designated insurance liaisons on staff who can answer questions or help handle paperwork. Our liaisons will work with your insurance provider to negotiate your claim and ensure you’re getting the best price possible."],
+      ["How long do collision repairs take?", "Every repair is different, so the time to complete will vary. Garber Collision Center will keep you in the loop and provide timely updates of where your vehicle is at in the repair process."],
+      ["I have a few other dings and dents in my vehicle that aren’t related to my claim. Can I get them repaired at the same time?", "Yes! Garber Collision Center is proud to offer Unrelated Damage Repair, where we repair damage unrelated to your claim for one price. Whether the scratch or ding was a part of the accident or not, we’ll take care of it for you."],
+      ["Do I have to set up an appointment for an estimate?", "No. At Garber Collision Center, we understand life is busy and you may not have time to make an appointment. You can just drop by at any time and one of our expert technicians can help you. If you’re more comfortable making an appointment though, we’re happy to accommodate."],
+      ["My insurance provider told me to take my vehicle to a specific repair shop. Do I have to follow their recommendations?", "No. Law mandates that insurance companies cannot dictate what repair facility you bring your vehicle to. Garber Collision Center maintains an excellent relationship with all major insurance companies and is happy to work with your insurance during the repair process."]
+    ];
+    sets.services = [
+      ["Traditional Dent Removal", "Traditional dent repair is an excellent choice when the metal of your vehicle is stretched upon impact or when the dent is too deep to extract, damaging the paint. We remove the body panels, taillights, and interior panels as necessary to reach the dent, apply Bondo to fill it and then use Garber Collision Center’s computerized paint-matching system to finish it off."],
+      ["Bumper Repair", "The bumper is a vital part of your vehicle, designed to protect the structure by absorbing impact forces during an accident. That’s why you should trust the I-CAR Gold Class certified technicians at Garber Collision Center to repair it for you. We’ll repair or replace it using Original Equipment Manufacturer parts, while our computerized paint-matching technology restores its original factory finish."],
+      ["Fender Repair", "Whether your vehicle is made of aluminum, steel, or carbon fiber, Garber Collision Center’s expert technicians can restore the fender to its pre-accident condition. Our I-CAR Gold Class certified team repairs the fender by manipulating the material to its original shape and fit. Once the fender is repaired, it’s primed, sanded, and painted using state-of-the-art computerized paint matching, ensuring your vehicle looks as good as new."],
+      ["Auto Paint Repair", "No one likes paint chips, scratches, or dings on their car. That’s why the I-CAR Gold Class certified Garber Collision Center provides paint-finishing services to get your vehicle looking new again. Our technicians prep, prime, and paint the affected area using an advanced computerized color-matching system. They finish off with a final buff and polish before sending you on your way with a written lifetime warranty."],
+      ["Paintless Dent Repair", "Garber Collision Center leads the industry in paintless dent repair. A less invasive alternative to traditional dent removal, paintless dent repair works with the flexibility of the original factory paint to restore the vehicle to like-new condition. During the repair process, the technician will knead or use suction to remove the dent without affecting the paint, making for a quick and inexpensive repair."],
+      ["Aluminum Body Repair", "Aluminum is strong, reactive, and needs extra care when it comes to repairs. Garber Collision Center in Rochester is I-CAR Gold Class Certified in aluminum repairs, providing an isolated repair space and state-of-the-art equipment to ensure the work is performed properly. Your repair also comes with a written lifetime warranty and complimentary vehicle detailing."],
+      ["Auto Glass Repair", "If your vehicle’s laminated glass becomes cracked, chipped, or shattered, timely repair is essential to ensure the safety of you and your passengers. As an I-CAR Gold Class Certified facility, Garber Collision Center’s technicians are experts in laminated and tempered glass repair. We’re committed to restoring your vehicle’s glass to its original factory specifications by using OEM resins and high-quality tools to ensure proper sealing."],
+      ["Auto Painting", "Automotive painting is an art, demanding meticulous care and attention to detail. Whether we’re repairing minor dings and dents or restoring entire sheets to factory specifications, Garber Collision Center’s expert technicians have you covered. Using advanced computerized color-matching software, our techs can prep, prime, paint, and blend to ensure a flawless finish. It’s the gold standard in automotive painting and you’ll only get it at Garber Collision Center."],
+      ["Windshield Repairs", "The windshield consists of two sheets of glass held together by a layer of resin and supports up to 70% of the vehicle’s weight in a rollover accident. Chips and cracks can severely compromise the structural integrity of the windshield, posing a serious safety risk in the event of an accident. As an I-CAR Gold Class Certified body shop, Garber Collision Center is dedicated to the safety of you and your passengers. Our technicians can repair or replace your windshield to the standards set by the vehicle manufacturer in no time at all."]
+    ];
+    const items = sets[this.props.set ?? 'services'] || sets.services;
+    const faq = items.map(([title, body], k) => {
+      const open = this.state.open === k;
+      return { title, body, open, expanded: String(open), icon: open ? '−' : '+', toggle: () => this.setState({ open: open ? -1 : k }) };
+    });
+    return { no: false, faq };
+  }
+}
+</script>
+</body>
+</html>
