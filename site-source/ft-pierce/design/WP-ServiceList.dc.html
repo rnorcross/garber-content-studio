@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Services accordion</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Poppins:wght@300;400;700&amp;family=Roboto:wght@100;300;400;600&amp;family=Work+Sans:wght@300;400;600;800;900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0085cf}
+</style>
+</helmet>
+<div style="width: 100%; display: flex; flex-direction: column; font-family: Poppins, sans-serif; color: #000000;">
+        <sc-for list="{{faq}}" as="f" hint-placeholder-count="9">
+          <div style="border-bottom: 1px solid #ececec;">
+            <button type="button" onClick="{{f.toggle}}" aria-expanded="{{f.expanded}}" style="width: 100%; display: flex; align-items: center; gap: 16px; padding: 30px; border: 0; background: none; cursor: pointer; text-align: left; font-family: 'Work Sans', sans-serif; font-size: 21px; font-weight: 600; color: #000000;">
+              <span aria-hidden="true" style="flex: 0 0 auto; width: 16px; font-size: 22px; line-height: 1; color: #0085cf;">{{f.icon}}</span>
+              <span>{{f.title}}</span>
+            </button>
+            <sc-if value="{{f.open}}" hint-placeholder-val="{{no}}">
+              <p style="margin: 0; padding: 0 30px 30px 62px; font-size: 16px; line-height: 30px; font-weight: 300;">{{f.body}}</p>
+            </sc-if>
+          </div>
+        </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"set":{"editor":"enum","options":["services","process","faq"],"default":"services"},"$preview":{"width":1140,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { open: -1 }; }
+  componentDidUpdate(prev) { if (prev.set !== this.props.set && this.state.open !== -1) this.setState({ open: -1 }); }
+  renderVals() {
+    const sets = {};
+    sets.process = [
+      ["Traditional Dent Removal", "Traditional dent repair is the right call when an impact has stretched your vehicle’s metal or a dent is too deep to work out without disturbing the paint. We remove the body panels, taillights, and interior trim needed to reach the dent, fill and shape the damaged area, and finish it with Garber Ft. Pierce Body Shop’s computerized paint-matching system."],
+      ["Bumper Repair", "Your bumper is built to protect your vehicle’s structure by absorbing impact forces in a collision, so it pays to have it repaired properly. Our technicians repair or replace it using Original Equipment Manufacturer parts, and our computerized paint-matching technology restores its original factory finish."],
+      ["Fender Repair", "Whether your vehicle is made of aluminum, steel, or carbon fiber, our technicians can return the fender to its pre-accident condition. We work the material back to its original shape and fit, then prime, sand, and paint it with computerized paint matching so it looks as good as new."],
+      ["Auto Paint Repair", "Nobody likes paint chips, scratches, or dings, and the Florida sun is hard on a damaged finish. Our technicians prep, prime, and paint the affected area using an advanced computerized color-matching system, then finish with a final buff and polish before sending you on your way with a written lifetime warranty."],
+      ["Paintless Dent Repair", "A less invasive alternative to traditional dent removal, paintless dent repair works with the flexibility of your vehicle’s original factory paint. The technician kneads the dent out or lifts it with suction without disturbing the paint, which makes for a quicker, less expensive repair."],
+      ["Aluminum Body Repair", "Aluminum is strong, reactive, and needs special handling. Garber Ft. Pierce Body Shop follows the manufacturer’s repair procedures for aluminum panels so the work is performed properly, and your repair comes with a written lifetime warranty and complimentary vehicle detailing."],
+      ["Auto Glass Repair", "If your vehicle’s glass is cracked, chipped, or shattered, timely repair is essential to the safety of you and your passengers. Our technicians repair laminated and tempered glass to factory specifications, using OEM resins and quality tools to ensure proper sealing."],
+      ["Auto Painting", "Automotive painting takes meticulous care and attention to detail. Whether we’re repairing minor dings and stone chips or refinishing entire panels to factory specifications, our technicians use computerized color-matching software to prep, prime, paint, and blend for a flawless finish."],
+      ["Windshield Repairs", "Your windshield is two sheets of glass held together by a layer of resin, and it helps support the roof in a rollover accident. Chips and cracks can compromise that strength and pose a serious safety risk. Our technicians can repair or replace your windshield to the standards set by your vehicle’s manufacturer."]
+    ];
+    sets.faq = [
+      ["What vehicle options do I have while my car is in the shop?", "Garber Ft. Pierce Body Shop can help keep you moving while your vehicle is being repaired. Let us know when you schedule your repair or drop your vehicle off that you’ll need a rental, and we’ll coordinate it with your insurance company, starting with whether your policy includes rental reimbursement."],
+      ["What if I do not have rental coverage on my insurance policy?", "You can still rent a vehicle while yours is being repaired. Tell our team before your drop-off date that your policy doesn’t include rental reimbursement, and we’ll walk you through your options so you can plan ahead."],
+      ["Who will be working on my vehicle?", "Experienced collision repair technicians who work on every make and model. Garber Ft. Pierce Body Shop is the collision repair division of Garber Buick GMC, backed by more than a century of Garber automotive experience, and we follow the manufacturer’s repair procedures for your vehicle."],
+      ["What kind of parts do you use?", "Garber Ft. Pierce Body Shop is committed to using Original Equipment Manufacturer (OEM) parts on every repair possible. OEM parts are identical to the ones your vehicle was built with and carry a manufacturer-backed warranty."],
+      ["Do you warranty your work?", "Absolutely. Every repair performed at Garber Ft. Pierce Body Shop is backed by a written lifetime warranty. If you have a question or concern about your repair, give us a call at (772) 238-8348 and we’ll take care of you."],
+      ["I’m unsure how to approach my insurance company about my claim. Can Garber Ft. Pierce Body Shop help?", "Of course. Our on-site insurance claims adjuster can answer your questions, handle the paperwork, and work with your insurance provider on your claim so you don’t have to be the go-between."],
+      ["How long do collision repairs take?", "Every repair is different, so the timeline varies. We’ll keep you in the loop with timely updates on where your vehicle is in the repair process."],
+      ["I have a few other dings and dents that aren’t related to my claim. Can I get them repaired at the same time?", "Yes. We document damage that isn’t related to your claim and give you a separate quote for it, so you can decide whether to have everything taken care of in one visit."],
+      ["Do I have to set up an appointment for an estimate?", "No. Stop by any time during shop hours, Monday through Friday from 8:00am to 5:00pm, and one of our estimators can help you. If you’d rather pick a time, request an estimate online or give us a call."],
+      ["My insurance provider told me to take my vehicle to a specific repair shop. Do I have to follow their recommendation?", "No. The choice of repair shop is yours. Your insurance company can suggest a shop, but it can’t make the decision for you. Garber Ft. Pierce Body Shop works with all major insurance companies and is happy to work with yours."],
+      ["Can you help get my vehicle to the shop after an accident?", "Yes. Call us at (772) 238-8348 and we’ll help arrange a tow to our shop on US-1, any time of day. If you’re bringing the vehicle in yourself and can’t make it during shop hours, ask us about after-hours drop-off."]
+    ];
+    sets.services = [
+      ["Traditional Dent Removal", "When a dent is deep, creased, or has broken the paint, traditional dent repair is the way to fix it. The team at Garber Ft. Pierce Body Shop in Fort Pierce, Florida takes off the panels, lights, and trim needed to reach the damage, fills and shapes the area, and refinishes it with our computerized paint-matching system."],
+      ["Bumper Repair", "The bumper absorbs impact so the rest of your vehicle doesn’t have to. We repair or replace damaged bumpers with Original Equipment Manufacturer parts and blend the paint with computerized color matching, so the repair disappears into the factory finish."],
+      ["Fender Repair", "Aluminum, steel, or carbon fiber, our technicians bring a damaged fender back to its original shape and fit. Once it’s repaired, we prime, sand, and paint it using computerized paint matching for a finish that looks like it did before the accident."],
+      ["Auto Paint Repair", "Chips, scratches, and door dings add up. We clean and prep the damaged area, prime it, and paint it with color mixed by our computerized matching system, then buff and polish the finish. Every paint repair is covered by our written lifetime warranty."],
+      ["Paintless Dent Repair", "For small dents and dings where the paint is still intact, paintless dent repair is faster and costs less than traditional body work. Our technicians massage the metal back into place from behind the panel or lift it with suction, keeping your original factory finish."],
+      ["Aluminum Body Repair", "Aluminum panels behave differently than steel and need their own repair methods. Garber Ft. Pierce Body Shop follows the manufacturer’s repair procedures for aluminum body work, and your repair comes with a written lifetime warranty and complimentary detailing."],
+      ["Auto Glass Repair", "Cracked, chipped, or shattered glass should be handled quickly for the safety of everyone in the vehicle. We repair laminated and tempered glass to factory specifications, using OEM resins and quality tools so every seal is right."],
+      ["Auto Painting", "From a single stone chip to a full panel refinish, our painters use computerized color-matching software to prep, prime, paint, and blend your vehicle’s finish back to factory specifications."],
+      ["Windshield Repairs", "Your windshield does more than keep the wind out. It helps support the roof in a rollover and lets your airbags deploy correctly. We repair chips and small cracks and replace windshields to the manufacturer’s standards."]
+    ];
+    const items = sets[this.props.set ?? 'services'] || sets.services;
+    const faq = items.map(([title, body], k) => {
+      const open = this.state.open === k;
+      return { title, body, open, expanded: String(open), icon: open ? '−' : '+', toggle: () => this.setState({ open: open ? -1 : k }) };
+    });
+    return { no: false, faq };
+  }
+}
+</script>
+</body>
+</html>

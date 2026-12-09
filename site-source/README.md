@@ -33,3 +33,4 @@ estimates. A shop that doesn't have those sets these in its `site.json` (see `ba
 - `"credential": null` – leaves the I-CAR credential out of the page data and share images (`ogTag` is shown instead).
 - `descriptions` – a search description for every page, replacing the defaults.
 - `businessDescription`, `closes` (e.g. `"17:00"`), `estimateTitle` – the business summary, closing time and estimate share-image title.
+- `opens` (e.g. `"08:00"`), `state` and `regionName` – opening time and the state/region named in the page data, for shops outside Michigan (see `ft-pierce/site.json`).
