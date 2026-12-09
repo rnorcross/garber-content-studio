@@ -227,7 +227,7 @@ create table if not exists bs_requests (
  * raise the shop's number here: the next deploy then replaces the base pages whose file changed.
  * Edits made in the studio are kept on top of the new pages (run "Check edits" for that shop afterwards).
  */
-const PAGES_REV: Record<string, number> = { saginaw: 4, midland: 7, 'saginaw-gratiot': 5, 'bay-city': 4, rochester: 4, 'rf-collision': 6, 'ft-pierce': 6, 'green-cove': 4 };
+const PAGES_REV: Record<string, number> = { saginaw: 4, midland: 7, 'saginaw-gratiot': 5, 'bay-city': 5, rochester: 4, 'rf-collision': 6, 'ft-pierce': 6, 'green-cove': 4 };
 
 /**
  * Built pages whose address changed, old then new. Applied to every shop the next time its
@@ -236,7 +236,17 @@ const PAGES_REV: Record<string, number> = { saginaw: 4, midland: 7, 'saginaw-gra
 const PAGE_MOVES: [string, string][] = [
   // WordPress had added "-2" to the glass page's address; the new sites had copied it.
   ['/collision-repair-services/auto-glass-repair-2/', '/collision-repair-services/auto-glass-repair/'],
+  // Bay City keeps its old site's About address (only Bay City has a page file there).
+  ['/about-garber-collision-center/', '/about-garber-bay-city-body-shop/'],
 ];
+
+/**
+ * Old-site addresses that need a redirect on a shop's new site, old then new. Added (never
+ * overwritten) the next time the shop's PAGES_REV is raised; they then show under Redirects.
+ */
+const SHOP_REDIRECTS: Record<string, [string, string][]> = {
+  'bay-city': [['/book-appointment/', '/request-estimate/']],
+};
 
 let ready: Promise<void> | null = null;
 /**
@@ -307,6 +317,12 @@ async function refreshBasePages(slug: string, rev: number) {
       await tx`
         update bs_pages set base_html = ${html}, updated_at = now()
         where site_id = ${site.id} and path = ${p} and md5(base_html) <> md5(${html}::text)`;
+    }
+    for (const [from, to] of SHOP_REDIRECTS[slug] ?? []) {
+      await tx`
+        insert into bs_redirects (site_id, from_path, to_path, note, created_by)
+        values (${site.id}, ${from}, ${to}, 'Old site address', 'Website Studio')
+        on conflict (site_id, from_path) do nothing`;
     }
     await tx`update bs_sites set pages_rev = ${rev} where id = ${site.id}`;
   });
