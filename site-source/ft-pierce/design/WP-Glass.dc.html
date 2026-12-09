@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Auto Glass Repair — current design</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Poppins:wght@300;400;700&amp;family=Roboto:wght@100;300;400;600&amp;family=Work+Sans:wght@300;400;600;800;900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0085cf}
+</style>
+</helmet>
+<div style="width: 100%; background: #ffffff; color: #000000; font-family: Poppins, sans-serif;">
+
+  <dc-import name="WP-Header" active="services" hint-size="100%,124px"></dc-import>
+  <dc-import name="WP-Hero" title="Auto Glass Repair" hint-size="100%,367px"></dc-import>
+  <div style="position: relative; z-index: 1; margin-top: -112px;">
+    <dc-import name="WP-InfoBar" hint-size="100%,189px"></dc-import>
+  </div>
+
+  <section style="padding: 100px 75px 0;">
+    <div style="max-width: 1275px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px 60px; align-items: flex-start;">
+      <img src="/_blob/92b1ed0eafa62b8f61907545ef57f4c1" alt="Technician repairing auto glass" style="flex: 1 1 480px; min-width: 0; width: 100%; max-width: 618px; aspect-ratio: 618 / 558; object-fit: cover; border-radius: 10px; display: block; margin-top: 10px;">
+      <div style="flex: 1 1 440px; min-width: 0; max-width: 538px; display: flex; flex-direction: column; gap: 20px; padding-top: 40px;">
+        <h2 style="margin: 0; font-family: 'Work Sans', sans-serif; font-size: 54px; line-height: 48.6px; font-weight: 800; color: #1e2c5d;">Auto Glass Repair Services</h2>
+        <div style="font-size: 16px; line-height: 36.8px; font-weight: 300; display: flex; flex-direction: column; gap: 14px;">
+          <p style="margin: 0;">It’s easy to overlook your vehicle’s windshield, but this glass plays a vital role in keeping you and your passengers safe. Beyond keeping debris out of the cabin, the windshield contributes to your vehicle’s structural integrity, helping support the roof in a rollover accident. That’s why you shouldn’t wait if your windshield is cracked or chipped. Bring it to Garber Ft. Pierce Body Shop in Fort Pierce and let us repair it for you.</p>
+          <p style="margin: 0;">Modern windshields are made of laminated safety glass designed to withstand impacts. Laminated glass is two layers of glass with a layer of plastic resin called polyvinyl butyral between them, which makes it highly resistant to shattering. A sound windshield helps keep the roof from collapsing in a rollover, lets the airbags deploy correctly, and helps keep passengers inside the vehicle during a crash.</p>
+          <p style="margin: 0;">Whether it’s a chip or a crack, damage that can compromise your windshield should be taken care of promptly, and Florida heat can make a small crack spread quickly. A crack doesn’t always mean the whole windshield needs to be replaced. If the damage is small and doesn’t block a camera or sensor, we can usually repair it. Our technicians inject a specialized resin that bonds with the glass to restore its strength, then cure it with UV light so it’s clear and hard to tell apart from the rest of the glass.</p>
+          <p style="margin: 0;">If the damage is too substantial, our techs will replace the windshield. We remove the damaged glass and use the correct primers and adhesives to secure the new one. We also clean out and vacuum any broken glass left behind, for your satisfaction and safety. We can replace the rear window and side windows as well.</p>
+          <p style="margin: 0;">Garber Ft. Pierce Body Shop is proud to provide Fort Pierce and the surrounding Treasure Coast communities with high-quality auto glass repair. With outstanding customer service and advanced technology, we’re committed to exceeding your expectations and providing the best experience possible. We work with all insurance providers, and our on-site claims adjuster will help you through the claim for your vehicle’s auto glass repair.</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <a href="WP-Estimate.dc.html" style="width: 190px; white-space: nowrap; box-sizing: border-box; text-align: center; padding: 12px 24px; font-family: 'Work Sans', sans-serif; font-size: 13px; line-height: 13px; text-transform: uppercase; text-decoration: none; background: #0085cf; border: 1px solid #0085cf; color: #ffffff;">Request Estimate</a>
+          <a href="WP-Contact.dc.html" style="width: 190px; white-space: nowrap; box-sizing: border-box; text-align: center; padding: 12px 24px; font-family: 'Work Sans', sans-serif; font-size: 13px; line-height: 13px; text-transform: uppercase; text-decoration: none; border: 1px solid #0085cf; color: #0085cf;">Contact Us</a>
+        </div>
+        <p style="margin: 0; font-size: 13px; line-height: 16.9px;">or call us at <a href="tel:+17722388348" style="color: #000000; text-decoration: none;">(772) 238-8348</a></p>
+      </div>
+    </div>
+  </section>
+
+  <div style="padding-top: 50px;">
+    <dc-import name="WP-Reviews" hint-size="100%,1180px"></dc-import>
+  </div>
+
+  <div style="padding-top: 75px;">
+    <dc-import name="WP-Footer" hint-size="100%,880px"></dc-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5000}}'>
+class Component extends DCLogic {
+  renderVals() { return { yes: true }; }
+}
+</script>
+</body>
+</html>
