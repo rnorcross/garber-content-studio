@@ -379,3 +379,31 @@ body:has(.side) { padding-left: var(--side-w); }
 .bs-off { opacity: 0.55; cursor: default; }
 .bs-off:hover { border-color: var(--line); }
 .bs-initials { font-weight: 800; font-size: 14px; letter-spacing: 0.5px; color: var(--navy); }
+
+/* ---- Studio overview ---- */
+.ov-cols { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; align-items: start; margin-top: 8px; }
+.ov-clip { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ov-act { display: flex; align-items: center; gap: 12px; padding: 12px 18px; border-top: 1px solid var(--line); color: var(--ink); }
+.ov-act:first-child { border-top: 0; }
+.ov-act:hover { background: #fafafc; color: var(--ink); }
+.ov-act-who { width: 30px; height: 30px; border-radius: 50%; background: var(--blue-soft); color: var(--blue); display: grid; place-items: center; font-size: 11px; font-weight: 750; flex: 0 0 auto; }
+.ov-act-line { display: block; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ov-dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--line-strong); vertical-align: -1px; margin: 0 2px 0 8px; }
+.ov-cov .ov-dot, .ov-shop .ov-dot { margin: 0; }
+.ov-dot.live { background: var(--ok); border-color: var(--ok); }
+.ov-dot.stale { background: var(--warn); border-color: var(--warn); }
+.ov-dot.draft { background: #9aa6f2; border-color: #9aa6f2; }
+.ov-cov-wrap { overflow-x: auto; }
+.ov-cov { width: 100%; border-collapse: collapse; font-size: 13px; }
+.ov-cov th, .ov-cov td { padding: 8px 10px; border-top: 1px solid var(--line); text-align: center; white-space: nowrap; }
+.ov-cov thead th { border-top: 0; font-size: 11px; font-weight: 650; letter-spacing: 0.6px; text-transform: uppercase; color: var(--label); vertical-align: bottom; }
+.ov-cov th:first-child, .ov-cov td:first-child { text-align: left; position: sticky; left: 0; background: var(--white); }
+.ov-cov td:first-child a { color: var(--navy); font-weight: 650; }
+.ov-cov tbody tr:hover td { background: #fafafc; }
+.ov-cov-n { color: var(--slate); font-variant-numeric: tabular-nums; }
+.ov-shops { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.ov-shop { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); color: var(--slate); font-weight: 650; font-size: 13.5px; }
+.ov-shop .bs-row-sub { flex-basis: 100%; padding-left: 21px; font-weight: 400; font-size: 12.5px; }
+.ov-shop.on { color: var(--navy); }
+.ov-shop.on:hover { border-color: var(--navy); }
+@media (max-width: 1100px) { .ov-cols { grid-template-columns: 1fr; } }
