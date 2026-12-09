@@ -19,7 +19,7 @@ const routes = {
   'WP-Home': '/', 'WP-Estimate': '/request-estimate/', 'WP-About': CFG.aboutPath || '/about-garber-collision-center/',
   'WP-Services': S, 'WP-Bumper': S + 'bumper-repair/', 'WP-Dent': S + 'traditional-auto-dent-repair/',
   'WP-Fender': S + 'fender-repair/', 'WP-Painting': S + 'auto-painting/', 'WP-PDR': S + 'paintless-dent-repair/',
-  'WP-Aluminum': S + 'aluminum-repair-services/', 'WP-Glass': S + 'auto-glass-repair-2/',
+  'WP-Aluminum': S + 'aluminum-repair-services/', 'WP-Glass': S + 'auto-glass-repair/',
   'WP-Contact': '/contact-us/', 'WP-FAQ': '/frequently-asked-questions/', 'WP-Accident': '/in-a-car-accident/',
   'WP-InsClaims': '/insurance-claims/', 'WP-InsCompanies': '/insurance-companies/', 'WP-Rental': '/rental-vehicles/',
   'WP-Process': '/collision-repair-process/', 'WP-ReviewsPage': '/collision-repair-reviews/', 'WP-Brands': '/vehicle-brands-we-service/',
