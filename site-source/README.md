@@ -40,6 +40,7 @@ Set these in `site.json` (see `rf-collision/site.json`); the defaults are unchan
 
 - `state`, `regionName` – the state and region named in the page data (default Michigan / Great Lakes Bay Region).
 - `opens` – opening time (default `"07:30"`), alongside `closes`.
+- `articleDate` – publish date of the 8 Things article in the page data (default 2025-07-18); the date shown on the page is in `WP-Article8Things.dc.html`.
 - `aboutPath` – the About page address when the current site uses a different one (default `/about-garber-collision-center/`).
 
 A brand name can contain a hyphen (`Mercedes-Benz`); its page file is `WP-Mercedes-Benz.dc.html` and its key in the brand template is `'mercedes-benz'`.
