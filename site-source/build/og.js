@@ -27,7 +27,7 @@ h1{margin:0;font-family:'Work Sans',sans-serif;font-weight:800;font-size:${title
 </style></head><body><div class="c"><div class="in">
 <div class="logo"><img src="${origin}/img/${cfg.images.logo}.webp" alt=""></div>
 <div class="mid"><div class="txt"><p class="eb">${cfg.name}</p><h1>${title.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</h1></div>${brandLogo ? `<div class="brand"><img src="${origin}${brandLogo}" alt=""></div>` : ''}</div>
-<div class="foot"><span class="bar"></span><span>${cfg.phone}</span><span class="dot">•</span><span>${cfg.street}, ${cfg.city}, ${cfg.region}</span><span class="dot">•</span><span>I-CAR Gold Class</span></div>
+<div class="foot"><span class="bar"></span><span>${cfg.phone}</span><span class="dot">•</span><span>${cfg.street}, ${cfg.city}, ${cfg.region}</span><span class="dot">•</span><span>${cfg.credential === null ? (cfg.ogTag || 'All Makes & Models') : 'I-CAR Gold Class'}</span></div>
 </div></div></body></html>`;
 }
 
