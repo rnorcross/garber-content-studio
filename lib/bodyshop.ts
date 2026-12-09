@@ -417,6 +417,15 @@ function check(){t=0;var k=key();if(last===null||!card()){last=k;return}if(k===l
 new MutationObserver(function(){if(!t)t=requestAnimationFrame(check)}).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-current']});
 document.addEventListener('DOMContentLoaded',check);})();`;
 
+/** Runs in the page: swaps a file that failed to load from Blob for the app's copy of it. */
+function assetFallbackJs(assetBase: string, appBase: string) {
+  return `(function(){var B=${JSON.stringify(assetBase + '/')},L=${JSON.stringify(appBase + '/')};
+document.addEventListener('error',function(e){var t=e.target;if(!t||!t.tagName)return;var n=t.tagName;
+if(n!=='IMG'&&n!=='VIDEO')return;var s=t.currentSrc||t.getAttribute('src')||'';if(s.indexOf(B)!==0)return;
+var u=L+s.slice(B.length);if(n==='IMG'){t.removeAttribute('srcset');t.src=u;}
+else{t.src=u;t.load();var p=t.play();if(p&&p.catch)p.catch(function(){});}},true);})();`;
+}
+
 const REVIEWS_JS = `(function(){
 function box(){return document.querySelector('.embedsocial-reviews')}
 function ok(){var b=box();if(!b)return true;var f=b.querySelector('iframe');return !!(f&&f.offsetHeight>200)}
@@ -559,6 +568,11 @@ export function renderPage(
     .replace(/(["'(\s,])\/(js|fonts)\//g, `$1${base}/$2/`)
     .replace(/(["'])\/favicon\.webp/g, `$1${base}/favicon.webp`)
     .replace(/runtime\.js\?v=[a-z0-9]+/, 'runtime.js?v=ws1');
+
+  // 2b. A site moved to Blob can get new or rebuilt files in the app that aren't on Blob yet. If an
+  //     image or video fails to load from Blob, load the app's copy instead (first thing in <head>,
+  //     so it is listening before any image is requested). "Move to Blob" again makes this idle.
+  if (site.asset_base) html = html.replace(/<head>/i, `<head><script>${assetFallbackJs(site.asset_base, base)}</script>`);
 
   const $ = cheerio.load(html);
 
