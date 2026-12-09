@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Insurance Claims — current design</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Poppins:wght@300;400;700&amp;family=Roboto:wght@100;300;400;600&amp;family=Work+Sans:wght@300;400;600;800;900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0085cf}
+</style>
+</helmet>
+<div style="width: 100%; background: #ffffff; color: #000000; font-family: Poppins, sans-serif;">
+
+  <dc-import name="WP-Header" active="insurance" hint-size="100%,124px"></dc-import>
+  <dc-import name="WP-Hero" title="Insurance Claims" hint-size="100%,367px"></dc-import>
+  <div style="position: relative; z-index: 1; margin-top: -112px;">
+    <dc-import name="WP-InfoBar" hint-size="100%,189px"></dc-import>
+  </div>
+
+  <section style="padding: 100px 75px 0;">
+    <div style="max-width: 1175px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 20px;">
+      <h2 style="margin: 0; font-family: 'Work Sans', sans-serif; font-size: 54px; line-height: 48.6px; font-weight: 800; color: #1e2c5d; text-align: center; max-width: 1000px;">Bring in your vehicle. We handle the rest.</h2>
+        <div style="font-size: 16px; line-height: 36.8px; font-weight: 300; text-align: center; display: flex; flex-direction: column; gap: 14px;">
+          <p style="margin: 0;">No one likes dealing with their insurance company after an accident. Between figuring out your deductible and securing rental reimbursement, it’s added stress you don’t want to deal with. That’s why you should trust Garber Collision Center to take care of it for you.</p>
+          <p style="margin: 0;">Garber Collision Center is home to industry experts with the knowledge and experience to help you through the entire repair process. From scheduling the initial repair to filing and negotiating claims with your insurance provider, and even securing a loaner vehicle while yours is in the shop, we’ve got you covered.</p>
+        </div>
+        
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;">
+          <a href="WP-Estimate.dc.html" style="width: 190px; white-space: nowrap; box-sizing: border-box; text-align: center; padding: 12px 24px; font-family: 'Work Sans', sans-serif; font-size: 13px; line-height: 13px; text-transform: uppercase; text-decoration: none; background: #0085cf; border: 1px solid #0085cf; color: #ffffff;">Request Estimate</a>
+          <a href="WP-Contact.dc.html" style="width: 190px; white-space: nowrap; box-sizing: border-box; text-align: center; padding: 12px 24px; font-family: 'Work Sans', sans-serif; font-size: 13px; line-height: 13px; text-transform: uppercase; text-decoration: none; border: 1px solid #0085cf; color: #0085cf;">Contact Us</a>
+        </div>
+        <p style="margin: 0; font-size: 13px; line-height: 16.9px; text-align: center;">or call us at <a href="tel:+15852525822" style="color: #000000; text-decoration: none;">(585) 252-5822</a></p>
+      <div style="width: 100%; padding-top: 10px;"><dc-import name="WP-Insurance" variant="bare" hint-size="100%,190px"></dc-import></div>
+    </div>
+  </section>
+
+  <section style="position: relative; margin-top: 100px; padding: 100px 75px; overflow: hidden; background: #1e5bd6;">
+    <img src="/_blob/d579753efdf0005e74b6bf2f7dbae4e0" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
+    <div style="position: relative; max-width: 1275px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; align-items: start;">
+      <div style="background: #ffffff; border-radius: 10px; padding: 30px 28px; display: flex; gap: 18px; align-items: flex-start;">
+        <img src="/_blob/c751800a43052f5bde41883c5fbc8d30" alt="" style="width: 32px; height: 32px; display: block; flex: 0 0 auto;">
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <h3 style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 700; text-transform: uppercase; color: #1e2c5d;">On-Site Claims Adjuster</h3>
+          <p style="margin: 0; font-size: 14px; line-height: 30px; font-weight: 300;">Garber Collision Center has on-site insurance claim adjusters to help streamline the entire repair process. Just bring your vehicle to us, and we’ll handle the rest. From inspecting damage, filing paperwork, and obtaining the necessary insurance approvals, our on-site claims adjuster makes insurance claims easy and stress free. That’s why so many people choose to bring their vehicle to us after they’ve been in an accident.</p>
+        </div>
+      </div>
+      <div style="background: #ffffff; border-radius: 10px; padding: 30px 28px; display: flex; gap: 18px; align-items: flex-start;">
+        <img src="/_blob/35f58c4f2faf32c7b6c37b70f023a19e" alt="" style="width: 32px; height: 32px; display: block; flex: 0 0 auto;">
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <h3 style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 700; text-transform: uppercase; color: #1e2c5d;">Certified Repair Work</h3>
+          <p style="margin: 0; font-size: 14px; line-height: 30px; font-weight: 300;">As an I-CAR Gold Class Certified body shop, Garber Collision Center performs high-quality repairs every time. We always use Original Equipment Manufacturer (OEM) parts while servicing your vehicle to ensure it’s returned to you in optimal condition after an accident. We also provided a written Lifetime Warranty on all the work we perform, so you can have peace of mind knowing your vehicle is covered. Our commitment to safety and quality is why we’re Rochester’s most trusted collision repair center.</p>
+        </div>
+      </div>
+      <div style="background: #ffffff; border-radius: 10px; padding: 30px 28px; display: flex; gap: 18px; align-items: flex-start;">
+        <img src="/_blob/f481f708f75ef96ba7765142f0db7c3a" alt="" style="width: 32px; height: 32px; display: block; flex: 0 0 auto;">
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <h3 style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 700; text-transform: uppercase; color: #1e2c5d;">Car Rental Assistance</h3>
+          <p style="margin: 0; font-size: 14px; line-height: 30px; font-weight: 300;">Garber Collision Center partners with local rental companies to help secure you a rental vehicle while yours is in the shop. Just let us know if you’ll need a rental vehicle and we’ll work with your insurance provider to secure your rental reimbursement. We’ll even shuttle you over to the rental company when you drop your vehicle off.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div style="padding-top: 0px;">
+    <dc-import name="WP-Reviews" white="{{yes}}" hint-size="100%,1180px"></dc-import>
+  </div>
+
+  <div style="padding-top: 75px;">
+    <dc-import name="WP-Footer" hint-size="100%,880px"></dc-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4700}}'>
+class Component extends DCLogic {
+  renderVals() { return { yes: true }; }
+}
+</script>
+</body>
+</html>
