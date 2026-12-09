@@ -8,6 +8,8 @@ const BUILT_IN: Record<string, string> = {
   'www.garbermidlandbodyshop.com': 'midland',
   'garberbaycitybodyshop.com': 'bay-city',
   'www.garberbaycitybodyshop.com': 'bay-city',
+  'garberautomallcollision.com': 'green-cove',
+  'www.garberautomallcollision.com': 'green-cove',
 };
 
 export function siteForHost(host: string | null): string | null {

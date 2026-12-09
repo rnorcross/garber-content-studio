@@ -29,7 +29,7 @@ const routes = {
 brands.forEach(b => { routes['WP-' + b] = S + b.toLowerCase() + '-collision-repair/'; });
 
 function linkify(s) {
-  return s.replace(/(WP-[A-Za-z]+)\.dc\.html/g, (m, n) => routes[n] || m);
+  return s.replace(/(WP-[A-Za-z-]+)\.dc\.html/g, (m, n) => routes[n] || m);
 }
 
 function toAst(node) {

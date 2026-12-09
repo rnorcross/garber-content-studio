@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Contact Us — current design</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Poppins:wght@300;400;700&amp;family=Roboto:wght@100;300;400;600&amp;family=Work+Sans:wght@300;400;600;800;900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0085cf}
+</style>
+</helmet>
+<div style="width: 100%; background: #ffffff; color: #000000; font-family: Poppins, sans-serif;">
+
+  <dc-import name="WP-Header" active="contact" hint-size="100%,124px"></dc-import>
+  <dc-import name="WP-Hero" title="Contact Us" hint-size="100%,367px"></dc-import>
+  <div style="position: relative; z-index: 1; margin-top: -112px;">
+    <dc-import name="WP-InfoBar" hint-size="100%,189px"></dc-import>
+  </div>
+
+  <section style="padding: 100px 75px 0;">
+    <div style="display: flex; justify-content: center;">
+      <section aria-labelledby="contact-title" style="width: 100%; max-width: 680px; box-sizing: border-box; background: #ffffff; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.15); padding: 32px clamp(20px, 6vw, 56px) 36px; display: flex; flex-direction: column; gap: 22px; font-family: Inter, system-ui, sans-serif; color: #101828;">
+        <sc-if value="{{notSent}}" hint-placeholder-val="{{notSent}}">
+          <div style="display: flex; flex-direction: column; gap: 6px; text-align: center;">
+            <h2 id="contact-title" style="margin: 0; font-size: 22px; line-height: 1.3; font-weight: 700; color: #101828;">Send us a Message</h2>
+            <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4a5565;">Questions about a repair, your claim, or a rental? We’ll get back to you during shop hours.</p>
+          </div>
+          <form onSubmit="{{submit}}" style="display: flex; flex-direction: column; gap: 18px;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px;">
+              <label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 700; color: #101828;"><span>First name <span style="font-weight: 400; color: #6a7282;">(Required)</span></span><input type="text" name="given-name" autocomplete="given-name" required style="height: 48px; padding: 0 16px; border-radius: 20px; border: 1px solid #e5e7eb; font: inherit; font-size: 15px; font-weight: 400; color: #101828; background: #ffffff; box-sizing: border-box; width: 100%;"></label>
+              <label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 700; color: #101828;"><span>Last name <span style="font-weight: 400; color: #6a7282;">(Required)</span></span><input type="text" name="family-name" autocomplete="family-name" required style="height: 48px; padding: 0 16px; border-radius: 20px; border: 1px solid #e5e7eb; font: inherit; font-size: 15px; font-weight: 400; color: #101828; background: #ffffff; box-sizing: border-box; width: 100%;"></label>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px;">
+              <label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 700; color: #101828;"><span>Email <span style="font-weight: 400; color: #6a7282;">(Required)</span></span><input type="email" name="email" autocomplete="email" required style="height: 48px; padding: 0 16px; border-radius: 20px; border: 1px solid #e5e7eb; font: inherit; font-size: 15px; font-weight: 400; color: #101828; background: #ffffff; box-sizing: border-box; width: 100%;"></label>
+              <label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 700; color: #101828;"><span>Confirm email <span style="font-weight: 400; color: #6a7282;">(Required)</span></span><input type="email" name="email-confirm" autocomplete="email-confirm" required style="height: 48px; padding: 0 16px; border-radius: 20px; border: 1px solid #e5e7eb; font: inherit; font-size: 15px; font-weight: 400; color: #101828; background: #ffffff; box-sizing: border-box; width: 100%;"></label>
+            </div>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 700; color: #101828;"><span>Phone <span style="font-weight: 400; color: #6a7282;">(Required)</span></span><input type="tel" name="tel" autocomplete="tel" required style="height: 48px; padding: 0 16px; border-radius: 20px; border: 1px solid #e5e7eb; font: inherit; font-size: 15px; font-weight: 400; color: #101828; background: #ffffff; box-sizing: border-box; width: 100%;"></label>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 700; color: #101828;"><span>Your message <span style="font-weight: 400; color: #6a7282;">(Required)</span></span><textarea name="message" rows="6" required style="padding: 14px 16px; border-radius: 20px; border: 1px solid #e5e7eb; font: inherit; font-size: 15px; font-weight: 400; color: #101828; background: #ffffff; box-sizing: border-box; width: 100%; resize: vertical; min-height: 140px;"></textarea></label>
+            <button type="submit" style="width: 100%; padding: 16px 22px; border-radius: 999px; border: 0; font: inherit; font-size: 16px; font-weight: 600; color: #ffffff; background: #1273e6; cursor: pointer;">Send Message</button>
+            <p style="margin: 0; font-size: 13px; line-height: 1.55; color: #4a5565; text-align: center;">Prefer to talk? Call us at <a href="tel:+19048927682" style="color: #1273e6;">(904) 892-7682</a>.</p>
+          </form>
+        </sc-if>
+        <sc-if value="{{sent}}" hint-placeholder-val="{{sent}}">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; padding: 20px 0;">
+            <span aria-hidden="true" style="display: inline-flex; width: 56px; height: 56px; border-radius: 999px; background: #e8f1fd; color: #1273e6; align-items: center; justify-content: center;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"></path></svg></span>
+            <h2 style="margin: 0; font-size: 22px; line-height: 1.3; font-weight: 700;">Thanks! Your message is on its way.</h2>
+            <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4a5565;">Our team will reach out during shop hours, Monday–Friday 8:00am–5:00pm.</p>
+          </div>
+        </sc-if>
+      </section>
+    </div>
+  </section>
+
+  <div style="padding-top: 100px;">
+    <dc-import name="WP-Footer" hint-size="100%,880px"></dc-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2500}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sent: false }; }
+  renderVals() {
+    const sent = this.state.sent;
+    return {
+      yes: true, sent, notSent: !sent,
+      submit: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        const f = e && e.target;
+        if (f && f.elements) {
+          const em = f.elements.email, cf = f.elements['email-confirm'];
+          if (em && cf && em.value.trim().toLowerCase() !== cf.value.trim().toLowerCase()) {
+            cf.setCustomValidity('Emails don’t match'); cf.reportValidity(); cf.setCustomValidity(''); return;
+          }
+        }
+        if (typeof window !== 'undefined' && /\/contact-us\/$/.test(window.location.pathname)) {
+          const first = f && f.elements && f.elements['given-name'] ? f.elements['given-name'].value.trim() : '';
+          try { window.sessionStorage.setItem('gcc-confirm', JSON.stringify({ kind: 'contact', first })); } catch (err) {}
+          window.location.assign('WP-ContactThanks.dc.html');
+          return;
+        }
+        this.setState({ sent: true });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

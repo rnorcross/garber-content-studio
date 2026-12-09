@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Confirmation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Poppins:wght@300;400;700&amp;family=Roboto:wght@100;300;400;600&amp;family=Work+Sans:wght@300;400;600;800;900&amp;display=swap">
+<style>
+body{margin:0}
+@media (max-width: 767px){
+  .cf-band{height:120px !important}
+  .cf-main{margin-top:-70px !important;padding:0 16px 56px !important}
+}
+</style>
+</helmet>
+<div style="width: 100%; background: #ffffff; color: #101828; font-family: Inter, system-ui, sans-serif;">
+
+  <dc-import name="WP-Header" active="{{active}}" hideCta="{{isEstimate}}" hint-size="100%,124px"></dc-import>
+
+  <div class="cf-band" style="position: relative; height: 191px; overflow: hidden;">
+    <img src="/_blob/dca865586add2022609c7a3af5c54700" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
+    <div style="position: absolute; inset: 0; background: #072a60; opacity: 0.79;"></div>
+  </div>
+
+  <main class="cf-main" style="position: relative; z-index: 1; margin-top: -111px; padding: 0 20px 90px; display: flex; justify-content: center;">
+    <section aria-labelledby="cf-title" style="width: 100%; max-width: 640px; box-sizing: border-box; background: #ffffff; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.15); padding: 44px clamp(22px, 6vw, 56px) 40px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center;">
+      <span style="width: 68px; height: 68px; border-radius: 999px; background: #1273e6; color: #ffffff; display: inline-flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+      <h1 id="cf-title" style="margin: 0; font-size: 30px; line-height: 1.2; font-weight: 700; color: #101828;">{{heading}}</h1>
+      <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #364153;">{{lead}}</p>
+      <sc-if value="{{detail}}" hint-placeholder-val="{{no}}">
+        <p style="margin: 0; padding: 14px 18px; border-radius: 12px; background: #eef5fd; font-size: 15px; line-height: 1.5; color: #0b3b75;">{{detail}}</p>
+      </sc-if>
+      <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4a5565;">Thank you for your inquiry. Need us sooner? Call <a href="tel:+19048927682" style="color: #1273e6; font-weight: 600; text-decoration: none;">(904) 892-7682</a>, Monday–Friday 8:00am–5:00pm.</p>
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding-top: 8px;">
+        <a href="WP-Home.dc.html" style="display: inline-flex; padding: 14px 28px; border-radius: 999px; background: #1273e6; color: #ffffff; font-weight: 600; text-decoration: none;">Back to Homepage</a>
+        <a href="{{otherHref}}" style="display: inline-flex; padding: 13px 26px; border-radius: 999px; border: 1.5px solid #cfe0f5; color: #1273e6; font-weight: 600; text-decoration: none;">{{otherLabel}}</a>
+      </div>
+    </section>
+  </main>
+
+  <dc-import name="WP-Footer" hint-size="100%,880px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"kind":{"editor":"enum","options":["estimate","contact"],"default":"estimate"},"$preview":{"width":1440,"height":1700}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    let info = null;
+    try { info = JSON.parse(window.sessionStorage.getItem('gcc-confirm') || 'null'); } catch (e) { info = null; }
+    this.state = { info };
+  }
+  renderVals() {
+    const est = (this.props.kind ?? 'estimate') === 'estimate';
+    const info = this.state.info && this.state.info.kind === (est ? 'estimate' : 'contact') ? this.state.info : null;
+    const name = info && info.first ? ', ' + info.first : '';
+    return {
+      no: false, isEstimate: est,
+      active: est ? 'none' : 'contact',
+      heading: est ? 'Request Received.' : 'Message Received.',
+      lead: (name ? 'Thanks' + name + '! ' : '') + 'We will reach out to you as soon as possible.',
+      detail: est && info ? [info.appt ? 'You asked for ' + info.appt + '.' : '', info.pref ? 'We’ll confirm by ' + info.pref + '.' : ''].filter(Boolean).join(' ') : '',
+      otherHref: est ? 'WP-Services.dc.html' : 'WP-Estimate.dc.html',
+      otherLabel: est ? 'Explore Our Services' : 'Request an Estimate'
+    };
+  }
+}
+</script>
+</body>
+</html>

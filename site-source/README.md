@@ -33,3 +33,9 @@ estimates. A shop that doesn't have those sets these in its `site.json` (see `ba
 - `"credential": null` – leaves the I-CAR credential out of the page data and share images (`ogTag` is shown instead).
 - `descriptions` – a search description for every page, replacing the defaults.
 - `businessDescription`, `closes` (e.g. `"17:00"`), `estimateTitle` – the business summary, closing time and estimate share-image title.
+
+## Shops outside Michigan
+
+`site.json` also takes `state` (full state name for the page data, default Michigan), `regionName`
+(default "Great Lakes Bay Region, Michigan") and `opens` (default 07:30). A shop outside Michigan should
+set all three plus `businessDescription` and a full `descriptions` map, as `green-cove/site.json` does.
