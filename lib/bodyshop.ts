@@ -222,12 +222,154 @@ create table if not exists bs_requests (
 );
 `;
 
+/** Version on the sites' two script files (runtime.js, morphdom). They are cached for a year, so raise this whenever either file changes. */
+const SITE_JS_VER = 'ws2';
 /**
  * A shop's stored base pages are imported from sites/<slug>/pages once. After rebuilding those files,
  * raise the shop's number here: the next deploy then replaces the base pages whose file changed.
  * Edits made in the studio are kept on top of the new pages (run "Check edits" for that shop afterwards).
  */
-const PAGES_REV: Record<string, number> = { saginaw: 3, midland: 6, 'saginaw-gratiot': 4, 'bay-city': 3, rochester: 3, 'rf-collision': 4, 'ft-pierce': 4, 'green-cove': 4 };
+const PAGES_REV: Record<string, number> = { saginaw: 5, midland: 9, 'saginaw-gratiot': 7, 'bay-city': 6, rochester: 6, 'rf-collision': 7, 'ft-pierce': 9, 'green-cove': 6 };
+
+/**
+ * Built pages whose address changed, old then new. Applied to every shop the next time its
+ * PAGES_REV is raised (see refreshBasePages).
+ */
+const PAGE_MOVES: [string, string][] = [
+  // WordPress had added "-2" to the glass page's address; the new sites had copied it.
+  ['/collision-repair-services/auto-glass-repair-2/', '/collision-repair-services/auto-glass-repair/'],
+  // Bay City keeps its old site's About address (only Bay City has a page file there).
+  ['/about-garber-collision-center/', '/about-garber-bay-city-body-shop/'],
+  // Midland's About page is named after the shop (only Midland has a page file there).
+  ['/about-garber-collision-center/', '/about-garber-midland-body-shop/'],
+  // Garber Saginaw Body Shop keeps its old site's About address (only that shop has this page file).
+  ['/about-garber-collision-center/', '/about-garber-saginaw-body-shop/'],
+  // Fort Pierce's About page has its own address (aboutPath in its site.json).
+  ['/about-garber-collision-center/', '/about-garber-fort-pierce-body-shop/'],
+];
+
+/**
+ * Old-site addresses that need a redirect on a shop's new site, old then new. Added (never
+ * overwritten) the next time the shop's PAGES_REV is raised; they then show under Redirects.
+ */
+const SHOP_REDIRECTS: Record<string, [string, string][]> = {
+  'bay-city': [['/book-appointment/', '/request-estimate/']],
+  // garbermidlandbodyshop.com: every address in the old WordPress sitemap that isn't on the new site.
+  midland: [
+    ['/our-difference/', '/about-garber-midland-body-shop/'],
+    ['/our-process/', '/collision-repair-process/'],
+    ['/collision-repair/', '/collision-repair-process/'],
+    ['/our-reviews/', '/collision-repair-reviews/'],
+    ['/in-an-accident/', '/in-a-car-accident/'],
+    ['/schedule-appointment/', '/request-estimate/'],
+    ['/vehicle-makes-models/', '/vehicle-brands-we-service/'],
+    ['/collision-repair-services/dent-repair/', '/collision-repair-services/traditional-auto-dent-repair/'],
+    ['/collision-repair-services/auto-dent-repair-and-removal-services/', '/collision-repair-services/traditional-auto-dent-repair/'],
+    ['/collision-repair-services/auto-paint-repair/', '/collision-repair-services/auto-painting/'],
+    ['/collision-repair-services/windshield-repairs/', '/collision-repair-services/auto-glass-repair/'],
+    ['/acura-collision-repair/', '/collision-repair-services/acura-collision-repair/'],
+    ['/audi-collision-repair/', '/collision-repair-services/audi-collision-repair/'],
+    ['/buick-collision-repair/', '/collision-repair-services/buick-collision-repair/'],
+    ['/cadillac-collision-repair/', '/collision-repair-services/cadillac-collision-repair/'],
+    ['/chevrolet-collision-repair/', '/collision-repair-services/chevrolet-collision-repair/'],
+    ['/chrysler-collision-repair/', '/collision-repair-services/chrysler-collision-repair/'],
+    ['/dodge-collision-repair/', '/collision-repair-services/dodge-collision-repair/'],
+    ['/ford-collision-repair/', '/collision-repair-services/ford-collision-repair/'],
+    ['/gmc-collision-repair/', '/collision-repair-services/gmc-collision-repair/'],
+    ['/honda-collision-repair/', '/collision-repair-services/honda-collision-repair/'],
+    ['/hyundai-collision-repair/', '/collision-repair-services/hyundai-collision-repair/'],
+    ['/jeep-collision-repair/', '/collision-repair-services/jeep-collision-repair/'],
+    ['/kia-collision-repair/', '/collision-repair-services/kia-collision-repair/'],
+    ['/lexus-collision-repair/', '/collision-repair-services/lexus-collision-repair/'],
+    ['/lincoln-collision-repair/', '/collision-repair-services/lincoln-collision-repair/'],
+    ['/mazda-collision-repair/', '/collision-repair-services/mazda-collision-repair/'],
+    ['/nissan-collision-repair/', '/collision-repair-services/nissan-collision-repair/'],
+    ['/ram-collision-repair/', '/collision-repair-services/ram-collision-repair/'],
+    ['/toyota-collision-repair/', '/collision-repair-services/toyota-collision-repair/'],
+    ['/hummer-collision-repair/', '/vehicle-brands-we-service/'],
+    ['/infiniti-collision-repair/', '/vehicle-brands-we-service/'],
+    ['/mercury-collision-repair/', '/vehicle-brands-we-service/'],
+    ['/oldsmobile-collision-repair/', '/vehicle-brands-we-service/'],
+    ['/saturn-collision-repair/', '/vehicle-brands-we-service/'],
+    ['/auto-collision-gallery/', '/'],
+    ['/2006-chevrolet-tahoe/', '/'],
+    ['/2008-chevrolet-malibu/', '/'],
+    ['/2008-honda-cr-v/', '/'],
+    ['/2001-chevrolet-cavalier/', '/'],
+    // WordPress's own addresses (the same set as the Redirects card's button).
+    ['/feed/', '/'],
+    ['/comments/feed/', '/'],
+    ['/wp-admin/*', '/'],
+    ['/wp-login.php', '/'],
+    ['/category/*', '/'],
+    ['/author/*', '/'],
+    ['/tag/*', '/'],
+    ['/page/*', '/'],
+    ['/wp-content/*', '/'],
+    ['/xmlrpc.php', '/'],
+  ],
+  'saginaw-gratiot': [['/book-appointment/', '/request-estimate/']],
+  // Fort Pierce: every old WordPress address that changed or has no page on the new site.
+  'ft-pierce': [
+    ['/our-difference/', '/about-garber-fort-pierce-body-shop/'],
+    ['/our-process/', '/collision-repair-process/'],
+    ['/our-reviews/', '/collision-repair-reviews/'],
+    ['/in-an-accident/', '/in-a-car-accident/'],
+    ['/schedule-appointment/', '/request-estimate/'],
+    ['/vehicle-makes-models/', '/vehicle-brands-we-service/'],
+    ['/collision-repair/', '/collision-repair-services/'],
+    ['/collision-repair-services/aluminum-repair/', '/collision-repair-services/aluminum-repair-services/'],
+    ['/collision-repair-services/windshield-repairs/', '/collision-repair-services/auto-glass-repair/'],
+    ['/collision-repair-services/auto-paint-repair/', '/collision-repair-services/auto-painting/'],
+    ['/collision-repair-services/dent-repair/', '/collision-repair-services/traditional-auto-dent-repair/'],
+    ['/collision-repair-services/auto-dent-repair-and-removal-services/', '/collision-repair-services/traditional-auto-dent-repair/'],
+    ['/collision-repair-services/qwik-liner/', '/collision-repair-services/'],
+    ['/auto-collision-gallery/', '/collision-repair-services/'],
+    ['/2001-chevrolet-cavalier/', '/collision-repair-services/'],
+    ['/2008-honda-cr-v/', '/collision-repair-services/'],
+    ['/2006-chevrolet-tahoe/', '/collision-repair-services/'],
+    ['/2008-chevrolet-malibu/', '/collision-repair-services/'],
+    ['/acura-collision-repair/', '/collision-repair-services/acura-collision-repair/'],
+    ['/audi-collision-repair/', '/collision-repair-services/audi-collision-repair/'],
+    ['/buick-collision-repair/', '/collision-repair-services/buick-collision-repair/'],
+    ['/cadillac-collision-repair/', '/collision-repair-services/cadillac-collision-repair/'],
+    ['/chevrolet-collision-repair/', '/collision-repair-services/chevrolet-collision-repair/'],
+    ['/chrysler-collision-repair/', '/collision-repair-services/chrysler-collision-repair/'],
+    ['/dodge-collision-repair/', '/collision-repair-services/dodge-collision-repair/'],
+    ['/ford-collision-repair/', '/collision-repair-services/ford-collision-repair/'],
+    ['/gmc-collision-repair/', '/collision-repair-services/gmc-collision-repair/'],
+    ['/honda-collision-repair/', '/collision-repair-services/honda-collision-repair/'],
+    ['/hyundai-collision-repair/', '/collision-repair-services/hyundai-collision-repair/'],
+    ['/jeep-collision-repair/', '/collision-repair-services/jeep-collision-repair/'],
+    ['/kia-collision-repair/', '/collision-repair-services/kia-collision-repair/'],
+    ['/lexus-collision-repair/', '/collision-repair-services/lexus-collision-repair/'],
+    ['/lincoln-collision-repair/', '/collision-repair-services/lincoln-collision-repair/'],
+    ['/mazda-collision-repair/', '/collision-repair-services/mazda-collision-repair/'],
+    ['/nissan-collision-repair/', '/collision-repair-services/nissan-collision-repair/'],
+    ['/ram-collision-repair/', '/collision-repair-services/ram-collision-repair/'],
+    ['/subaru-collision-repair/', '/collision-repair-services/subaru-collision-repair/'],
+    ['/toyota-collision-repair/', '/collision-repair-services/toyota-collision-repair/'],
+    ['/volkswagen-collision-repair/', '/collision-repair-services/volkswagen-collision-repair/'],
+    ['/volvo-collision-repair/', '/collision-repair-services/volvo-collision-repair/'],
+    ['/hummer-collision-repair/', '/vehicle-brands-we-service/'],
+    ['/infiniti-collision-repair/', '/vehicle-brands-we-service/'],
+    ['/mercury-collision-repair/', '/vehicle-brands-we-service/'],
+    ['/oldsmobile-collision-repair/', '/vehicle-brands-we-service/'],
+    ['/pontiac-collision-repair/', '/vehicle-brands-we-service/'],
+    ['/saturn-collision-repair/', '/vehicle-brands-we-service/'],
+    // The addresses WordPress sites have that the new site doesn't (same set as "Add common WordPress addresses").
+    ['/feed/', '/'],
+    ['/comments/feed/', '/'],
+    ['/wp-admin/*', '/'],
+    ['/wp-login.php', '/'],
+    ['/category/*', '/'],
+    ['/author/*', '/'],
+    ['/tag/*', '/'],
+    ['/page/*', '/'],
+    ['/wp-content/*', '/'],
+    ['/xmlrpc.php', '/'],
+  ],
+};
 
 let ready: Promise<void> | null = null;
 /**
@@ -275,10 +417,35 @@ async function refreshBasePages(slug: string, rev: number) {
   await sql.begin(async (tx) => {
     const [site] = await tx<{ id: number }[]>`select id from bs_sites where slug = ${slug} for update`;
     if (!site) return;
+    // A page whose address changed keeps its edits and history: it moves to the new address, and
+    // the old address redirects there. Only when the new address is among the shop's page files.
+    for (const [from, to] of PAGE_MOVES) {
+      if (!files.some((f) => f.path === to)) continue;
+      await tx`
+        update bs_pages set path = ${to}, updated_at = now()
+        where site_id = ${site.id} and path = ${from}
+          and not exists (select 1 from bs_pages where site_id = ${site.id} and path = ${to})`;
+      await tx`
+        update bs_pages
+        set edits = replace(edits::text, ${from}, ${to})::jsonb, live_edits = replace(live_edits::text, ${from}, ${to})::jsonb
+        where site_id = ${site.id} and (edits::text like ${'%' + from + '%'} or live_edits::text like ${'%' + from + '%'})`;
+      await tx`delete from bs_redirects where site_id = ${site.id} and from_path in (${to}, ${to.replace(/\/$/, '')})`;
+      await tx`update bs_redirects set to_path = ${to} where site_id = ${site.id} and to_path in (${from}, ${from.replace(/\/$/, '')})`;
+      await tx`
+        insert into bs_redirects (site_id, from_path, to_path, note, created_by)
+        values (${site.id}, ${from}, ${to}, 'Page address changed', 'Website Studio')
+        on conflict (site_id, from_path) do update set to_path = excluded.to_path`;
+    }
     for (const { path: p, html } of files) {
       await tx`
         update bs_pages set base_html = ${html}, updated_at = now()
         where site_id = ${site.id} and path = ${p} and md5(base_html) <> md5(${html}::text)`;
+    }
+    for (const [from, to] of SHOP_REDIRECTS[slug] ?? []) {
+      await tx`
+        insert into bs_redirects (site_id, from_path, to_path, note, created_by)
+        values (${site.id}, ${from}, ${to}, 'Old site address', 'Website Studio')
+        on conflict (site_id, from_path) do nothing`;
     }
     await tx`update bs_sites set pages_rev = ${rev} where id = ${site.id}`;
   });
@@ -567,7 +734,8 @@ export function renderPage(
     .replace(/(["'(\s,])\/(img|og|video)\//g, `$1${media}/$2/`)
     .replace(/(["'(\s,])\/(js|fonts)\//g, `$1${base}/$2/`)
     .replace(/(["'])\/favicon\.webp/g, `$1${base}/favicon.webp`)
-    .replace(/runtime\.js\?v=[a-z0-9]+/, 'runtime.js?v=ws1');
+    .replace(/runtime\.js\?v=[a-z0-9]+/, `runtime.js?v=${SITE_JS_VER}`)
+    .replace(/morphdom\.min\.js(\?v=[a-z0-9]+)?/, `morphdom.min.js?v=${SITE_JS_VER}`);
 
   // 2b. A site moved to Blob can get new or rebuilt files in the app that aren't on Blob yet. If an
   //     image or video fails to load from Blob, load the app's copy instead (first thing in <head>,
@@ -681,6 +849,9 @@ a{cursor:text}`;
  */
 const SELECT_JS = `(function(){
 var APP=document.getElementById('app');var ROOT=APP.firstElementChild||APP;
+// A <main> between the header and footer is only a landmark: its children are the page's sections.
+function isTop(el){return el===ROOT||(el&&el.tagName==='MAIN'&&el.parentNode===ROOT)}
+function tops(){var o=[];Array.prototype.forEach.call(ROOT.children,function(c){if(c.tagName==='MAIN')Array.prototype.push.apply(o,c.children);else o.push(c)});return o}
 function n(s){return (s||'').replace(/\\s+/g,' ').trim()}
 var SKIP=/^(SCRIPT|STYLE|BR|NOSCRIPT|TEMPLATE|svg|SVG|PATH|path)$/;
 var LEAF=/^(P|H1|H2|H3|H4|H5|H6|A|BUTTON|IMG|SPAN|LI|LABEL|STRONG|EM|SMALL|VIDEO|INPUT|SELECT|TEXTAREA)$/;
@@ -690,11 +861,11 @@ function key(el){if(el.tagName==='IMG'){var sr=el.getAttribute('src');var l=Arra
  var t=n(el.textContent);if(!t)return null;var l2=Array.prototype.filter.call(APP.getElementsByTagName(el.tagName),function(x){return n(x.textContent)===t});return {tag:el.tagName.toLowerCase(),from:t,nth:l2.indexOf(el),count:l2.length}}
 function kind(el){var t=el.tagName;if(t==='HEADER')return 'Header';if(t==='FOOTER')return 'Footer';if(t==='NAV')return 'Menu';if(/^H[1-6]$/.test(t))return 'Heading';if(t==='P')return 'Text';if(t==='IMG')return 'Image';if(t==='VIDEO')return 'Video';
  if(t==='A'||t==='BUTTON')return /background|border/.test(el.getAttribute('style')||'')?'Button':'Link';if(t==='UL'||t==='OL')return 'List';if(t==='LI')return 'List item';if(t==='FORM')return 'Form';
- if(t==='SECTION'||el.parentNode===ROOT)return 'Section';return el.children.length?'Container':'Text'}
+ if(t==='SECTION'||isTop(el.parentNode))return 'Section';return el.children.length?'Container':'Text'}
 function label(el){if(el.tagName==='IMG')return el.getAttribute('alt')||'(no alt text)';var h=el.querySelector&&el.querySelector('h1,h2,h3,h4');if(!LEAF.test(el.tagName)&&h)return n(h.textContent);return n(el.textContent)}
-function kids(el){return Array.prototype.filter.call(el.children,function(c){return !SKIP.test(c.tagName)&&(c.offsetWidth>0||c.offsetHeight>0||c.hasAttribute('data-ws-hidden'))&&(n(c.textContent)||c.tagName==='IMG'||c.querySelector('img,video'))})}
+function kids(el){return Array.prototype.filter.call(el===ROOT?tops():el.children,function(c){return !SKIP.test(c.tagName)&&(c.offsetWidth>0||c.offsetHeight>0||c.hasAttribute('data-ws-hidden'))&&(n(c.textContent)||c.tagName==='IMG'||c.querySelector('img,video'))})}
 // Wrappers with one child collapse into that child, so the tree reads like the page.
-function down(el){var k=kids(el);while(!LEAF.test(el.tagName)&&k.length===1&&el.parentNode!==ROOT&&el!==ROOT&&!n(Array.prototype.filter.call(el.childNodes,function(x){return x.nodeType===3}).map(function(x){return x.textContent}).join(''))){el=k[0];k=kids(el)}return el}
+function down(el){var k=kids(el);while(!LEAF.test(el.tagName)&&k.length===1&&!isTop(el.parentNode)&&el!==ROOT&&!n(Array.prototype.filter.call(el.childNodes,function(x){return x.nodeType===3}).map(function(x){return x.textContent}).join(''))){el=k[0];k=kids(el)}return el}
 function tree(){var out=[];function walk(el,d,parentPath){kids(el).forEach(function(c0){var c=d===0?c0:down(c0);var k=LEAF.test(c.tagName)?[]:kids(c);
   out.push({path:pathOf(c),parent:parentPath,depth:d,kind:kind(c),label:label(c).slice(0,70),key:key(c),hidden:c.hasAttribute('data-ws-hidden'),marks:c.getAttribute('data-ws')||'',open:false,hasKids:k.length>0});
   if(d<6&&k.length)walk(c,d+1,pathOf(c))})}
@@ -750,7 +921,7 @@ document.addEventListener('click',function(e){var el=editable(e.target);var a=e.
 // A repeating item around the clicked element (list item, card, nav link): the nearest
 // ancestor that has a same-tag, same-class sibling. Lets the editor hide it or add one after it.
 function sig(c){return c.tagName+'|'+(c.getAttribute('class')||'')+'|'+(c.getAttribute('style')||'')}
-function item(el){var cur=el;for(var d=0;d<7&&cur&&cur!==APP;d++){var p=cur.parentNode;if(!p||p===APP||p===APP.firstElementChild)break;
+function item(el){var cur=el;for(var d=0;d<7&&cur&&cur!==APP;d++){var p=cur.parentNode;if(!p||p===APP||p===APP.firstElementChild||(p.tagName==='MAIN'&&p.parentNode===APP.firstElementChild))break;
  var t=n(cur.textContent);
  if(cur.tagName==='LI'&&t)return cur;
  var me=sig(cur),sib=Array.prototype.filter.call(p.children,function(c){return sig(c)===me});
@@ -761,7 +932,7 @@ document.addEventListener('click',function(e){var el=editable(e.target);if(!el||
  parent.postMessage({ws:'item',tag:it.tagName.toLowerCase(),from:t,nth:p.nth,count:p.count,leaf:n(el.textContent),label:t.slice(0,70)},'*')},true);
 // The page's sections and images, for the Sections and Search tabs.
 var SECS=[];
-function scan(){var root=APP.firstElementChild||APP;SECS=Array.prototype.filter.call(root.children,function(c){return n(c.textContent)&&c.offsetHeight>30});
+function scan(){var root=APP.firstElementChild||APP;var list=[];Array.prototype.forEach.call(root.children,function(c){if(c.tagName==='MAIN')Array.prototype.push.apply(list,c.children);else list.push(c)});SECS=Array.prototype.filter.call(list,function(c){return n(c.textContent)&&c.offsetHeight>30});
  var secs=SECS.map(function(c,i){var h=c.querySelector('h1,h2,h3,h4');var t=n(c.textContent);var p=place(sameText(c,t),c);
   return {i:i,tag:c.tagName.toLowerCase(),from:t,nth:p.nth,count:p.count,label:(c.tagName==='HEADER'?'Header':c.tagName==='FOOTER'?'Footer':h?n(h.textContent):t).slice(0,70),marks:c.getAttribute('data-ws')||'',hidden:c.hasAttribute('data-ws-hidden')}});
  var seen={},imgs=[];Array.prototype.forEach.call(APP.querySelectorAll('img'),function(im){var s=im.getAttribute('src');if(!s||seen[s])return;seen[s]=1;imgs.push({src:s,alt:im.getAttribute('alt')||''})});

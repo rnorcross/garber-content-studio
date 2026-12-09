@@ -20,7 +20,8 @@ const nextConfig = {
       { source: '/sites/:site/fonts/:path*', headers: longCache },
       { source: '/sites/:site/video/:path*', headers: longCache },
       { source: '/sites/:site/og/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400' }] },
-      { source: '/sites/:site/js/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }] },
+      // Site scripts are requested with ?v=<SITE_JS_VER> (lib/bodyshop.ts); raise that when a script changes.
+      { source: '/sites/:site/js/:path*', headers: longCache },
     ];
   },
 };

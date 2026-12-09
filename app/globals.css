@@ -407,3 +407,22 @@ body:has(.side) { padding-left: var(--side-w); }
 .ov-shop.on { color: var(--navy); }
 .ov-shop.on:hover { border-color: var(--navy); }
 @media (max-width: 1100px) { .ov-cols { grid-template-columns: 1fr; } }
+
+/* ---- Body shop site switcher (replaces the nested shop tree) ---- */
+.side-site { margin: 6px 0 8px 14px; padding: 8px; border: 1px solid #ebe7e1; border-radius: 14px; background: #fff; display: flex; flex-direction: column; gap: 8px; }
+.side-site-pick { position: relative; }
+.side-site-pick summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 8px; padding: 6px 8px; border-radius: 10px; }
+.side-site-pick summary::-webkit-details-marker { display: none; }
+.side-site-pick summary:hover { background: #f5f2ed; }
+.side-site-label { grid-column: 1; font-size: 10px; font-weight: 650; letter-spacing: 1.2px; text-transform: uppercase; color: var(--side-muted); }
+.side-site-name { grid-column: 1; font-size: 14px; font-weight: 750; color: var(--side-ink); }
+.side-site-chev { grid-column: 2; grid-row: 1 / span 2; color: var(--side-muted); transition: transform .15s; }
+.side-site-pick[open] .side-site-chev { transform: rotate(180deg); }
+.side-site-menu { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 50; background: #fff; border: 1px solid #ebe7e1; border-radius: 12px; box-shadow: 0 10px 30px rgba(30,25,20,.12); padding: 6px; display: flex; flex-direction: column; max-height: 360px; overflow-y: auto; }
+.side-site-opt { padding: 8px 10px; border-radius: 8px; font-size: 13.5px; font-weight: 600; color: var(--side-ink); }
+.side-site-opt:hover { background: #f5f2ed; color: var(--side-ink); }
+.side-site-opt.on { background: var(--side-pill); color: #fff; }
+.side-site-opt.all { margin-top: 4px; border-top: 1px solid #ebe7e1; border-radius: 0 0 8px 8px; color: var(--side-muted); font-size: 12.5px; }
+.side-site-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: #f3f0eb; border-radius: 999px; padding: 3px; }
+.side-site-tabs a { text-align: center; padding: 6px 0; border-radius: 999px; font-size: 12px; font-weight: 650; letter-spacing: .6px; text-transform: uppercase; color: var(--side-ink); }
+.side-site-tabs a.on { background: var(--side-pill); color: #fff; }

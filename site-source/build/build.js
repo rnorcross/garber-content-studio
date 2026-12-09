@@ -19,7 +19,7 @@ const routes = {
   'WP-Home': '/', 'WP-Estimate': '/request-estimate/', 'WP-About': CFG.aboutPath || '/about-garber-collision-center/',
   'WP-Services': S, 'WP-Bumper': S + 'bumper-repair/', 'WP-Dent': S + 'traditional-auto-dent-repair/',
   'WP-Fender': S + 'fender-repair/', 'WP-Painting': S + 'auto-painting/', 'WP-PDR': S + 'paintless-dent-repair/',
-  'WP-Aluminum': S + 'aluminum-repair-services/', 'WP-Glass': S + 'auto-glass-repair-2/',
+  'WP-Aluminum': S + 'aluminum-repair-services/', 'WP-Glass': S + 'auto-glass-repair/',
   'WP-Contact': '/contact-us/', 'WP-FAQ': '/frequently-asked-questions/', 'WP-Accident': '/in-a-car-accident/',
   'WP-InsClaims': '/insurance-claims/', 'WP-InsCompanies': '/insurance-companies/', 'WP-Rental': '/rental-vehicles/',
   'WP-Process': '/collision-repair-process/', 'WP-ReviewsPage': '/collision-repair-reviews/', 'WP-Brands': '/vehicle-brands-we-service/',
@@ -51,6 +51,20 @@ function findAll(node, pred, out = []) {
   if (pred(node)) out.push(node);
   for (const c of node.children || []) findAll(c, pred, out);
   return out;
+}
+
+// Everything between the header and the footer goes in a <main> landmark (no styles: the layout is unchanged).
+function wrapMain(nodes) {
+  for (const n of nodes) {
+    if (typeof n === 'string' || !n.c) continue;
+    const isImp = (x, name) => typeof x !== 'string' && x.n === 'dc-import' && x.a.name === name;
+    // The footer is a direct child, or sits alone in a spacer <div>.
+    const holdsFooter = x => isImp(x, 'WP-Footer') || (typeof x !== 'string' && x.n === 'div' && (x.c || []).filter(k => typeof k !== 'string').length === 1 && (x.c || []).some(k => isImp(k, 'WP-Footer')));
+    const h = n.c.findIndex(x => isImp(x, 'WP-Header')), f = n.c.findIndex(holdsFooter);
+    if (h >= 0 && f > h) { n.c = [...n.c.slice(0, h + 1), { n: 'main', a: {}, c: n.c.slice(h + 1, f) }, ...n.c.slice(f)]; return true; }
+    if (wrapMain(n.c)) return true;
+  }
+  return false;
 }
 
 const comps = {};
@@ -85,6 +99,7 @@ function load(name) {
   const code = script ? script.children.map(c => c.data).join('') : 'class Component extends DCLogic { renderVals() { return {}; } }';
   const style = helmet ? findAll(helmet, n => n.name === 'style').map(s => s.children.map(c => c.data).join('')).join('\n') : '';
   const tplNodes = body.map(toAst).filter(x => x !== null && !(typeof x === 'string' && !x.trim()));
+  if (!/<main[\s>]|role="main"/.test(src)) wrapMain(tplNodes); // a design with its own <main> keeps it
   tuneImages(tplNodes, name);
   comps[name] = {
     name, imports, code, style,
@@ -195,11 +210,17 @@ for (const name of pages) {
 <head>
 <meta charset="utf-8">
 <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','${CFG.gtm}');</script>
+<script>(function(w,d,l,i){w[l]=w[l]||[];var on=0,ev=['pointerdown','touchstart','keydown','scroll','wheel','mousemove'];
+function go(){if(on)return;on=1;w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+var f=d.getElementsByTagName('script')[0],j=d.createElement('script');j.async=true;
+j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);}
+/* Tags wait for the visitor's first scroll, tap, key or mouse move, or 8s after the page has loaded.
+   Visits from an ad or campaign link load them straight away. */
+if(/[?&](gclid|gbraid|wbraid|gad_source|dclid|fbclid|msclkid|utm_[a-z]+)=/.test(location.search)){go();return;}
+ev.forEach(function(t){w.addEventListener(t,go,{once:true,passive:true,capture:true});});
+function later(){setTimeout(go,8000);}
+if(d.readyState==='complete')later();else w.addEventListener('load',later);
+})(window,document,'dataLayer','${CFG.gtm}');</script>
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
@@ -323,7 +344,14 @@ for (const f of fs.readdirSync(path.join(OUT, 'img'))) {
     await page.setViewportSize({ width: 1440, height: 900 });
     const above = new Set([...a, ...b].map(x => x.i));
     const lcp = [...a].sort((x, y) => y.area - x.area)[0];
-    const inner = await page.evaluate(({ above, lcp, dims }) => {
+    // Widest each image is shown on a desktop screen (1440 and 1920 wide).
+    const shown = () => page.evaluate(() => [...document.querySelectorAll('#app img')].map(im => im.getBoundingClientRect().width));
+    const w1 = await shown();
+    await page.setViewportSize({ width: 1920, height: 1000 });
+    const w2 = await shown();
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const widths = w1.map((w, i) => Math.max(w, w2[i] || 0));
+    const inner = await page.evaluate(({ above, lcp, dims, widths }) => {
       const imgs = [...document.querySelectorAll('#app img')];
       imgs.forEach((im, i) => {
         const src = im.getAttribute('src') || '';
@@ -333,10 +361,19 @@ for (const f of fs.readdirSync(path.join(OUT, 'img'))) {
         if (i === lcp) {
           im.setAttribute('fetchpriority', 'high');
           if (d && d[0] > 900) { const id = src.match(/img\/([0-9a-f]+)/)[1]; im.setAttribute('srcset', `/img/${id}-800.webp 800w, ${src} ${d[0]}w`); im.setAttribute('sizes', '100vw'); }
-        } else im.removeAttribute('fetchpriority');
+        } else {
+          im.removeAttribute('fetchpriority');
+          // Other large photos: offer the 800px file wherever the photo is shown at 800px or less.
+          const wide = widths[i];
+          if (d && d[0] > 900 && wide > 0 && wide <= 800 && !im.hasAttribute('srcset')) {
+            const id = src.match(/img\/([0-9a-f]+)/)[1];
+            im.setAttribute('srcset', `/img/${id}-800.webp 800w, ${src} ${d[0]}w`);
+            im.setAttribute('sizes', `(min-width: 900px) ${Math.ceil(wide)}px, 100vw`);
+          }
+        }
       });
       return document.getElementById('app').innerHTML;
-    }, { above: [...above], lcp: lcp ? lcp.i : -1, dims: DIMS });
+    }, { above: [...above], lcp: lcp ? lcp.i : -1, dims: DIMS, widths });
     let htmlNow = fs.readFileSync(file, 'utf8').replace('<!--SSR-->', () => inner);
     const m = inner.match(/<img[^>]*fetchpriority="high"[^>]*>/);
     if (m) {

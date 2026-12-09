@@ -54,13 +54,13 @@ export default function PublishCard({ slug, waiting, canPublish, publishAt, publ
               {busy === 'publish' ? 'Publishing…' : 'Publish all changes'}
             </button>
           </div>
-          <div className="row" style={{ flexWrap: 'nowrap' }}>
-            <input className="input" type="datetime-local" value={at} onChange={(e) => setAt(e.target.value)} style={{ maxWidth: 230 }} />
-            <button className="btn" disabled={!!busy || !at} onClick={async () => { if (await run('sched', { action: 'schedule', at: new Date(at).toISOString() })) setMsg('Scheduled.'); }}>
+          <div className="row" style={{ flexWrap: 'wrap' }}>
+            <input className="input" type="datetime-local" value={at} onChange={(e) => setAt(e.target.value)} style={{ flex: '1 1 190px', minWidth: 0, width: 'auto', maxWidth: 260 }} aria-label="Publish date and time" />
+            <button className="btn" style={{ flex: '0 0 auto' }} disabled={!!busy || !at} onClick={async () => { if (await run('sched', { action: 'schedule', at: new Date(at).toISOString() })) setMsg('Scheduled.'); }}>
               {busy === 'sched' ? 'Scheduling…' : 'Schedule'}
             </button>
           </div>
-          <span className="hint">A scheduled publish puts live whatever is waiting at that time, including edits made after you schedule it.</span>
+          <p className="sub" style={{ fontSize: 13 }}>A scheduled publish puts live whatever is waiting at that time, including edits made after you schedule it.</p>
         </>
       ) : (
         <>

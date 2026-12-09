@@ -8,6 +8,8 @@ import { importWordPress, type ImportForm } from '@/lib/bodyshop-import';
 // page (another site) where the studio's sign-in cookie isn't sent:
 //   1. A signed-in admin asks for a token here (POST {action:'token', site}), valid 1 hour.
 //   2. The WordPress admin page POSTs {token, forms:[{id,title,csv}]} here, cross-origin.
+// Or, with export files already in hand, a signed-in admin uploads them on the Leads page
+// (POST {action:'upload', site, forms:[{title,csv}]}).
 // Only the site's own domains may send step 2 (CORS), and only with a live token.
 
 const cors = (origin: string | null, allowed: string[]): Record<string, string> =>
@@ -40,6 +42,22 @@ export async function POST(req: Request) {
     const token = randomBytes(18).toString('base64url');
     await sql`insert into bs_import_tokens (token, site_id, created_by, expires_at) values (${token}, ${site.id}, ${user.name}, now() + interval '1 hour')`;
     return Response.json({ ok: true, token });
+  }
+
+  // A signed-in admin uploading export files on the Leads page (same site, so the sign-in cookie is sent).
+  if (b.action === 'upload') {
+    const user = await getUser();
+    if (!user || user.role !== 'admin') return Response.json({ error: 'Admins only' }, { status: 403 });
+    await ensureBodyShop();
+    const site = await getSite(String(b.site || ''));
+    if (!site) return Response.json({ error: 'Choose the shop first' }, { status: 404 });
+    // The file doesn't say which Gravity Forms form it came from, so these share form id 0. Entry
+    // ids are unique across a WordPress site, so the same entry is still only ever stored once.
+    const forms: ImportForm[] = (Array.isArray(b.forms) ? b.forms : []).slice(0, 20).map((f: any) => ({ id: 0, title: String(f.title || 'WordPress form').slice(0, 120), csv: String(f.csv || '') }));
+    if (!forms.length || forms.some((f) => !f.csv || f.csv.length > 20_000_000)) return Response.json({ error: 'No CSV' }, { status: 400 });
+    if (forms.some((f) => !/"?Entry Id"?/.test(f.csv.slice(0, 20000)))) return Response.json({ error: 'That file is not a Gravity Forms entries export (no "Entry Id" column).' }, { status: 400 });
+    const result = await importWordPress(site, forms, user.name);
+    return Response.json({ ok: true, result });
   }
 
   const t = await siteForToken(String(b.token || ''));

@@ -144,7 +144,6 @@ export default async function Overview() {
           <div>
             <div className="eyebrow">{day}</div>
             <h1 className="bs-hero">Overview</h1>
-            <p className="sub">Everything in Website Studio: what’s live, what needs attention and what changed, across dealership pages and body shop sites.</p>
           </div>
           <div className="row">
             <Link className="btn primary" href="/new">New dealership page</Link>

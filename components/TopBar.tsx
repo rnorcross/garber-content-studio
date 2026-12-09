@@ -28,17 +28,26 @@ function Icon({ d }: { d: string }) {
   );
 }
 
-/** Body shop: which shop and which part of it (Pages or Settings) is open, for the nested menu. */
+// Shops are labelled by location in the sidebar so they fit; full names are on the Sites page.
+const SHORT: Record<string, string> = {
+  saginaw: 'Saginaw · State St', 'saginaw-gratiot': 'Saginaw · Gratiot', midland: 'Midland', 'bay-city': 'Bay City',
+  rochester: 'Rochester, NY', 'rf-collision': 'RF Collision', 'ft-pierce': 'Ft. Pierce', 'green-cove': 'Green Cove Springs',
+  group: 'Group site',
+};
+const shortName = (sh: { slug: string; name: string }) => SHORT[sh.slug] ?? sh.name;
+
+/** Body shop: which shop and which part of it (Pages or Settings) is open, for the site switcher. */
 export type BsNav = { site?: string; sub?: 'pages' | 'settings' };
 
 /** The app's left-hand navigation (kept under its old name so every page keeps working). */
 export default async function TopBar({ user, on, bs }: { user: SessionUser; on?: Section; bs?: BsNav }) {
   // Under Body Shop › Sites: every shop, and under the open one (or the only one) its Pages and Settings.
   let shops: { slug: string; name: string }[] = [];
-  if (on === 'bs-sites') {
-    try { shops = await sql<{ slug: string; name: string }[]>`select slug, name from bs_sites order by name`; } catch {}
+  if (on === 'bs-sites' && bs?.site) {
+    try { shops = await sql<{ slug: string; name: string }[]>`select slug, name from bs_sites`; } catch {}
+    shops.sort((x, y) => shortName(x).localeCompare(shortName(y)));
   }
-  const openShop = bs?.site ?? (shops.length === 1 ? shops[0].slug : undefined);
+  const current = bs?.site ? shops.find((sh) => sh.slug === bs.site) : undefined;
   const groups: { label: string; items: [Section, string, string][] }[] = [
     {
       label: 'Studio',
@@ -94,25 +103,28 @@ export default async function TopBar({ user, on, bs }: { user: SessionUser; on?:
                       <Icon d={I[id]} />
                       <span>{label}</span>
                     </Link>
-                    {id === 'bs-sites' && shops.length > 0 && (
-                      <div className="side-sub">
-                        {shops.map((sh) => {
-                          const open = openShop === sh.slug;
-                          return (
-                            <div key={sh.slug}>
-                              <Link href={`/body-shop/sites/${sh.slug}`} className={'side-sub-link side-shop' + (open ? ' open' : '')}>
-                                <span className="side-caret">{open ? '▾' : '▸'}</span>
-                                <span className="side-sub-text">{sh.name.replace(/^Garber Collision Center of /, '')}</span>
+                    {id === 'bs-sites' && current && (
+                      <div className="side-site">
+                        <details className="side-site-pick">
+                          <summary aria-label="Switch body shop site">
+                            <span className="side-site-label">Editing</span>
+                            <span className="side-site-name">{shortName(current)}</span>
+                            <svg className="side-site-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+                          </summary>
+                          <div className="side-site-menu" role="menu">
+                            {shops.map((sh) => (
+                              <Link key={sh.slug} role="menuitem" href={`/body-shop/sites/${sh.slug}${bs?.sub === 'settings' ? '/settings' : ''}`}
+                                className={'side-site-opt' + (sh.slug === current.slug ? ' on' : '')}>
+                                {shortName(sh)}
                               </Link>
-                              {open && (
-                                <div className="side-sub2">
-                                  <Link href={`/body-shop/sites/${sh.slug}`} className={'side-sub-link' + (bs?.site === sh.slug && bs.sub === 'pages' ? ' on' : '')}>Pages</Link>
-                                  <Link href={`/body-shop/sites/${sh.slug}/settings`} className={'side-sub-link' + (bs?.site === sh.slug && bs.sub === 'settings' ? ' on' : '')}>Settings</Link>
-                                </div>
-                              )}
-                            </div>
-                          );
-                        })}
+                            ))}
+                            <Link href="/body-shop/sites" className="side-site-opt all">All sites →</Link>
+                          </div>
+                        </details>
+                        <div className="side-site-tabs">
+                          <Link href={`/body-shop/sites/${current.slug}`} className={bs?.sub !== 'settings' ? 'on' : ''}>Pages</Link>
+                          <Link href={`/body-shop/sites/${current.slug}/settings`} className={bs?.sub === 'settings' ? 'on' : ''}>Settings</Link>
+                        </div>
                       </div>
                     )}
                   </div>
