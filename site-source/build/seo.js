@@ -5,14 +5,14 @@ const SAG = 'Garber Collision Center of Saginaw';
 // The descriptions below are written for the first shop; loc() turns them into this shop's.
 function loc(t) {
   return t.split(SAG).join(CFG.name).split('5895 State St').join(CFG.street).split('Saginaw, MI 48603').join(`${CFG.city}, ${CFG.region} ${CFG.zip}`)
-    .split('(989) 474-3816').join(CFG.phone).split('Saginaw').join(CFG.city);
+    .split('(989) 474-3816').join(CFG.phone).split('Saginaw').join(CFG.city).split(CFG.city + ', MI').join(CFG.city + ', ' + CFG.region);
 }
 function setup(cfg) {
   CFG = cfg; BASE = 'https://' + cfg.domain; NAME = cfg.name; BIZ = BASE + '/#business';
   PHONE = '+1-' + cfg.phone.replace(/\D/g, '').replace(/(\d{3})(\d{3})(\d{4})/, '$1-$2-$3');
   SOCIAL = cfg.social; MAP = cfg.mapUrl; BRANDS = cfg.brands;
-  AREA = cfg.area.map(name => ({ '@type': 'City', name, containedInPlace: { '@type': 'State', name: 'Michigan' } }))
-    .concat([{ '@type': 'AdministrativeArea', name: cfg.county }, { '@type': 'Place', name: 'Great Lakes Bay Region, Michigan' }]);
+  AREA = cfg.area.map(name => ({ '@type': 'City', name, containedInPlace: { '@type': 'State', name: cfg.state || 'Michigan' } }))
+    .concat([{ '@type': 'AdministrativeArea', name: cfg.county }, { '@type': 'Place', name: cfg.regionName || 'Great Lakes Bay Region, Michigan' }]);
   for (const b of BRANDS) {
     const n = b === 'RAM' ? 'Ram' : b;
     DESC['WP-' + b] = `${n} body shop in ${cfg.city}, ${cfg.region}. ${cfg.gmBrands.includes(b) ? 'GM certified and I-CAR Gold Class' : 'I-CAR Gold Class certified'} ${n} collision repair with OEM parts and a written lifetime warranty. Free estimates.`;
@@ -62,7 +62,7 @@ function business(img) {
     geo: { '@type': 'GeoCoordinates', latitude: CFG.geo[0], longitude: CFG.geo[1] },
     hasMap: MAP,
     sameAs: [MAP, ...SOCIAL],
-    openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '07:30', closes: CFG.closes || '17:30' }],
+    openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: CFG.opens || '07:30', closes: CFG.closes || '17:30' }],
     areaServed: AREA,
     // A shop without the certification sets "credential": null in site.json.
     ...(CFG.credential === null ? {} : { hasCredential: { '@type': 'EducationalOccupationalCredential', name: 'I-CAR Gold Class', credentialCategory: 'certification', recognizedBy: { '@type': 'Organization', name: 'I-CAR', url: 'https://www.i-car.com' } } }),

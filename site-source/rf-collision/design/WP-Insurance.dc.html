@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Insurance carriers</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Poppins:wght@300;400;700&amp;family=Roboto:wght@100;300;400;600&amp;family=Work+Sans:wght@300;400;600;800;900&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<section aria-labelledby="ins-h" style="{{secStyle}}">
+  <div style="max-width: 1175px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; align-items: center;">
+    <sc-if value="{{full}}" hint-placeholder-val="{{full}}">
+    <h2 id="ins-h" style="margin: 0; max-width: 820px; text-align: center; font-family: 'Work Sans', sans-serif; font-size: 54px; line-height: 48.6px; font-weight: 800; color: #1e2c5d;">We got you covered, no matter your insurance.</h2>
+    <p style="margin: 0; text-align: center; font-size: 16px; line-height: 36.8px; font-weight: 300; color: #000000;">{{copy}}</p>
+    </sc-if>
+    <div style="width: 100%; display: flex; align-items: center; gap: 8px;">
+      <button type="button" onClick="{{prev}}" aria-label="Previous carriers" style="flex: 0 0 auto; width: 36px; height: 44px; border: 0; background: none; cursor: pointer; color: #7a7a7a; display: inline-flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"></path></svg></button>
+      <div class="ins-grid" style="flex: 1 1 auto; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 13px;">
+        <sc-for list="{{visible}}" as="c" hint-placeholder-count="4">
+          <img src="{{c.src}}" alt="{{c.name}}" style="width: 100%; height: auto; display: block; border: 1px solid #eeeeee; border-radius: 10px; box-sizing: border-box;">
+        </sc-for>
+      </div>
+      <button type="button" onClick="{{next}}" aria-label="Next carriers" style="flex: 0 0 auto; width: 36px; height: 44px; border: 0; background: none; cursor: pointer; color: #7a7a7a; display: inline-flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"></path></svg></button>
+    </div>
+    <sc-if value="{{full}}" hint-placeholder-val="{{full}}">
+    <a href="WP-InsCompanies.dc.html" style="display: inline-block; white-space: nowrap; margin-top: 16px; padding: 12px 32px; background: #0085cf; color: #ffffff; font-family: 'Work Sans', sans-serif; font-size: 13px; line-height: 13px; text-transform: uppercase; text-align: center; text-decoration: none;">See Insurance Coverage Options</a>
+    </sc-if>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["home","brand","accident","bare"],"default":"home"},"$preview":{"width":1440,"height":560}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { i: 0 }; }
+  renderVals() {
+    const all = [
+      ['AAA', '/_blob/ac2208358ea35af06fb621414f8faaba'], ['Allstate', '/_blob/5cc5c8ed621ed02fa2f6c86ae189ecf7'],
+      ['American Family Insurance', '/_blob/6d06ec29bce1aae6c011c251dacbcefb'], ['American National', '/_blob/0f545720415349a7bad85cee9cbb9e4b'],
+      ['Esurance', '/_blob/151026180690179f92247209ce9c248e'], ['Farmers Insurance', '/_blob/a8c5b12895989bb2184981e9e2f9c19e'],
+      ['GEICO', '/_blob/cdf3c243c47a9fe675054ef4ec34ddea'], ['GMAC Insurance', '/_blob/cf3c5b3c98f9352fa23b026621659018'],
+      ['Horace Mann', '/_blob/5ee8bab9bd4d0bb26516a99ff32ba751'], ['Liberty Mutual', '/_blob/42ee43dae308102452baba45bbf0e916'],
+      ['MetLife', '/_blob/7e64f639fd5e15e258e6a94339268018'], ['Nationwide', '/_blob/56d2ab449deae4da39aa8192690cb816'],
+      ['Progressive', '/_blob/b4c3584d0ec90100f5659ae89492f5eb'], ['The General', '/_blob/a4a4b6fb1b73a030b773b48d07e3b7e1'],
+      ['The Hartford', '/_blob/451b2efa15c110ffe69339214b5d83c7']
+    ].map(([name, src]) => ({ name, src }));
+    const n = all.length, i = this.state.i;
+    const visible = [0, 1, 2, 3].map(k => all[(i + k) % n]);
+    const v = this.props.variant ?? 'home';
+    const brand = v === 'brand';
+    return {
+      visible,
+      secStyle: v === 'bare' ? 'width: 100%; padding: 0; box-sizing: border-box; font-family: Poppins, sans-serif;' : 'width: 100%; padding: 50px 75px 100px; box-sizing: border-box; font-family: Poppins, sans-serif;',
+      prev: () => this.setState({ i: (i - 1 + n) % n }),
+      next: () => this.setState({ i: (i + 1) % n }),
+      full: v !== 'bare',
+      copy: v === 'accident'
+        ? 'We work closely with all major insurance providers to ensure the best collision repair services to our carrier partners and their clients. Since no insurance carrier can dictate where you get your car serviced, you have the freedom to choose RF Collision for your vehicle’s body repair needs.'
+        : brand
+        ? 'We work closely with all major insurance providers to guarantee our carrier partners and their clients are receiving the best collision repair services possible. Since no insurance carrier can dictate where you get your car serviced, you have the freedom to choose RF Collision for all of your vehicle’s body repair needs.'
+        : 'We work closely with all major insurance providers to guarantee our carrier partners and their clients are receiving the best collision repair services possible. Since no insurance carrier can dictate where you get your car serviced, you have the freedom to choose RF Collision for all of your vehicle’s body repair needs.'
+    };
+  }
+}
+</script>
+</body>
+</html>

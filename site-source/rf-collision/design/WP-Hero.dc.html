@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Page hero</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Poppins:wght@300;400;700&amp;family=Roboto:wght@100;300;400;600&amp;family=Work+Sans:wght@300;400;600;800;900&amp;display=swap">
+<style>
+body{margin:0}
+@media (max-width: 767px){
+  .hero{min-height:0 !important;padding:36px 24px 116px !important}
+  .hero h1{font-size:44px !important;line-height:1.1 !important;margin-bottom:16px !important}
+  .hero .hero-eyebrow{font-size:28px !important;line-height:1.5 !important}
+  .hero p{font-size:24px !important;line-height:1.25 !important}
+}
+</style>
+</helmet>
+<section class="hero" style="{{boxStyle}}">
+  <img src="/_blob/a1d1a0de00000000000000000000e004" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
+  <video src="/_blob/d50ab55ca4130ee75ddb8f5d1acb95cc" autoplay muted loop playsinline aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"></video>
+  <div style="position: absolute; inset: 0; background: #072a60; opacity: 0.79;"></div>
+  <div style="position: relative; max-width: 1105px; margin: 0 auto; text-align: center; color: #ffffff; display: flex; flex-direction: column; align-items: center;">
+    <sc-if value="{{hasEyebrow}}" hint-placeholder-val="{{yes}}">
+      <span class="hero-eyebrow" style="font-family: 'Work Sans', sans-serif; font-size: clamp(30px, 3.6vw, 51px); line-height: 1.6; font-weight: 300; letter-spacing: 1.5px;">{{eyebrow}}</span>
+    </sc-if>
+    <h1 style="margin: 0 0 20px; font-family: 'Work Sans', sans-serif; font-size: clamp(42px, 6vw, 86px); line-height: 0.95; font-weight: 900; letter-spacing: 1.5px;">{{title}}</h1>
+    <p style="margin: 0; font-family: Roboto, sans-serif; font-size: clamp(24px, 2.4vw, 34px); line-height: 1.2; font-weight: 100; letter-spacing: -0.065em;">Industry-leading collision repairs backed by over a century of expertise.</p>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"title":{"editor":"text","default":"Collision Repair Services"},"eyebrow":{"editor":"text","default":""},"tall":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":367}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const tall = !!this.props.tall;
+    const eyebrow = this.props.eyebrow ?? '';
+    return {
+      yes: true,
+      title: this.props.title ?? 'Collision Repair Services',
+      eyebrow, hasEyebrow: eyebrow.length > 0,
+      boxStyle: 'position: relative; overflow: hidden; width: 100%; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; padding: ' + (tall ? '50px 6vw 100px; min-height: 650px;' : '50px 6vw 100px; min-height: 367px;')
+    };
+  }
+}
+</script>
+</body>
+</html>
