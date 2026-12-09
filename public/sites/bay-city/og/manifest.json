@@ -1,7 +1,6 @@
 {
  "home": "b3bf55fcc4edb37046dd9277ef4dce92",
  "request-estimate": "ae0f975de8e2f7eb13c211b03eda2c79",
- "about-garber-collision-center": "1165c10f6f6a53a9e2bfadd65c34dab1",
  "collision-repair-services": "741ac1087ae0fcdc8649cbcbecdd3629",
  "collision-repair-services-bumper-repair": "c7d736dfe70c9c02a72e9a3f66a84ae2",
  "collision-repair-services-traditional-auto-dent-repair": "3e3d9aec3cef71f3469d3480a803d7fa",
@@ -9,7 +8,6 @@
  "collision-repair-services-auto-painting": "4c2a152846a0d9145345852bd5035f03",
  "collision-repair-services-paintless-dent-repair": "712ce457aec82dae734c4b62d28dfb84",
  "collision-repair-services-aluminum-repair-services": "26f01ffc1bbcc624d8d5a8f9713ee722",
- "collision-repair-services-auto-glass-repair-2": "40aa68a638115ff5bc277525a6bbf277",
  "contact-us": "15ca1669e545f006ade74cddfa555e10",
  "frequently-asked-questions": "ea4e09018c02ac7e2a8c4cf2588cc986",
  "in-a-car-accident": "1b9fcd3d9917b91b08973aaddf5b7042",
@@ -43,5 +41,7 @@
  "collision-repair-services-subaru-collision-repair": "a203abae495af476566b721ce1280ab5",
  "collision-repair-services-toyota-collision-repair": "836bc376ca2cdf1c1da4451c0aa1c935",
  "collision-repair-services-volkswagen-collision-repair": "159221e0189b0cf8b986cd994d2141ea",
- "collision-repair-services-volvo-collision-repair": "4a40e79f14c70e57638e7aaa38191cb5"
+ "collision-repair-services-volvo-collision-repair": "4a40e79f14c70e57638e7aaa38191cb5",
+ "about-garber-bay-city-body-shop": "1165c10f6f6a53a9e2bfadd65c34dab1",
+ "collision-repair-services-auto-glass-repair": "40aa68a638115ff5bc277525a6bbf277"
 }
