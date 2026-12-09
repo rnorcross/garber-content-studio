@@ -24,3 +24,12 @@ the first import make content changes in the studio editor instead.
 1. Copy `midland/` to `<slug>/`, update `site.json`, and replace the content in `design/`.
 2. Build as above, copy the output into `sites/<slug>/pages` and `public/sites/<slug>/`.
 3. Make sure the shop is in `ROSTER` (lib/bodyshop.ts) and its domains are in lib/site-hosts.ts. It is imported the first time the studio runs after deploy.
+
+## Shops without the Saginaw/Midland certifications
+
+The builder's default descriptions and share images mention I-CAR Gold Class, a lifetime warranty and free
+estimates. A shop that doesn't have those sets these in its `site.json` (see `bay-city/site.json`):
+
+- `"credential": null` – leaves the I-CAR credential out of the page data and share images (`ogTag` is shown instead).
+- `descriptions` – a search description for every page, replacing the defaults.
+- `businessDescription`, `closes` (e.g. `"17:00"`), `estimateTitle` – the business summary, closing time and estimate share-image title.
