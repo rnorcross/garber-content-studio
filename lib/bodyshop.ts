@@ -228,7 +228,7 @@ create table if not exists bs_requests (
  * raise the shop's number here: the next deploy then replaces the base pages whose file changed.
  * Edits made in the studio are kept on top of the new pages (run "Check edits" for that shop afterwards).
  */
-const PAGES_REV: Record<string, number> = { midland: 3 };
+const PAGES_REV: Record<string, number> = { midland: 4 };
 
 let ready: Promise<void> | null = null;
 /**
