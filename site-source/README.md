@@ -33,3 +33,13 @@ estimates. A shop that doesn't have those sets these in its `site.json` (see `ba
 - `"credential": null` – leaves the I-CAR credential out of the page data and share images (`ogTag` is shown instead).
 - `descriptions` – a search description for every page, replacing the defaults.
 - `businessDescription`, `closes` (e.g. `"17:00"`), `estimateTitle` – the business summary, closing time and estimate share-image title.
+
+## Shops outside Michigan, or with other hours or addresses
+
+Set these in `site.json` (see `rf-collision/site.json`); the defaults are unchanged:
+
+- `state`, `regionName` – the state and region named in the page data (default Michigan / Great Lakes Bay Region).
+- `opens` – opening time (default `"07:30"`), alongside `closes`.
+- `aboutPath` – the About page address when the current site uses a different one (default `/about-garber-collision-center/`).
+
+A brand name can contain a hyphen (`Mercedes-Benz`); its page file is `WP-Mercedes-Benz.dc.html` and its key in the brand template is `'mercedes-benz'`.
