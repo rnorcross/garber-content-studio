@@ -16,7 +16,7 @@ const PLACE = CFG.city + ', ' + CFG.region;
 const brands = CFG.brands;
 const S = '/collision-repair-services/';
 const routes = {
-  'WP-Home': '/', 'WP-Estimate': '/request-estimate/', 'WP-About': '/about-garber-collision-center/',
+  'WP-Home': '/', 'WP-Estimate': '/request-estimate/', 'WP-About': CFG.aboutPath || '/about-garber-collision-center/',
   'WP-Services': S, 'WP-Bumper': S + 'bumper-repair/', 'WP-Dent': S + 'traditional-auto-dent-repair/',
   'WP-Fender': S + 'fender-repair/', 'WP-Painting': S + 'auto-painting/', 'WP-PDR': S + 'paintless-dent-repair/',
   'WP-Aluminum': S + 'aluminum-repair-services/', 'WP-Glass': S + 'auto-glass-repair-2/',

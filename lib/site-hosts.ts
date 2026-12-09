@@ -8,6 +8,12 @@ const BUILT_IN: Record<string, string> = {
   'www.garbermidlandbodyshop.com': 'midland',
   'garberbaycitybodyshop.com': 'bay-city',
   'www.garberbaycitybodyshop.com': 'bay-city',
+  'garbercollisioncenter.com': 'rochester',
+  'www.garbercollisioncenter.com': 'rochester',
+  'garbersaginawbodyshop.com': 'saginaw-gratiot',
+  'www.garbersaginawbodyshop.com': 'saginaw-gratiot',
+  'rfcollision.com': 'rf-collision',
+  'www.rfcollision.com': 'rf-collision',
   'garberautomallcollision.com': 'green-cove',
   'www.garberautomallcollision.com': 'green-cove',
 };

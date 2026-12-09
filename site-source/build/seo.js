@@ -5,7 +5,7 @@ const SAG = 'Garber Collision Center of Saginaw';
 // The descriptions below are written for the first shop; loc() turns them into this shop's.
 function loc(t) {
   return t.split(SAG).join(CFG.name).split('5895 State St').join(CFG.street).split('Saginaw, MI 48603').join(`${CFG.city}, ${CFG.region} ${CFG.zip}`)
-    .split('(989) 474-3816').join(CFG.phone).split('Saginaw').join(CFG.city);
+    .split('(989) 474-3816').join(CFG.phone).split('Saginaw').join(CFG.city).split(CFG.city + ', MI').join(CFG.city + ', ' + CFG.region);
 }
 function setup(cfg) {
   CFG = cfg; BASE = 'https://' + cfg.domain; NAME = cfg.name; BIZ = BASE + '/#business';
@@ -108,7 +108,7 @@ function seoHead({ cfg, name, route, title, heroImg, faq, routes, brandContent }
   if (name === 'WP-Article8Things') graph.push({
     '@type': 'BlogPosting', '@id': url + '#article', headline: pageName, description: desc,
     image: { '@type': 'ImageObject', url: BASE + '/img/37d051aba4916a4bac8a3d271abbe784.webp', width: 960, height: 549 },
-    datePublished: '2025-07-18T16:57:22+00:00', dateModified: '2025-07-18T16:57:22+00:00', inLanguage: 'en-US',
+    datePublished: CFG.articleDate ? CFG.articleDate + 'T12:00:00+00:00' : '2025-07-18T16:57:22+00:00', dateModified: CFG.articleDate ? CFG.articleDate + 'T12:00:00+00:00' : '2025-07-18T16:57:22+00:00', inLanguage: 'en-US',
     author: { '@id': BIZ }, publisher: { '@id': BIZ }, mainEntityOfPage: { '@id': url + '#webpage' }, isPartOf: { '@id': BASE + '/#website' }
   });
   if (crumbs.length > 1) graph.push({ '@type': 'BreadcrumbList', '@id': url + '#breadcrumb', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.url })) });

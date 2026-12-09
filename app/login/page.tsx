@@ -13,7 +13,7 @@ export default function Login() {
     const r = await fetch('/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }) });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) { setError(d.error || 'Sign-in failed'); setBusy(false); return; }
-    location.href = d.mustReset ? '/account?reset=1' : '/';
+    location.href = d.mustReset ? '/account?reset=1' : '/overview';
   }
 
   return (
