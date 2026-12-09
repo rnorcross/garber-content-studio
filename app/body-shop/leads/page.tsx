@@ -5,6 +5,7 @@ import { ensureBodyShop } from '@/lib/bodyshop';
 import { LEADS_URL, type Lead } from '@/lib/bodyshop-leads';
 import LeadFilters from './LeadFilters';
 import LeadList from './LeadList';
+import LeadImport from './LeadImport';
 
 export const dynamic = 'force-dynamic';
 
@@ -67,10 +68,15 @@ export default async function Leads({ searchParams }: { searchParams: Promise<Q>
                 {failed > 0 && <> · <span className="chip bad">{failed} failed to forward</span></>}
               </div>
             </div>
-            {wp && files.length > 0 && (
-              <div className="lead-files">
-                <div className="bs-change-by">Original WordPress exports</div>
-                {files.map((f) => <div key={f.id}><a href={`/api/body-shop/leads/export/${f.id}`}>{f.form_title ?? f.filename}</a> <span className="bs-change-by">· {f.site} · {f.rows} rows</span></div>)}
+            {wp && (files.length > 0 || user.role === 'admin') && (
+              <div>
+                {files.length > 0 && (
+                  <div className="lead-files">
+                    <div className="bs-change-by">Original WordPress exports</div>
+                    {files.map((f) => <div key={f.id}><a href={`/api/body-shop/leads/export/${f.id}`}>{f.form_title ?? f.filename}</a> <span className="bs-change-by">· {f.site} · {f.rows} rows</span></div>)}
+                  </div>
+                )}
+                {user.role === 'admin' && <LeadImport sites={sites} site={site} />}
               </div>
             )}
           </div>
