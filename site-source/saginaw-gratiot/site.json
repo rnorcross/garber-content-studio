@@ -67,5 +67,6 @@
   "descriptions": {
     "WP-ReviewsPage": "Read customer reviews of Garber Saginaw Body Shop, the I-CAR Gold Class certified collision center on Gratiot Road in Saginaw, MI.",
     "WP-About": "Garber Saginaw Body Shop is an I-CAR Gold Class certified body shop at 8800 Gratiot Rd in Saginaw, MI, backed by over a century of Garber automotive experience."
-  }
+  },
+  "aboutPath": "/about-garber-saginaw-body-shop/"
 }
