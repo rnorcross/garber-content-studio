@@ -227,7 +227,7 @@ create table if not exists bs_requests (
  * raise the shop's number here: the next deploy then replaces the base pages whose file changed.
  * Edits made in the studio are kept on top of the new pages (run "Check edits" for that shop afterwards).
  */
-const PAGES_REV: Record<string, number> = { saginaw: 4, midland: 7, 'saginaw-gratiot': 6, 'bay-city': 5, rochester: 4, 'rf-collision': 6, 'ft-pierce': 6, 'green-cove': 4 };
+const PAGES_REV: Record<string, number> = { saginaw: 4, midland: 7, 'saginaw-gratiot': 6, 'bay-city': 5, rochester: 4, 'rf-collision': 6, 'ft-pierce': 7, 'green-cove': 4 };
 
 /**
  * Built pages whose address changed, old then new. Applied to every shop the next time its
@@ -240,6 +240,8 @@ const PAGE_MOVES: [string, string][] = [
   ['/about-garber-collision-center/', '/about-garber-bay-city-body-shop/'],
   // Garber Saginaw Body Shop keeps its old site's About address (only that shop has this page file).
   ['/about-garber-collision-center/', '/about-garber-saginaw-body-shop/'],
+  // Fort Pierce's About page has its own address (aboutPath in its site.json).
+  ['/about-garber-collision-center/', '/about-garber-fort-pierce-body-shop/'],
 ];
 
 /**
@@ -249,6 +251,55 @@ const PAGE_MOVES: [string, string][] = [
 const SHOP_REDIRECTS: Record<string, [string, string][]> = {
   'bay-city': [['/book-appointment/', '/request-estimate/']],
   'saginaw-gratiot': [['/book-appointment/', '/request-estimate/']],
+  // Fort Pierce: every old WordPress address that changed or has no page on the new site.
+  'ft-pierce': [
+    ['/our-difference/', '/about-garber-fort-pierce-body-shop/'],
+    ['/our-process/', '/collision-repair-process/'],
+    ['/our-reviews/', '/collision-repair-reviews/'],
+    ['/in-an-accident/', '/in-a-car-accident/'],
+    ['/schedule-appointment/', '/request-estimate/'],
+    ['/vehicle-makes-models/', '/vehicle-brands-we-service/'],
+    ['/collision-repair/', '/collision-repair-services/'],
+    ['/collision-repair-services/aluminum-repair/', '/collision-repair-services/aluminum-repair-services/'],
+    ['/collision-repair-services/windshield-repairs/', '/collision-repair-services/auto-glass-repair/'],
+    ['/collision-repair-services/auto-paint-repair/', '/collision-repair-services/auto-painting/'],
+    ['/collision-repair-services/dent-repair/', '/collision-repair-services/traditional-auto-dent-repair/'],
+    ['/collision-repair-services/auto-dent-repair-and-removal-services/', '/collision-repair-services/traditional-auto-dent-repair/'],
+    ['/collision-repair-services/qwik-liner/', '/collision-repair-services/'],
+    ['/auto-collision-gallery/', '/collision-repair-services/'],
+    ['/2001-chevrolet-cavalier/', '/collision-repair-services/'],
+    ['/2008-honda-cr-v/', '/collision-repair-services/'],
+    ['/2006-chevrolet-tahoe/', '/collision-repair-services/'],
+    ['/2008-chevrolet-malibu/', '/collision-repair-services/'],
+    ['/acura-collision-repair/', '/collision-repair-services/acura-collision-repair/'],
+    ['/audi-collision-repair/', '/collision-repair-services/audi-collision-repair/'],
+    ['/buick-collision-repair/', '/collision-repair-services/buick-collision-repair/'],
+    ['/cadillac-collision-repair/', '/collision-repair-services/cadillac-collision-repair/'],
+    ['/chevrolet-collision-repair/', '/collision-repair-services/chevrolet-collision-repair/'],
+    ['/chrysler-collision-repair/', '/collision-repair-services/chrysler-collision-repair/'],
+    ['/dodge-collision-repair/', '/collision-repair-services/dodge-collision-repair/'],
+    ['/ford-collision-repair/', '/collision-repair-services/ford-collision-repair/'],
+    ['/gmc-collision-repair/', '/collision-repair-services/gmc-collision-repair/'],
+    ['/honda-collision-repair/', '/collision-repair-services/honda-collision-repair/'],
+    ['/hyundai-collision-repair/', '/collision-repair-services/hyundai-collision-repair/'],
+    ['/jeep-collision-repair/', '/collision-repair-services/jeep-collision-repair/'],
+    ['/kia-collision-repair/', '/collision-repair-services/kia-collision-repair/'],
+    ['/lexus-collision-repair/', '/collision-repair-services/lexus-collision-repair/'],
+    ['/lincoln-collision-repair/', '/collision-repair-services/lincoln-collision-repair/'],
+    ['/mazda-collision-repair/', '/collision-repair-services/mazda-collision-repair/'],
+    ['/nissan-collision-repair/', '/collision-repair-services/nissan-collision-repair/'],
+    ['/ram-collision-repair/', '/collision-repair-services/ram-collision-repair/'],
+    ['/subaru-collision-repair/', '/collision-repair-services/subaru-collision-repair/'],
+    ['/toyota-collision-repair/', '/collision-repair-services/toyota-collision-repair/'],
+    ['/volkswagen-collision-repair/', '/collision-repair-services/volkswagen-collision-repair/'],
+    ['/volvo-collision-repair/', '/collision-repair-services/volvo-collision-repair/'],
+    ['/hummer-collision-repair/', '/vehicle-brands-we-service/'],
+    ['/infiniti-collision-repair/', '/vehicle-brands-we-service/'],
+    ['/mercury-collision-repair/', '/vehicle-brands-we-service/'],
+    ['/oldsmobile-collision-repair/', '/vehicle-brands-we-service/'],
+    ['/pontiac-collision-repair/', '/vehicle-brands-we-service/'],
+    ['/saturn-collision-repair/', '/vehicle-brands-we-service/'],
+  ],
 };
 
 let ready: Promise<void> | null = null;
