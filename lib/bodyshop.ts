@@ -227,7 +227,7 @@ create table if not exists bs_requests (
  * raise the shop's number here: the next deploy then replaces the base pages whose file changed.
  * Edits made in the studio are kept on top of the new pages (run "Check edits" for that shop afterwards).
  */
-const PAGES_REV: Record<string, number> = { saginaw: 4, midland: 7, 'saginaw-gratiot': 6, 'bay-city': 5, rochester: 4, 'rf-collision': 6, 'ft-pierce': 7, 'green-cove': 4 };
+const PAGES_REV: Record<string, number> = { saginaw: 4, midland: 7, 'saginaw-gratiot': 6, 'bay-city': 5, rochester: 5, 'rf-collision': 6, 'ft-pierce': 7, 'green-cove': 4 };
 
 /**
  * Built pages whose address changed, old then new. Applied to every shop the next time its
