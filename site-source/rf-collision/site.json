@@ -1,0 +1,84 @@
+{
+  "slug": "rf-collision",
+  "name": "RF Collision",
+  "shortName": "RF Collision",
+  "domain": "rfcollision.com",
+  "city": "Canandaigua",
+  "region": "NY",
+  "state": "New York",
+  "regionName": "Finger Lakes Region, New York",
+  "street": "2555 Rochester Rd",
+  "zip": "14424",
+  "phone": "(585) 728-4597",
+  "geo": [
+    42.9083452,
+    -77.2961281
+  ],
+  "mapUrl": "https://www.google.com/maps/place/?q=place_id:ChIJIypoE90l0YkRWAOr45YUcJI",
+  "gtm": "GTM-PTD3HQK",
+  "social": [
+    "https://www.facebook.com/RFCollisionCenter",
+    "https://www.instagram.com/garberrandallny/",
+    "https://www.tiktok.com/@garberrandall",
+    "https://www.youtube.com/channel/UCWyekVYP8NHjlD6ot0IOaEQ",
+    "https://www.linkedin.com/company/garber-randall/"
+  ],
+  "area": [
+    "Canandaigua",
+    "Victor",
+    "Farmington",
+    "Geneva"
+  ],
+  "county": "Ontario County, New York",
+  "brands": [
+    "Acura",
+    "Audi",
+    "BMW",
+    "Buick",
+    "Cadillac",
+    "Chevrolet",
+    "Chrysler",
+    "Dodge",
+    "Ford",
+    "GMC",
+    "Honda",
+    "Hyundai",
+    "Jeep",
+    "Kia",
+    "Lexus",
+    "Lincoln",
+    "Mazda",
+    "Mercedes-Benz",
+    "Nissan",
+    "Porsche",
+    "RAM",
+    "Subaru",
+    "Tesla",
+    "Toyota",
+    "Volkswagen",
+    "Volvo"
+  ],
+  "gmBrands": [
+    "Buick",
+    "Chevrolet",
+    "GMC"
+  ],
+  "images": {
+    "logo": "a1d1a0de00000000000000000000a001",
+    "hero": "a1d1a0de00000000000000000000e004"
+  },
+  "heroVideos": [
+    "https://www.garbercareers.com/wp-content/uploads/2020/03/Ft.-Pierce-Body-Shop-Staff.mp4"
+  ],
+  "aboutPath": "/about-rf-collision/",
+  "opens": "08:00",
+  "closes": "17:00",
+  "businessDescription": "I-CAR Gold Class certified collision repair and auto body shop in Canandaigua, New York, serving the Finger Lakes Region.",
+  "descriptions": {
+    "WP-About": "RF Collision is an I-CAR Gold Class certified body shop at 2555 Rochester Rd in Canandaigua, NY, part of Garber Randall and backed by over a century of Garber automotive experience.",
+    "WP-Contact": "Contact RF Collision at 2555 Rochester Rd, Canandaigua, NY 14424. Call (585) 728-4597. Open Monday–Friday 8:00am–5:00pm.",
+    "WP-ReviewsPage": "Read customer reviews of RF Collision, one of the highest-rated body shops in the Canandaigua area.",
+    "WP-Article8Things": "Eight things to know before getting your car repaired after an accident: your right to choose a body shop, estimates, New York no-fault insurance, warranties and more."
+  },
+  "articleDate": "2026-12-08"
+}

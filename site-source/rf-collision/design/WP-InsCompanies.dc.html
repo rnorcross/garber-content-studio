@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Insurance Companies — current design</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Poppins:wght@300;400;700&amp;family=Roboto:wght@100;300;400;600&amp;family=Work+Sans:wght@300;400;600;800;900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0085cf}
+</style>
+</helmet>
+<div style="width: 100%; background: #ffffff; color: #000000; font-family: Poppins, sans-serif;">
+
+  <dc-import name="WP-Header" active="insurance" hint-size="100%,124px"></dc-import>
+  <dc-import name="WP-Hero" title="Insurance Companies" hint-size="100%,367px"></dc-import>
+  <div style="position: relative; z-index: 1; margin-top: -112px;">
+    <dc-import name="WP-InfoBar" hint-size="100%,189px"></dc-import>
+  </div>
+
+  <section style="padding: 100px 75px 0;">
+    <div style="max-width: 1175px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 20px;">
+      <h2 style="margin: 0; font-family: 'Work Sans', sans-serif; font-size: 54px; line-height: 48.6px; font-weight: 800; color: #1e2c5d; text-align: center; max-width: 1000px;">We work with every major automotive insurance provider, and many more.</h2>
+        
+        <div style="width: 100%; padding-top: 10px;"><dc-import name="WP-Insurance" variant="bare" hint-size="100%,190px"></dc-import></div>
+        <div style="width: 100%; font-size: 16px; line-height: 36.8px; font-weight: 300; display: flex; flex-direction: column; gap: 14px;">
+          <p style="margin: 0;">At RF Collision in Canandaigua, we accept and work with most major automotive insurance providers to get your vehicle repaired following a collision and back on the road in no time. You have the freedom to choose whichever body shop you want to perform your vehicle's repair work, regardless of what your insurance company says, and we’ve made it as easy as possible to get your vehicle fixed through your insurance claim by working with us.</p>
+          <p style="margin: 0;">RF Collision is proud to have a close relationship with both local and national insurance companies, so no matter who your vehicle is insured through, we can take care of repairs for you. Some of the companies we work with include:</p>
+        </div>
+        <ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px 40px; width: 100%; max-width: 760px;"><li style="display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 28px; font-weight: 300;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0085cf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"></path></svg>State Farm</li><li style="display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 28px; font-weight: 300;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0085cf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"></path></svg>Progressive</li><li style="display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 28px; font-weight: 300;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0085cf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"></path></svg>Allstate</li><li style="display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 28px; font-weight: 300;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0085cf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"></path></svg>GEICO</li><li style="display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 28px; font-weight: 300;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0085cf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"></path></svg>AAA</li><li style="display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 28px; font-weight: 300;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0085cf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"></path></svg>Nationwide</li><li style="display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 28px; font-weight: 300;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0085cf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"></path></svg>USAA</li><li style="display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 28px; font-weight: 300;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0085cf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"></path></svg>Metlife</li><li style="display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 28px; font-weight: 300;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0085cf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"></path></svg>Liberty Mutual</li><li style="display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 28px; font-weight: 300;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0085cf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <p style="margin: 0;">We’ll then go over your insurance policy with you to determine if there’s any deductible that needs to be met and if your policy has rental reimbursement coverage. If you do and need a rental vehicle while yours is in the shop, we’ll work to secure you a loaner and ensure it’s covered by your insurance. Our on-site claims adjuster will then get to work assessing your vehicle’s damage and creating an estimate to provide your insurance company.</p>
+          <p style="margin: 0;">Once we’ve gotten the estimate sorted out and sent to your insurance for approval, we’ll let you know if your insurance is paying the shop directly or if they’ll send the money to you and let you handle the bill. After that, we’ll get to work on repairing your vehicle to its original factory finish. Your vehicle will be as good as new and back on the road in no time.</p>
+          <p style="margin: 0;">RF Collision makes dealing with your insurance company and getting your vehicle repaired as easy as possible, which is why so many people choose to do business with us – even when their insurance provider suggests another body shop. No one can dictate what body shop you use to repair your vehicle, but we hope you’ll choose RF Collision. We are committed to exceeding your expectations and providing you with the best experience possible.</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;">
+          <a href="WP-Estimate.dc.html" style="width: 190px; white-space: nowrap; box-sizing: border-box; text-align: center; padding: 12px 24px; font-family: 'Work Sans', sans-serif; font-size: 13px; line-height: 13px; text-transform: uppercase; text-decoration: none; background: #0085cf; border: 1px solid #0085cf; color: #ffffff;">Request Estimate</a>
+          <a href="WP-Contact.dc.html" style="width: 190px; white-space: nowrap; box-sizing: border-box; text-align: center; padding: 12px 24px; font-family: 'Work Sans', sans-serif; font-size: 13px; line-height: 13px; text-transform: uppercase; text-decoration: none; border: 1px solid #0085cf; color: #0085cf;">Contact Us</a>
+        </div>
+        <p style="margin: 0; font-size: 13px; line-height: 16.9px; text-align: center;">or call us at <a href="tel:+15857284597" style="color: #000000; text-decoration: none;">(585) 728-4597</a></p>
+    </div>
+  </section>
+
+  <div style="padding-top: 100px;">
+    <dc-import name="WP-Reviews" hint-size="100%,1180px"></dc-import>
+  </div>
+
+  <div style="padding-top: 75px;">
+    <dc-import name="WP-Footer" hint-size="100%,880px"></dc-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3300}}'>
+class Component extends DCLogic {
+  renderVals() { return { yes: true }; }
+}
+</script>
+</body>
+</html>
