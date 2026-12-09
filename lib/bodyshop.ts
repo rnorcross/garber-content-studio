@@ -222,6 +222,8 @@ create table if not exists bs_requests (
 );
 `;
 
+/** Version on the sites' two script files (runtime.js, morphdom). They are cached for a year, so raise this whenever either file changes. */
+const SITE_JS_VER = 'ws2';
 /**
  * A shop's stored base pages are imported from sites/<slug>/pages once. After rebuilding those files,
  * raise the shop's number here: the next deploy then replaces the base pages whose file changed.
@@ -665,7 +667,8 @@ export function renderPage(
     .replace(/(["'(\s,])\/(img|og|video)\//g, `$1${media}/$2/`)
     .replace(/(["'(\s,])\/(js|fonts)\//g, `$1${base}/$2/`)
     .replace(/(["'])\/favicon\.webp/g, `$1${base}/favicon.webp`)
-    .replace(/runtime\.js\?v=[a-z0-9]+/, 'runtime.js?v=ws1');
+    .replace(/runtime\.js\?v=[a-z0-9]+/, `runtime.js?v=${SITE_JS_VER}`)
+    .replace(/morphdom\.min\.js(\?v=[a-z0-9]+)?/, `morphdom.min.js?v=${SITE_JS_VER}`);
 
   // 2b. A site moved to Blob can get new or rebuilt files in the app that aren't on Blob yet. If an
   //     image or video fails to load from Blob, load the app's copy instead (first thing in <head>,
@@ -779,6 +782,9 @@ a{cursor:text}`;
  */
 const SELECT_JS = `(function(){
 var APP=document.getElementById('app');var ROOT=APP.firstElementChild||APP;
+// A <main> between the header and footer is only a landmark: its children are the page's sections.
+function isTop(el){return el===ROOT||(el&&el.tagName==='MAIN'&&el.parentNode===ROOT)}
+function tops(){var o=[];Array.prototype.forEach.call(ROOT.children,function(c){if(c.tagName==='MAIN')Array.prototype.push.apply(o,c.children);else o.push(c)});return o}
 function n(s){return (s||'').replace(/\\s+/g,' ').trim()}
 var SKIP=/^(SCRIPT|STYLE|BR|NOSCRIPT|TEMPLATE|svg|SVG|PATH|path)$/;
 var LEAF=/^(P|H1|H2|H3|H4|H5|H6|A|BUTTON|IMG|SPAN|LI|LABEL|STRONG|EM|SMALL|VIDEO|INPUT|SELECT|TEXTAREA)$/;
@@ -788,11 +794,11 @@ function key(el){if(el.tagName==='IMG'){var sr=el.getAttribute('src');var l=Arra
  var t=n(el.textContent);if(!t)return null;var l2=Array.prototype.filter.call(APP.getElementsByTagName(el.tagName),function(x){return n(x.textContent)===t});return {tag:el.tagName.toLowerCase(),from:t,nth:l2.indexOf(el),count:l2.length}}
 function kind(el){var t=el.tagName;if(t==='HEADER')return 'Header';if(t==='FOOTER')return 'Footer';if(t==='NAV')return 'Menu';if(/^H[1-6]$/.test(t))return 'Heading';if(t==='P')return 'Text';if(t==='IMG')return 'Image';if(t==='VIDEO')return 'Video';
  if(t==='A'||t==='BUTTON')return /background|border/.test(el.getAttribute('style')||'')?'Button':'Link';if(t==='UL'||t==='OL')return 'List';if(t==='LI')return 'List item';if(t==='FORM')return 'Form';
- if(t==='SECTION'||el.parentNode===ROOT)return 'Section';return el.children.length?'Container':'Text'}
+ if(t==='SECTION'||isTop(el.parentNode))return 'Section';return el.children.length?'Container':'Text'}
 function label(el){if(el.tagName==='IMG')return el.getAttribute('alt')||'(no alt text)';var h=el.querySelector&&el.querySelector('h1,h2,h3,h4');if(!LEAF.test(el.tagName)&&h)return n(h.textContent);return n(el.textContent)}
-function kids(el){return Array.prototype.filter.call(el.children,function(c){return !SKIP.test(c.tagName)&&(c.offsetWidth>0||c.offsetHeight>0||c.hasAttribute('data-ws-hidden'))&&(n(c.textContent)||c.tagName==='IMG'||c.querySelector('img,video'))})}
+function kids(el){return Array.prototype.filter.call(el===ROOT?tops():el.children,function(c){return !SKIP.test(c.tagName)&&(c.offsetWidth>0||c.offsetHeight>0||c.hasAttribute('data-ws-hidden'))&&(n(c.textContent)||c.tagName==='IMG'||c.querySelector('img,video'))})}
 // Wrappers with one child collapse into that child, so the tree reads like the page.
-function down(el){var k=kids(el);while(!LEAF.test(el.tagName)&&k.length===1&&el.parentNode!==ROOT&&el!==ROOT&&!n(Array.prototype.filter.call(el.childNodes,function(x){return x.nodeType===3}).map(function(x){return x.textContent}).join(''))){el=k[0];k=kids(el)}return el}
+function down(el){var k=kids(el);while(!LEAF.test(el.tagName)&&k.length===1&&!isTop(el.parentNode)&&el!==ROOT&&!n(Array.prototype.filter.call(el.childNodes,function(x){return x.nodeType===3}).map(function(x){return x.textContent}).join(''))){el=k[0];k=kids(el)}return el}
 function tree(){var out=[];function walk(el,d,parentPath){kids(el).forEach(function(c0){var c=d===0?c0:down(c0);var k=LEAF.test(c.tagName)?[]:kids(c);
   out.push({path:pathOf(c),parent:parentPath,depth:d,kind:kind(c),label:label(c).slice(0,70),key:key(c),hidden:c.hasAttribute('data-ws-hidden'),marks:c.getAttribute('data-ws')||'',open:false,hasKids:k.length>0});
   if(d<6&&k.length)walk(c,d+1,pathOf(c))})}
@@ -848,7 +854,7 @@ document.addEventListener('click',function(e){var el=editable(e.target);var a=e.
 // A repeating item around the clicked element (list item, card, nav link): the nearest
 // ancestor that has a same-tag, same-class sibling. Lets the editor hide it or add one after it.
 function sig(c){return c.tagName+'|'+(c.getAttribute('class')||'')+'|'+(c.getAttribute('style')||'')}
-function item(el){var cur=el;for(var d=0;d<7&&cur&&cur!==APP;d++){var p=cur.parentNode;if(!p||p===APP||p===APP.firstElementChild)break;
+function item(el){var cur=el;for(var d=0;d<7&&cur&&cur!==APP;d++){var p=cur.parentNode;if(!p||p===APP||p===APP.firstElementChild||(p.tagName==='MAIN'&&p.parentNode===APP.firstElementChild))break;
  var t=n(cur.textContent);
  if(cur.tagName==='LI'&&t)return cur;
  var me=sig(cur),sib=Array.prototype.filter.call(p.children,function(c){return sig(c)===me});
@@ -859,7 +865,7 @@ document.addEventListener('click',function(e){var el=editable(e.target);if(!el||
  parent.postMessage({ws:'item',tag:it.tagName.toLowerCase(),from:t,nth:p.nth,count:p.count,leaf:n(el.textContent),label:t.slice(0,70)},'*')},true);
 // The page's sections and images, for the Sections and Search tabs.
 var SECS=[];
-function scan(){var root=APP.firstElementChild||APP;SECS=Array.prototype.filter.call(root.children,function(c){return n(c.textContent)&&c.offsetHeight>30});
+function scan(){var root=APP.firstElementChild||APP;var list=[];Array.prototype.forEach.call(root.children,function(c){if(c.tagName==='MAIN')Array.prototype.push.apply(list,c.children);else list.push(c)});SECS=Array.prototype.filter.call(list,function(c){return n(c.textContent)&&c.offsetHeight>30});
  var secs=SECS.map(function(c,i){var h=c.querySelector('h1,h2,h3,h4');var t=n(c.textContent);var p=place(sameText(c,t),c);
   return {i:i,tag:c.tagName.toLowerCase(),from:t,nth:p.nth,count:p.count,label:(c.tagName==='HEADER'?'Header':c.tagName==='FOOTER'?'Footer':h?n(h.textContent):t).slice(0,70),marks:c.getAttribute('data-ws')||'',hidden:c.hasAttribute('data-ws-hidden')}});
  var seen={},imgs=[];Array.prototype.forEach.call(APP.querySelectorAll('img'),function(im){var s=im.getAttribute('src');if(!s||seen[s])return;seen[s]=1;imgs.push({src:s,alt:im.getAttribute('alt')||''})});
