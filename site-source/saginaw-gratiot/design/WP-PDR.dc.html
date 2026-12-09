@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Paintless Dent Repair — current design</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Poppins:wght@300;400;700&amp;family=Roboto:wght@100;300;400;600&amp;family=Work+Sans:wght@300;400;600;800;900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0085cf}
+</style>
+</helmet>
+<div style="width: 100%; background: #ffffff; color: #000000; font-family: Poppins, sans-serif;">
+
+  <dc-import name="WP-Header" active="services" hint-size="100%,124px"></dc-import>
+  <dc-import name="WP-Hero" title="Paintless Dent Repair" hint-size="100%,367px"></dc-import>
+  <div style="position: relative; z-index: 1; margin-top: -112px;">
+    <dc-import name="WP-InfoBar" hint-size="100%,189px"></dc-import>
+  </div>
+
+  <section style="padding: 100px 75px 0;">
+    <div style="max-width: 1275px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px 60px; align-items: flex-start;">
+      <img src="/_blob/d297f9c69eb748ff3e222589c0b09bb0" alt="Technicians performing paintless dent repair" style="flex: 1 1 480px; min-width: 0; width: 100%; max-width: 618px; aspect-ratio: 618 / 558; object-fit: cover; border-radius: 10px; display: block; margin-top: 10px;">
+      <div style="flex: 1 1 440px; min-width: 0; max-width: 538px; display: flex; flex-direction: column; gap: 20px; padding-top: 40px;">
+        <h2 style="margin: 0; font-family: 'Work Sans', sans-serif; font-size: 54px; line-height: 48.6px; font-weight: 800; color: #1e2c5d;">Paintless Dent Repair Services</h2>
+        <div style="font-size: 16px; line-height: 36.8px; font-weight: 300; display: flex; flex-direction: column; gap: 14px;">
+          <p style="margin: 0;">Door dings and hail dents are frustrating because the rest of the vehicle still looks so good. When the paint hasn’t been broken, many of those dents can be removed without filler or repainting through a method called paintless dent repair, or PDR. The technicians at Garber Saginaw Body Shop can usually tell in a quick inspection whether your dent qualifies.</p>
+          <p style="margin: 0;">PDR is one of two ways to remove a dent. Traditional repair is needed when the paint or clear coat has cracked, the metal is exposed, or the panel has been stretched or creased. Paintless repair fits the smaller stuff: hail, a door opened into yours in a parking lot, a stray ball, or a light bump that left a smooth, shallow dent with the paint intact.</p>
+          <p style="margin: 0;">Because nothing is filled, sanded, or repainted, PDR takes less time and costs less than a traditional repair, and your vehicle keeps its original factory finish. When you bring your vehicle in, we check the size and depth of the dent, where it sits on the panel, and the condition of the paint before recommending it.</p>
+          <p style="margin: 0;">To make the repair, a technician reaches the back side of the panel, removing trim or a lamp if needed, and uses specialized rods to massage the metal back into shape a little at a time. Where there’s no access from behind, tabs bonded to the outside of the dent let us pull it out instead. Many paintless repairs are finished the same day.</p>
+          <p style="margin: 0;">Garber Saginaw Body Shop is an I-CAR Gold Class Certified collision center on Gratiot Road in Saginaw, serving drivers across the Great Lakes Bay Region. Paintless dent repair is covered by our written lifetime warranty, and we work with all insurance providers, including on hail claims.</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <a href="WP-Estimate.dc.html" style="width: 190px; white-space: nowrap; box-sizing: border-box; text-align: center; padding: 12px 24px; font-family: 'Work Sans', sans-serif; font-size: 13px; line-height: 13px; text-transform: uppercase; text-decoration: none; background: #0085cf; border: 1px solid #0085cf; color: #ffffff;">Request Estimate</a>
+          <a href="WP-Contact.dc.html" style="width: 190px; white-space: nowrap; box-sizing: border-box; text-align: center; padding: 12px 24px; font-family: 'Work Sans', sans-serif; font-size: 13px; line-height: 13px; text-transform: uppercase; text-decoration: none; border: 1px solid #0085cf; color: #0085cf;">Contact Us</a>
+        </div>
+        <p style="margin: 0; font-size: 13px; line-height: 16.9px;">or call us at <a href="tel:+19896237215" style="color: #000000; text-decoration: none;">(989) 623-7215</a></p>
+      </div>
+    </div>
+  </section>
+
+  <div style="padding-top: 50px;">
+    <dc-import name="WP-Reviews" hint-size="100%,1180px"></dc-import>
+  </div>
+
+  <div style="padding-top: 75px;">
+    <dc-import name="WP-Footer" hint-size="100%,880px"></dc-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5000}}'>
+class Component extends DCLogic {
+  renderVals() { return { yes: true }; }
+}
+</script>
+</body>
+</html>

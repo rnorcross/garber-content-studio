@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Insurance Companies — current design</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Poppins:wght@300;400;700&amp;family=Roboto:wght@100;300;400;600&amp;family=Work+Sans:wght@300;400;600;800;900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0085cf}
+</style>
+</helmet>
+<div style="width: 100%; background: #ffffff; color: #000000; font-family: Poppins, sans-serif;">
+
+  <dc-import name="WP-Header" active="insurance" hint-size="100%,124px"></dc-import>
+  <dc-import name="WP-Hero" title="Insurance Companies" hint-size="100%,367px"></dc-import>
+  <div style="position: relative; z-index: 1; margin-top: -112px;">
+    <dc-import name="WP-InfoBar" hint-size="100%,189px"></dc-import>
+  </div>
+
+  <section style="padding: 100px 75px 0;">
+    <div style="max-width: 1175px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 20px;">
+      <h2 style="margin: 0; font-family: 'Work Sans', sans-serif; font-size: 54px; line-height: 48.6px; font-weight: 800; color: #1e2c5d; text-align: center; max-width: 1000px;">We work with every major automotive insurance provider, and many more.</h2>
+        
+        <div style="width: 100%; padding-top: 10px;"><dc-import name="WP-Insurance" variant="bare" hint-size="100%,190px"></dc-import></div>
+        <div style="width: 100%; font-size: 16px; line-height: 36.8px; font-weight: 300; display: flex; flex-direction: column; gap: 14px;">
+          <p style="margin: 0;">Garber Saginaw Body Shop works with nearly every auto insurance provider that writes policies in Michigan. The choice of repair shop belongs to you, not your insurer, and we’ve made it simple to use your coverage here.</p>
+          <p style="margin: 0;">We have long-standing working relationships with national carriers and local agencies alike. The companies we work with include:</p>
+        </div>
+        <ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px 40px; width: 100%; max-width: 760px;"><li style="display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 28px; font-weight: 300;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0085cf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"></path></svg>State Farm</li><li style="display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 28px; font-weight: 300;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0085cf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"></path></svg>Progressive</li><li style="display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 28px; font-weight: 300;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0085cf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"></path></svg>Esurance</li><li style="display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 28px; font-weight: 300;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0085cf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"></path></svg>GEICO</li><li style="display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 28px; font-weight: 300;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0085cf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"></path></svg>USAA</li><li style="display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 28px; font-weight: 300;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0085cf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"></path></svg>Metlife</li><li style="display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 28px; font-weight: 300;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0085cf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"></path></svg>AAA</li><li style="display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 28px; font-weight: 300;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0085cf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"></path></svg>Traveler’s Insurance</li><li style="display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 28px; font-weight: 300;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0085cf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"></path></svg>Farmers Insurance</li><li style="display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 28px; font-weight: 300;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0085cf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"></path></svg>GMAC Insurance</li><li style="display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 28px; font-weight: 300;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0085cf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"></path></svg>And many more!</li></ul>
+        <div style="width: 100%; font-size: 16px; line-height: 36.8px; font-weight: 300; display: flex; flex-direction: column; gap: 14px;">
+          <p style="margin: 0;">Whoever insures your vehicle, our team at Garber Saginaw Body Shop will help you make sense of your policy. To open a claim, our on-site claims adjuster will need your insurance information, the information for any other driver involved, and where the accident happened. Bring the accident report too if you have one.</p>
+          <p style="margin: 0;">Next, we look at your policy to see what deductible applies and whether you have rental coverage. If you need transportation, we’ll set you up with a loaner when one is available or a rental through Enterprise, and we can drive you over to pick it up. Our adjusters then inspect your vehicle and send a detailed estimate to your insurance company.</p>
+          <p style="margin: 0;">After the estimate is approved, we’ll tell you how payment will work: some insurers pay the shop directly, and others send a check to you. With that settled, our technicians begin the repair, using Original Equipment Manufacturer parts whenever possible, and keep you updated until your vehicle is ready.</p>
+          <p style="margin: 0;">Plenty of our customers come to us even though their insurer pointed them somewhere else first. That’s their right, and it’s yours. Choose Garber Saginaw Body Shop on Gratiot Road and we’ll put the same effort into your claim as we do into your repair.</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;">
+          <a href="WP-Estimate.dc.html" style="width: 190px; white-space: nowrap; box-sizing: border-box; text-align: center; padding: 12px 24px; font-family: 'Work Sans', sans-serif; font-size: 13px; line-height: 13px; text-transform: uppercase; text-decoration: none; background: #0085cf; border: 1px solid #0085cf; color: #ffffff;">Request Estimate</a>
+          <a href="WP-Contact.dc.html" style="width: 190px; white-space: nowrap; box-sizing: border-box; text-align: center; padding: 12px 24px; font-family: 'Work Sans', sans-serif; font-size: 13px; line-height: 13px; text-transform: uppercase; text-decoration: none; border: 1px solid #0085cf; color: #0085cf;">Contact Us</a>
+        </div>
+        <p style="margin: 0; font-size: 13px; line-height: 16.9px; text-align: center;">or call us at <a href="tel:+19896237215" style="color: #000000; text-decoration: none;">(989) 623-7215</a></p>
+    </div>
+  </section>
+
+  <div style="padding-top: 100px;">
+    <dc-import name="WP-Reviews" hint-size="100%,1180px"></dc-import>
+  </div>
+
+  <div style="padding-top: 75px;">
+    <dc-import name="WP-Footer" hint-size="100%,880px"></dc-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3300}}'>
+class Component extends DCLogic {
+  renderVals() { return { yes: true }; }
+}
+</script>
+</body>
+</html>
