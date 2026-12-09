@@ -7,7 +7,7 @@ import { ensureBodyShop, ROSTER } from '@/lib/bodyshop';
 export const dynamic = 'force-dynamic';
 
 // Shops that don't carry the Garber name get their initials instead of the Garber logo.
-const OWN_BRAND: Record<string, string> = { 'rf-collision': 'RF', delray: 'CCD' };
+const OWN_BRAND: Record<string, string> = { 'rf-collision': 'RF' };
 
 export default async function Sites({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const user = await requireUser();

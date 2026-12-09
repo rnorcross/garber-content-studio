@@ -99,7 +99,6 @@ export const ROSTER = [
   { slug: 'bay-city', name: 'Garber Bay City Body Shop', city: 'Bay City, MI', domain: 'garberbaycitybodyshop.com' },
   { slug: 'rochester', name: 'Garber Collision Center', city: 'Rochester, NY', domain: 'garbercollisioncenter.com' },
   { slug: 'rf-collision', name: 'RF Collision', city: 'Canandaigua, NY', domain: 'rfcollision.com' },
-  { slug: 'delray', name: 'Collision Center of Delray', city: 'Delray Beach, FL', domain: 'collisioncenterdelray.com' },
   { slug: 'ft-pierce', name: 'Garber Ft. Pierce Body Shop', city: 'Fort Pierce, FL', domain: 'garberftpiercebodyshop.com' },
   { slug: 'green-cove', name: 'Garber Collision Center', city: 'Green Cove Springs, FL', domain: 'garberautomallcollision.com' },
   { slug: 'group', name: 'Garber Collision (group site)', city: 'All locations', domain: 'garbercollision.com' },
