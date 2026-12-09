@@ -52,7 +52,7 @@ export default async function Library({ searchParams }: { searchParams: Promise<
         <div className="head">
           <div>
             <div className="eyebrow">Library</div>
-            <h1 className="title">Dealership website content</h1>
+            <h1 className="title">Dealership Website Content</h1>
             <p className="sub">Every page we build for the dealer sites, with its history and what’s live.</p>
           </div>
           <Link className="btn primary" href="/new">New page</Link>

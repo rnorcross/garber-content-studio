@@ -68,7 +68,9 @@ function load(name) {
   if (name === 'WP-Reviews') {
     // Live EmbedSocial widget instead of the preview cards.
     const grid = find(xdc, n => n.attribs && /embedsocial-reviews/.test(n.attribs.class || ''));
-    grid.children = [];
+    // Placeholder cards shown until EmbedSocial's widget has loaded (removed by the loader script).
+    grid.children = parseDocument('<div data-reviews-loading role="status" aria-label="Loading reviews" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;">' + '<div style="background:#fff;border:1px solid #e3e7ee;border-radius:10px;padding:22px 20px;display:flex;flex-direction:column;align-items:center;gap:12px;"><span style="width:56px;height:56px;border-radius:999px;background:#e3e7ee;"></span><span style="height:10px;width:50%;border-radius:6px;background:#e3e7ee;"></span><span style="height:9px;width:90%;border-radius:6px;background:#eef1f5;"></span><span style="height:9px;width:80%;border-radius:6px;background:#eef1f5;"></span><span style="height:9px;width:60%;border-radius:6px;background:#eef1f5;"></span></div>'.repeat(4) + '</div>').children;
+    grid.children.forEach(c => { c.parent = grid; });
     grid.attribs.style = 'max-width: 1381px; width: 100%; margin: 0 auto; min-height: 320px;';
     // Wrap the widget in an element the page never re-renders, so the
     // reviews EmbedSocial injects survive later updates on the page.
@@ -203,8 +205,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <title>${title}</title>
 ${seoHead({ cfg: CFG, name, route: routes[name], title, heroImg: HERO, faq: FAQ, routes, brandContent: BRAND_CONTENT })}
 <link rel="icon" href="/favicon.webp" type="image/webp">
-<!--LCP-->
-${name === 'WP-ReviewsPage' ? '<link rel="preconnect" href="https://embedsocial.com" crossorigin>\n' : ''}${PRELOAD_FONTS.map(f => `<link rel="preload" href="/fonts/${f}" as="font" type="font/woff2" crossorigin>`).join('\n')}
+${name === 'WP-ReviewsPage' ? '<link rel="preconnect" href="https://embedsocial.com">\n' : ''}<!--LCP-->
+${PRELOAD_FONTS.map(f => `<link rel="preload" href="/fonts/${f}" as="font" type="font/woff2" crossorigin>`).join('\n')}
 <style>
 ${fontCss(usesInter)}
 ${styles}
@@ -245,17 +247,26 @@ DC.mount(${JSON.stringify(name)}, document.getElementById('app'));
 </script>
 ${usesReviews ? `<script>
 (function () {
+  function done() { var ph = document.querySelector('[data-reviews-loading]'); if (ph) ph.remove(); }
   function load() {
     if (document.getElementById('EmbedSocialReviewsScript')) return;
+    var el = document.querySelector('.embedsocial-reviews');
+    if (el && 'MutationObserver' in window) {
+      var mo = new MutationObserver(function () {
+        var f = el.querySelector('iframe'); if (!f) return;
+        mo.disconnect(); f.addEventListener('load', done); setTimeout(done, 4000);
+      });
+      mo.observe(el, { childList: true, subtree: true });
+    }
     var js = document.createElement('script'); js.id = 'EmbedSocialReviewsScript';
     js.src = 'https://embedsocial.com/embedscript/ri.js'; document.head.appendChild(js);
   }
   function watch() {
-    var el = document.querySelector('.embedsocial-reviews');${name === 'WP-ReviewsPage' ? `
-    // On the Reviews page the reviews are what the visitor came for: load them straight away.
-    if (el) { load(); return; }` : ''}
+    var el = document.querySelector('.embedsocial-reviews');
+    // On the reviews page the widget is the page, so fetch it straight away.
+    if (${name === 'WP-ReviewsPage'}) { load(); return; }
     if (!el || !('IntersectionObserver' in window)) { window.addEventListener('load', function () { setTimeout(load, 3000); }); return; }
-    var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); load(); } }, { rootMargin: '800px 0px' });
+    var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); load(); } }, { rootMargin: '1500px 0px' });
     io.observe(el);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
