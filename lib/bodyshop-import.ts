@@ -65,15 +65,17 @@ function rowToLead(site: BsSite, form: ImportForm, header: string[], row: string
   const ph = digits(get(/^Phone/i));
   const estimate = !/contact/i.test(form.title);
   // Vehicle fields: "Vehicle", or Year + Make + the per-make "<Make> Model" columns some forms use.
-  const vehicle = header.map((h, i) => (/vehicle|year|^make$|model/i.test(h) ? (row[i] ?? '').trim() : '')).filter(Boolean).join(' ');
-  const message = get(/message|comment|describe/i);
+  const vehicle = header.map((h, i) => (/vehicle|year|^make$|model/i.test(h) ? (row[i] ?? '').trim() : ''))
+    // Unanswered dropdowns ("Select Vehicle Year") and the "Other" choice say nothing about the vehicle.
+    .filter((v) => v && !/^(select |please select|other$)/i.test(v)).join(' ');
+  const message = get(/message|comment|describe|repairs? needed/i);
   const claim = get(/claim/i);
   const submitted = entryDate(get(/^Entry Date$/));
   const lines = [
     `From WordPress · ${form.title} · ${site.name}`,
     `Name: ${[first, last].filter(Boolean).join(' ')}`, `Phone: ${fmtPhone(ph)}`, `Email: ${get(/email/i)}`,
     vehicle && `Vehicle: ${vehicle}`, claim && `Claim #: ${claim}`,
-    ...answers.filter((a) => !/^(Name|Email|Phone|Entry Id|Entry Date|Source Url|Make$)|vehicle|year|model|message|claim/i.test(a.label)).map((a) => `${a.label}: ${a.value}`),
+    ...answers.filter((a) => !/^(Name|Email|Phone|Entry Id|Entry Date|Source Url|Make$)|vehicle|year|model|message|repairs? needed|claim/i.test(a.label)).map((a) => `${a.label}: ${a.value}`),
     message && `\n${message}`,
     `\nSubmitted: ${get(/^Entry Date$/)} (Eastern time) · Gravity Forms entry ${get(/^Entry Id$/)}`,
     get(/^Source Url$/) && `From: ${get(/^Source Url$/)}`,
