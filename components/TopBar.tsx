@@ -4,7 +4,7 @@ import { sql } from '@/lib/db';
 
 export type Section =
   | 'library' | 'dealerships' | 'new' | 'media' | 'templates' | 'team' | 'account'
-  | 'bs-overview' | 'bs-sites' | 'bs-leads';
+  | 'overview' | 'bs-sites' | 'bs-leads';
 
 // Line icons (24px grid, stroke only).
 const I: Record<string, string> = {
@@ -15,7 +15,7 @@ const I: Record<string, string> = {
   templates: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
   team: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',
   account: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
-  'bs-overview': 'M4 4h6v8H4zM14 4h6v5h-6zM14 13h6v7h-6zM4 16h6v4H4z',
+  overview: 'M4 4h6v8H4zM14 4h6v5h-6zM14 13h6v7h-6zM4 16h6v4H4z',
   'bs-sites': 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18',
   'bs-leads': 'M4 4h16v12H5.17L4 17.17zM8 9h8M8 12h5',
 };
@@ -41,9 +41,12 @@ export default async function TopBar({ user, on, bs }: { user: SessionUser; on?:
   const openShop = bs?.site ?? (shops.length === 1 ? shops[0].slug : undefined);
   const groups: { label: string; items: [Section, string, string][] }[] = [
     {
+      label: 'Studio',
+      items: [['overview', '/overview', 'Overview']],
+    },
+    {
       label: 'Body Shop Websites',
       items: [
-        ['bs-overview', '/body-shop', 'Overview'],
         ['bs-sites', '/body-shop/sites', 'Sites'],
         ['bs-leads', '/body-shop/leads', 'Leads'],
       ],
@@ -73,7 +76,7 @@ export default async function TopBar({ user, on, bs }: { user: SessionUser; on?:
       <input type="checkbox" id="side-toggle" className="side-toggle" aria-label="Show menu" />
       <div className="side-in">
         <div className="side-top">
-          <Link href="/" className="side-brand" aria-label="Website Studio home">
+          <Link href="/overview" className="side-brand" aria-label="Website Studio home">
             <img src="/garber-logo-dark.png" alt="Garber Automotive Group" className="side-logo" width="697" height="231" />
           </Link>
           <label htmlFor="side-toggle" className="side-burger" aria-hidden="true"><Icon d="M4 7h16M4 12h16M4 17h16" /></label>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Auto Glass Repair — current design</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Poppins:wght@300;400;700&amp;family=Roboto:wght@100;300;400;600&amp;family=Work+Sans:wght@300;400;600;800;900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0085cf}
+</style>
+</helmet>
+<div style="width: 100%; background: #ffffff; color: #000000; font-family: Poppins, sans-serif;">
+
+  <dc-import name="WP-Header" active="services" hint-size="100%,124px"></dc-import>
+  <dc-import name="WP-Hero" title="Auto Glass Repair" hint-size="100%,367px"></dc-import>
+  <div style="position: relative; z-index: 1; margin-top: -112px;">
+    <dc-import name="WP-InfoBar" hint-size="100%,189px"></dc-import>
+  </div>
+
+  <section style="padding: 100px 75px 0;">
+    <div style="max-width: 1275px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px 60px; align-items: flex-start;">
+      <img src="/_blob/92b1ed0eafa62b8f61907545ef57f4c1" alt="Technician repairing auto glass" style="flex: 1 1 480px; min-width: 0; width: 100%; max-width: 618px; aspect-ratio: 618 / 558; object-fit: cover; border-radius: 10px; display: block; margin-top: 10px;">
+      <div style="flex: 1 1 440px; min-width: 0; max-width: 538px; display: flex; flex-direction: column; gap: 20px; padding-top: 40px;">
+        <h2 style="margin: 0; font-family: 'Work Sans', sans-serif; font-size: 54px; line-height: 48.6px; font-weight: 800; color: #1e2c5d;">Auto Glass Repair Services</h2>
+        <div style="font-size: 16px; line-height: 36.8px; font-weight: 300; display: flex; flex-direction: column; gap: 14px;">
+          <p style="margin: 0;">Your vehicle’s windshield plays a vital role in keeping you and your passengers safe. While keeping outside debris away from passengers may seem like a given, the windshield also contributes to your vehicle’s structural integrity and supports the roof during a rollover accident to ensure it doesn’t collapse. If your vehicle’s windshield is chipped or cracked, don’t wait. Bring it into Garber Collision Center in Rochester as soon as possible and let our certified service technicians repair it for you.</p>
+          <p style="margin: 0;">Modern windshields are constructed from laminated safety glass that is designed to withstand impacts. This laminated glass is highly resistant to shattering because it’s composed of two layers of glass with a plastic resin called Polyvinyl Butyral in between them. These windshields are designed to stop the roof from collapsing during a rollover, ensure airbags deploy properly, and prevent passengers from being ejected during an accident, reducing the chances of serious injury or fatality.</p>
+          <p style="margin: 0;">Even the smallest chip or crack can compromise your windshield’s integrity and needs to be repaired as soon as possible. Not all chips and cracks require a complete windshield replacement – if the damage is under six inches, doesn’t block a camera or sensor, and is smaller than a dime, then we can repair it for you. Our certified technicians will fill the crack or chip with a specialized resin that bonds with the glass to restore its strength and prevent future damage. The resin is cured with a UV light to ensure it’s crystal clear and blends seamlessly into the rest of the glass.</p>
+          <p style="margin: 0;">If your windshield has incurred substantial damage though, our techs will have to replace the entire windshield for you. We start with removing the damaged windshield, then use advanced primers and adhesives to secure the new one into place. After the windshield is set, we’ll vacuum up any broken glass that may have been left behind by the previous windshield. We can also replace your vehicle’s rear windshield and any of the side windows as well.</p>
+          <p style="margin: 0;">As an I-CAR Gold Class Certified facility, Garber Collision Center in Rochester is proud to offer high-quality auto glass repair. With our outstanding customer service and advanced technology, we are committed to exceeding your expectations and providing the best experience possible. We work with all insurance providers, so you can rest assured your vehicle’s auto glass repair will be covered.</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <a href="WP-Estimate.dc.html" style="width: 190px; white-space: nowrap; box-sizing: border-box; text-align: center; padding: 12px 24px; font-family: 'Work Sans', sans-serif; font-size: 13px; line-height: 13px; text-transform: uppercase; text-decoration: none; background: #0085cf; border: 1px solid #0085cf; color: #ffffff;">Request Estimate</a>
+          <a href="WP-Contact.dc.html" style="width: 190px; white-space: nowrap; box-sizing: border-box; text-align: center; padding: 12px 24px; font-family: 'Work Sans', sans-serif; font-size: 13px; line-height: 13px; text-transform: uppercase; text-decoration: none; border: 1px solid #0085cf; color: #0085cf;">Contact Us</a>
+        </div>
+        <p style="margin: 0; font-size: 13px; line-height: 16.9px;">or call us at <a href="tel:+15852525822" style="color: #000000; text-decoration: none;">(585) 252-5822</a></p>
+      </div>
+    </div>
+  </section>
+
+  <div style="padding-top: 50px;">
+    <dc-import name="WP-Reviews" hint-size="100%,1180px"></dc-import>
+  </div>
+
+  <div style="padding-top: 75px;">
+    <dc-import name="WP-Footer" hint-size="100%,880px"></dc-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5000}}'>
+class Component extends DCLogic {
+  renderVals() { return { yes: true }; }
+}
+</script>
+</body>
+</html>

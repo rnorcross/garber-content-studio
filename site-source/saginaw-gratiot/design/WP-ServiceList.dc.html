@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Services accordion</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Poppins:wght@300;400;700&amp;family=Roboto:wght@100;300;400;600&amp;family=Work+Sans:wght@300;400;600;800;900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0085cf}
+</style>
+</helmet>
+<div style="width: 100%; display: flex; flex-direction: column; font-family: Poppins, sans-serif; color: #000000;">
+        <sc-for list="{{faq}}" as="f" hint-placeholder-count="9">
+          <div style="border-bottom: 1px solid #ececec;">
+            <button type="button" onClick="{{f.toggle}}" aria-expanded="{{f.expanded}}" style="width: 100%; display: flex; align-items: center; gap: 16px; padding: 30px; border: 0; background: none; cursor: pointer; text-align: left; font-family: 'Work Sans', sans-serif; font-size: 21px; font-weight: 600; color: #000000;">
+              <span aria-hidden="true" style="flex: 0 0 auto; width: 16px; font-size: 22px; line-height: 1; color: #0085cf;">{{f.icon}}</span>
+              <span>{{f.title}}</span>
+            </button>
+            <sc-if value="{{f.open}}" hint-placeholder-val="{{no}}">
+              <p style="margin: 0; padding: 0 30px 30px 62px; font-size: 16px; line-height: 30px; font-weight: 300;">{{f.body}}</p>
+            </sc-if>
+          </div>
+        </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"set":{"editor":"enum","options":["services","process","faq"],"default":"services"},"$preview":{"width":1140,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { open: -1 }; }
+  componentDidUpdate(prev) { if (prev.set !== this.props.set && this.state.open !== -1) this.setState({ open: -1 }); }
+  renderVals() {
+    const sets = {};
+    sets.process = [
+      ["Auto Dent Removal", "At Garber Saginaw Body Shop in Saginaw, Michigan, we excel in delivering top-tier auto dent removal services you can depend on. Whether your vehicle has endured significant impact resulting in stretched metal or requires repair for deep-seated dents, our traditional dent repair service offers the ideal solution. Our expert team will disassemble necessary body panels, taillights, and interior components to access and address the underlying dent and remove them for you. Employing advanced techniques, we apply Bondo to fill the dent, then precision paint it using our cutting-edge computerized paint-matching system. This ensures a flawless restoration, guaranteeing your vehicle looks as good as new. Rest assured, at Garber Saginaw Body Shop, your vehicle is treated with the utmost care and skill in the Great Lakes Bay Region."],
+      ["Bumper Repair", "Bumpers play a crucial role in protecting your vehicle’s structure by absorbing the impact during collisions and dispersing the energy away from the passengers. At Garber Saginaw Body Shop, our I-CAR Gold Class certified technicians excel in restoring your bumper to its original factory finish. Our meticulous repair process ensures precise paint blending to deliver a seamless result. Rely on us to restore your bumper to its pristine condition."],
+      ["Fender Repair", "We recognize the importance of restoring your vehicle to its pre-accident condition. Our skilled I-CAR Gold Class certified technicians have the skill to reshape and fit your fender to its original specifications. Utilizing the latest computer match technology, we prime, sand, and paint the repaired fender to ensure a flawless finish that revitalizes your vehicle’s appearance. Trust us to provide the highest quality fender repair services."],
+      ["Auto Paint Repair", "We understand how frustrating it can be to see paint chips, scratches, and dings on your vehicle. That’s why our I-CAR certified technicians are dedicated to providing the industry’s best paint repair services. We start with a meticulous cleaning of the damaged area, followed by precise prep work, priming, and painting with our advanced computerized color-matching system. To ensure a flawless and lasting finish, we complete the process with a final buff and polish. For your peace of mind, all our repairs come with a written lifetime warranty. Drive away with confidence, knowing your vehicle looks as good as new."],
+      ["Paintless Dent Repair", "Our paintless dent repair method offers a less invasive alternative to traditional dent removal by leveraging the flexibility of your vehicle’s original factory paint. Our skilled technicians manipulate the dent using techniques like kneading and suction, ensuring the paint remains undamaged. This approach results in a cost-effective, efficient repair, significantly reducing turnaround time and getting you back on the road swiftly. Trust Garber Saginaw Body Shop for expert paintless dent repair services."],
+      ["Aluminum Body Repair", "Aluminum body repair requires special handling. Aluminum is strong, reactive, and needs extra care when it comes to repairs. Garber Saginaw Body Shop are experts in aluminum repairs, providing an isolated repair space and state-of-the-art equipment to ensure the work is performed properly. Your repair also comes with a written lifetime warranty and complimentary vehicle detailing."],
+      ["Auto Glass Repair", "We recognize the critical importance of repairing damaged laminated glass on your vehicle as soon as possible. Whether dealing with a crack, chip, or shattered glass from a collision, prompt repair is essential for the safety of you and your passengers. As an I-CAR certified facility, we are equipped to restore your auto glass to its original factory specifications. Our expert technicians specialize in repairing both laminated and tempered glass, having successfully restored the glass on thousands of vehicles. Utilizing only the highest quality OEM resins and tools, we ensure proper sealing and exceptional results. Trust Garber Saginaw Body Shop to handle your vehicle with the utmost care and professionalism."],
+      ["Auto Painting", "At our collision center, we take pride in our I-CAR certification and extensive experience in auto painting. Our team of experts is equipped to handle a range of repairs, from minor dings, dents, and stone chips to restoring entire vehicle panels to factory specifications. Utilizing advanced computerized color-matching software, our technicians prepare, prime, paint, and blend to achieve a seamless and flawless finish. At Garber Saginaw Body Shop, we set the gold standard in auto painting, providing you with the highest level of service and quality."],
+      ["Windshield Repairs", "Your windshield is composed of two sheets of glass bonded by a layer of polyvinyl butyrate, which supports a significant portion of your vehicle’s weight during a rollover accident. Even minor chips and cracks can compromise its structural integrity, increasing the risk of injury in an accident. As an I-CAR certified facility, we are dedicated to ensuring the safety and security of our clients. Our experienced technicians specialize in windshield repair and replacement, offering prompt service to minimize any inconvenience. We use only high-quality materials and adhere to manufacturer specifications to maintain the structural integrity of your windshield. Whether you need a minor repair or a complete replacement, you can trust us to restore your windshield to its original condition, providing you with peace of mind on the road."]
+    ];
+    sets.faq = [
+      ["What is your average repair time?", "Most repairs take 4–5 days from start to finish. If there is ever a delay, the Garber Saginaw Body Shop team will keep you informed."],
+      ["Can my insurance company tell me what repair shop to use, or can I pick one for myself?", "No, they cannot. Michigan law says the consumer has the right to choose which facility completes their repairs. Garber Saginaw Body Shop works with all major insurance companies."],
+      ["Do your technicians use OEM or aftermarket parts?", "We use both OEM and aftermarket parts, depending on your insurance company’s direction."],
+      ["What are my options when it comes to loaner or rental cars while my car is being repaired?", "We have free loaner vehicles when available and also work with Enterprise Rental."],
+      ["What certifications and training do your technicians have?", "Our Garber Saginaw Body Shop technicians are insured, state licensed, and paint, ASE and I-CAR certified."],
+      ["Do I need rental coverage on my insurance policy to use one of your loaner or rental cars?", "Rental coverage is not necessary for a loaner vehicle, but it is needed if you choose to have a rental car."],
+      ["How do I set up an appointment or get an estimate?", "Just fill out our online Request Estimate form or call us at (989) 623-7215 to request an appointment for us to repair your vehicle. It’s that simple."],
+      ["Do you stand behind your work or offer a warranty?", "Yes. Garber Saginaw Body Shop guarantees the workmanship on all repairs for as long as you own the vehicle. All parts are subject to manufacturer warranties and/or the insurance company’s warranty on alternative parts usage."]
+    ];
+    sets.services = [
+      ["Auto Dent Removal", "At Garber Saginaw Body Shop in Saginaw, Michigan, we excel in delivering top-tier auto dent removal services you can depend on. Whether your vehicle has endured significant impact resulting in stretched metal or requires repair for deep-seated dents, our traditional dent repair service offers the ideal solution. Our expert team will disassemble necessary body panels, taillights, and interior components to access and address the underlying dent and remove them for you. Employing advanced techniques, we apply Bondo to fill the dent, then precision paint it using our cutting-edge computerized paint-matching system. This ensures a flawless restoration, guaranteeing your vehicle looks as good as new. Rest assured, at Garber Saginaw Body Shop, your vehicle is treated with the utmost care and skill in the Great Lakes Bay Region."],
+      ["Bumper Repair", "Bumpers play a crucial role in protecting your vehicle’s structure by absorbing the impact during collisions and dispersing the energy away from the passengers. At Garber Saginaw Body Shop, our I-CAR Gold Class certified technicians excel in restoring your bumper to its original factory finish. Our meticulous repair process ensures precise paint blending to deliver a seamless result. Rely on us to restore your bumper to its pristine condition."],
+      ["Fender Repair", "We recognize the importance of restoring your vehicle to its pre-accident condition. Our skilled I-CAR Gold Class certified technicians have the skill to reshape and fit your fender to its original specifications. Utilizing the latest computer match technology, we prime, sand, and paint the repaired fender to ensure a flawless finish that revitalizes your vehicle’s appearance. Trust us to provide the highest quality fender repair services."],
+      ["Auto Paint Repair", "We understand how frustrating it can be to see paint chips, scratches, and dings on your vehicle. That’s why our I-CAR certified technicians are dedicated to providing the industry’s best paint repair services. We start with a meticulous cleaning of the damaged area, followed by precise prep work, priming, and painting with our advanced computerized color-matching system. To ensure a flawless and lasting finish, we complete the process with a final buff and polish. For your peace of mind, all our repairs come with a written lifetime warranty. Drive away with confidence, knowing your vehicle looks as good as new."],
+      ["Paintless Dent Repair", "Our paintless dent repair method offers a less invasive alternative to traditional dent removal by leveraging the flexibility of your vehicle’s original factory paint. Our skilled technicians manipulate the dent using techniques like kneading and suction, ensuring the paint remains undamaged. This approach results in a cost-effective, efficient repair, significantly reducing turnaround time and getting you back on the road swiftly. Trust Garber Saginaw Body Shop for expert paintless dent repair services."],
+      ["Aluminum Body Repair", "Aluminum is strong, reactive, and needs extra care when it comes to repairs. Garber Saginaw Body Shop specializes in aluminum repairs, providing an isolated repair space and state-of-the-art equipment to ensure the work is performed properly. Your repair also comes with a written lifetime warranty and complimentary vehicle detailing."],
+      ["Auto Glass Repair", "We recognize the critical importance of repairing damaged laminated glass on your vehicle as soon as possible. Whether dealing with a crack, chip, or shattered glass from a collision, prompt repair is essential for the safety of you and your passengers. As an I-CAR certified facility, we are equipped to restore your auto glass to its original factory specifications. Our expert technicians specialize in repairing both laminated and tempered glass, having successfully restored the glass on thousands of vehicles. Utilizing only the highest quality OEM resins and tools, we ensure proper sealing and exceptional results. Trust Garber Saginaw Body Shop to handle your vehicle with the utmost care and professionalism."],
+      ["Auto Painting", "At our collision center, we take pride in our I-CAR certification and extensive experience in auto painting. Our team of experts is equipped to handle a range of repairs, from minor dings, dents, and stone chips to restoring entire vehicle panels to factory specifications. Utilizing advanced computerized color-matching software, our technicians prepare, prime, paint, and blend to achieve a seamless and flawless finish. At Garber Saginaw Body Shop, we set the gold standard in auto painting, providing you with the highest level of service and quality."],
+      ["Windshield Repairs", "Your windshield is composed of two sheets of glass bonded by a layer of polyvinyl butyrate, which supports a significant portion of your vehicle’s weight during a rollover accident. Even minor chips and cracks can compromise its structural integrity, increasing the risk of injury in an accident. As an I-CAR certified facility, we are dedicated to ensuring the safety and security of our clients. Our experienced technicians specialize in windshield repair and replacement, offering prompt service to minimize any inconvenience. We use only high-quality materials and adhere to manufacturer specifications to maintain the structural integrity of your windshield. Whether you need a minor repair or a complete replacement, you can trust us to restore your windshield to its original condition, providing you with peace of mind on the road."]
+    ];
+    const items = sets[this.props.set ?? 'services'] || sets.services;
+    const faq = items.map(([title, body], k) => {
+      const open = this.state.open === k;
+      return { title, body, open, expanded: String(open), icon: open ? '−' : '+', toggle: () => this.setState({ open: open ? -1 : k }) };
+    });
+    return { no: false, faq };
+  }
+}
+</script>
+</body>
+</html>
