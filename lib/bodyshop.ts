@@ -229,7 +229,7 @@ const SITE_JS_VER = 'ws2';
  * raise the shop's number here: the next deploy then replaces the base pages whose file changed.
  * Edits made in the studio are kept on top of the new pages (run "Check edits" for that shop afterwards).
  */
-const PAGES_REV: Record<string, number> = { saginaw: 5, midland: 9, 'saginaw-gratiot': 7, 'bay-city': 6, rochester: 6, 'rf-collision': 7, 'ft-pierce': 9, 'green-cove': 6 };
+const PAGES_REV: Record<string, number> = { saginaw: 5, midland: 9, 'saginaw-gratiot': 8, 'bay-city': 7, rochester: 7, 'rf-collision': 8, 'ft-pierce': 9, 'green-cove': 7 };
 
 /**
  * Built pages whose address changed, old then new. Applied to every shop the next time its
@@ -253,7 +253,20 @@ const PAGE_MOVES: [string, string][] = [
  * overwritten) the next time the shop's PAGES_REV is raised; they then show under Redirects.
  */
 const SHOP_REDIRECTS: Record<string, [string, string][]> = {
-  'bay-city': [['/book-appointment/', '/request-estimate/']],
+  'bay-city': [
+    ['/book-appointment/', '/request-estimate/'],
+    // The addresses WordPress sites have that the new site doesn't (same set as "Add common WordPress addresses").
+    ['/feed/', '/'],
+    ['/comments/feed/', '/'],
+    ['/wp-admin/*', '/'],
+    ['/wp-login.php', '/'],
+    ['/category/*', '/'],
+    ['/author/*', '/'],
+    ['/tag/*', '/'],
+    ['/page/*', '/'],
+    ['/wp-content/*', '/'],
+    ['/xmlrpc.php', '/'],
+  ],
   // garbermidlandbodyshop.com: every address in the old WordPress sitemap that isn't on the new site.
   midland: [
     ['/our-difference/', '/about-garber-midland-body-shop/'],
@@ -308,7 +321,20 @@ const SHOP_REDIRECTS: Record<string, [string, string][]> = {
     ['/wp-content/*', '/'],
     ['/xmlrpc.php', '/'],
   ],
-  'saginaw-gratiot': [['/book-appointment/', '/request-estimate/']],
+  'saginaw-gratiot': [
+    ['/book-appointment/', '/request-estimate/'],
+    // The addresses WordPress sites have that the new site doesn't (same set as "Add common WordPress addresses").
+    ['/feed/', '/'],
+    ['/comments/feed/', '/'],
+    ['/wp-admin/*', '/'],
+    ['/wp-login.php', '/'],
+    ['/category/*', '/'],
+    ['/author/*', '/'],
+    ['/tag/*', '/'],
+    ['/page/*', '/'],
+    ['/wp-content/*', '/'],
+    ['/xmlrpc.php', '/'],
+  ],
   // Fort Pierce: every old WordPress address that changed or has no page on the new site.
   'ft-pierce': [
     ['/our-difference/', '/about-garber-fort-pierce-body-shop/'],
@@ -357,6 +383,19 @@ const SHOP_REDIRECTS: Record<string, [string, string][]> = {
     ['/oldsmobile-collision-repair/', '/vehicle-brands-we-service/'],
     ['/pontiac-collision-repair/', '/vehicle-brands-we-service/'],
     ['/saturn-collision-repair/', '/vehicle-brands-we-service/'],
+    // The addresses WordPress sites have that the new site doesn't (same set as "Add common WordPress addresses").
+    ['/feed/', '/'],
+    ['/comments/feed/', '/'],
+    ['/wp-admin/*', '/'],
+    ['/wp-login.php', '/'],
+    ['/category/*', '/'],
+    ['/author/*', '/'],
+    ['/tag/*', '/'],
+    ['/page/*', '/'],
+    ['/wp-content/*', '/'],
+    ['/xmlrpc.php', '/'],
+  ],
+  'rf-collision': [
     // The addresses WordPress sites have that the new site doesn't (same set as "Add common WordPress addresses").
     ['/feed/', '/'],
     ['/comments/feed/', '/'],
