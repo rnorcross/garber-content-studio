@@ -155,7 +155,7 @@ a{color:#1273e6}
           <sc-if value="{{isPickMode}}" hint-placeholder-val="{{yes}}">
             <div style="display: flex; flex-direction: column; gap: 18px;">
               <fieldset style="border: 0; margin: 0; padding: 0;">
-                <legend style="font-size: 15px; font-weight: 700; padding: 0; margin-bottom: 10px;">Day <span style="font-weight: 400; color: #6a7282;">(at least 48 hours out)</span></legend>
+                <legend style="font-size: 15px; font-weight: 700; padding: 0; margin-bottom: 10px;">Day <span style="font-weight: 400; color: #6a7282;">(at least 24 hours out)</span></legend>
                 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 8px;">
                   <sc-for list="{{days}}" as="d" hint-placeholder-count="10">
                     <button type="button" onClick="{{d.pick}}" aria-pressed="{{d.pressed}}" style="{{d.style}}">
@@ -294,18 +294,21 @@ class Component extends DCLogic {
     return 'min-height: 44px; padding: 10px 14px; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; text-align: center; color: #101828; ' + (sel ? 'border: 1px solid #1273e6; background: #f0f6ff; color: #1273e6; box-shadow: 0 0 0 3px rgba(18,115,230,0.12);' : 'border: 1px solid #e5e7eb; background: #ffffff;') + (extra || '');
   }
 
-  // Booking window: the earliest drop-off is 48 hours from now. Requests made on a
-  // Friday open no earlier than the following Tuesday.
+  // Booking window: the earliest drop-off is 24 hours from now. Weekends and the
+  // holidays below are skipped when the days are listed.
   earliest() {
-    const now = new Date();
-    const min = new Date(now.getTime() + 48 * 3600 * 1000);
-    if (now.getDay() === 5) {
-      const tue = new Date(now);
-      tue.setDate(now.getDate() + 4);
-      tue.setHours(0, 0, 0, 0);
-      if (tue > min) return tue;
-    }
-    return min;
+    return new Date(Date.now() + 24 * 3600 * 1000);
+  }
+
+  // Closed on major US holidays: New Year's Day, Memorial Day, Independence Day,
+  // Labor Day, Thanksgiving and Christmas Day.
+  holiday(d) {
+    const m = d.getMonth() + 1, day = d.getDate(), w = d.getDay();
+    if ((m === 1 && day === 1) || (m === 7 && day === 4) || (m === 12 && day === 25)) return true;
+    if (m === 5 && w === 1 && day + 7 > 31) return true;
+    if (m === 9 && w === 1 && day <= 7) return true;
+    if (m === 11 && w === 4 && day >= 22 && day <= 28) return true;
+    return false;
   }
 
   slotTime(dayKey, label) {
@@ -327,6 +330,7 @@ class Component extends DCLogic {
       d.setDate(d.getDate() + 1);
       const w = d.getDay();
       if (w === 0 || w === 6) continue;
+      if (this.holiday(d)) continue;
       const key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
       if (this.slotTime(key, last) < min) continue;
       out.push({
