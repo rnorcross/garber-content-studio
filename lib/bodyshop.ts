@@ -223,13 +223,13 @@ create table if not exists bs_requests (
 `;
 
 /** Version on the sites' two script files (runtime.js, morphdom). They are cached for a year, so raise this whenever either file changes. */
-const SITE_JS_VER = 'ws2';
+const SITE_JS_VER = 'ws3';
 /**
  * A shop's stored base pages are imported from sites/<slug>/pages once. After rebuilding those files,
  * raise the shop's number here: the next deploy then replaces the base pages whose file changed.
  * Edits made in the studio are kept on top of the new pages (run "Check edits" for that shop afterwards).
  */
-const PAGES_REV: Record<string, number> = { saginaw: 6, midland: 10, 'saginaw-gratiot': 9, 'bay-city': 8, rochester: 8, 'rf-collision': 9, 'ft-pierce': 10, 'green-cove': 8 };
+const PAGES_REV: Record<string, number> = { saginaw: 7, midland: 11, 'saginaw-gratiot': 10, 'bay-city': 9, rochester: 9, 'rf-collision': 10, 'ft-pierce': 11, 'green-cove': 9 };
 
 /**
  * Built pages whose address changed, old then new. Applied to every shop the next time its

@@ -179,6 +179,17 @@
     hydrated = true;
     (new Function(src.textContent))();
   }
+  // Mobile quick navigation (the footer's .qn bar) slides up after the first scroll.
+  if (!/[?&]prerender/.test(location.search)) {
+    var qnShow = function () {
+      if ((window.scrollY || 0) > 60 && document.querySelector('.qn')) {
+        document.documentElement.classList.add('qn-on');
+        window.removeEventListener('scroll', qnShow);
+      }
+    };
+    window.addEventListener('scroll', qnShow, { passive: true });
+    qnShow();
+  }
   var defsEl = document.getElementById('dc-defs');
   if (/[?&]prerender/.test(location.search) || (defsEl && defsEl.hasAttribute('data-eager'))) hydrate();
   else ['pointerdown', 'touchstart', 'keydown', 'focusin', 'mouseover'].forEach(function (t) {
