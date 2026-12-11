@@ -77,6 +77,8 @@ a{color:#0085cf}
 
 body{margin:0}
 .hdr-mob,.hdr-mobcta,.hdr-menu{display:none}
+/* Desktop: the header stays at the top while scrolling; the dark top bar scrolls away. */
+@media (min-width: 1025px){header:has(> .hdr-main){position:sticky !important;top:-28px;box-shadow:0 6px 18px rgba(2,34,86,.08)}html{scroll-padding-top:100px}}
 .fly-scrim{position:fixed;inset:0;z-index:999;background:rgba(2,18,43,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .3s}
 .fly-panel{position:fixed;top:0;right:0;bottom:0;z-index:1000;width:min(82vw,330px);display:flex;flex-direction:column;background:#ffffff;border-radius:24px 0 0 24px;box-shadow:-12px 0 40px rgba(2,18,43,.25);transform:translateX(104%);visibility:hidden;transition:transform .34s cubic-bezier(.2,.8,.2,1),visibility 0s linear .34s;overflow-y:auto;font-family:Poppins,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
 .hdr-menu.is-open .fly-scrim{opacity:1;visibility:visible;transition:opacity .3s ease}
