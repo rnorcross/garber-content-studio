@@ -11,6 +11,18 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Poppins:wght@300;400;700&amp;family=Roboto:wght@100;300;400;600&amp;family=Work+Sans:wght@300;400;600;800;900&amp;display=swap">
 <style>
 body{margin:0}
+/* Mobile quick navigation: phones and tablets only; slides up after the first scroll. */
+.qn{display:none}
+@media (max-width: 1024px){
+  #app{padding-bottom:96px}
+  .qn{display:flex;position:fixed;z-index:900;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:440px;margin:0 auto;box-sizing:border-box;padding:6px;gap:2px;align-items:center;justify-content:space-between;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid #dde6f0;border-radius:999px;box-shadow:0 12px 32px rgba(2,34,86,.18),0 2px 6px rgba(2,34,86,.08);font-family:Poppins,sans-serif;transform:translateY(calc(100% + 40px));opacity:0;visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s ease,visibility 0s linear .35s}
+  html.qn-on .qn{transform:none;opacity:1;visibility:visible;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s ease}
+  html:has(.hdr-menu.is-open) .qn{visibility:hidden;opacity:0}
+}
+.qn-a{flex:1 1 0;min-width:0;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:999px;text-decoration:none;color:#1e2c5d;-webkit-tap-highlight-color:transparent}
+.qn-a span{font-size:10.5px;line-height:12px;font-weight:600;white-space:nowrap}
+.qn-a.is-on{background:#0085cf;color:#ffffff}
+@media (prefers-reduced-motion: reduce){.qn,html.qn-on .qn{transition:none}}
 </style>
 </helmet>
 <footer style="width: 100%; background: #ffffff; color: #000000; font-family: Poppins, sans-serif;">
@@ -55,11 +67,33 @@ body{margin:0}
   <div style="max-width: 1500px; margin: 0 auto; box-sizing: border-box; padding: 14px 32px 71px;">
     <p style="margin: 0; font-family: Poppins, sans-serif; font-size: 12px; line-height: 30px; color: #000000;">Copyright ® {{year}} Garber Saginaw Body Shop / Garber Automotive Group. Advanced Automotive Websites by Garber Digital Marketing.</p>
   </div>
+  <nav class="qn" aria-label="Quick links">
+    <a class="{{qn.homeClass}}" href="WP-Home.dc.html" aria-label="Home" aria-current="{{qn.homeCurrent}}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path></svg><span>Home</span></a>
+    <a class="{{qn.servicesClass}}" href="WP-Services.dc.html" aria-label="Services" aria-current="{{qn.servicesCurrent}}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="8" width="13" height="5" rx="2"></rect><path d="M6.5 10.5H4.5"></path><path d="M10.5 8V4.5h4V8"></path><path d="M9.5 4.5h6"></path><path d="M13.5 13l1.5 7.5h3L17 13"></path><path d="M12 13.5V16"></path><path d="M2 7.5h.01M1.5 10.5h.01M2 13.5h.01"></path></svg><span>Services</span></a>
+    <a class="{{qn.estimateClass}}" href="WP-Estimate.dc.html" aria-label="Request an estimate" aria-current="{{qn.estimateCurrent}}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"></rect><rect x="9" y="2.5" width="6" height="3.5" rx="1"></rect><path d="M9 11h6"></path><path d="M9 15h4"></path></svg><span>Estimate</span></a>
+    <a class="qn-a" href="tel:+19896237215" aria-label="Call the shop"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16.4v2.8a1.9 1.9 0 0 1-2.1 1.9 18.6 18.6 0 0 1-8.1-2.9 18.3 18.3 0 0 1-5.6-5.6A18.6 18.6 0 0 1 2.3 4.5 1.9 1.9 0 0 1 4.2 2.4H7a1.9 1.9 0 0 1 1.9 1.6c.1.9.4 1.8.7 2.6a1.9 1.9 0 0 1-.4 2L8 9.8a15 15 0 0 0 5.6 5.6l1.2-1.2a1.9 1.9 0 0 1 2-.4c.8.3 1.7.6 2.6.7a1.9 1.9 0 0 1 1.6 1.9z"></path></svg><span>Call</span></a>
+    <a class="{{qn.contactClass}}" href="WP-Contact.dc.html" aria-label="Contact us" aria-current="{{qn.contactCurrent}}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><path d="M8 9h8"></path><path d="M8 12.5h5"></path></svg><span>Contact</span></a>
+  </nav>
 </footer>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":880}}'>
 class Component extends DCLogic {
-  renderVals() { return { year: new Date().getFullYear() }; }
+  renderVals() {
+    // Quick navigation (mobile): which page is open. runtime.js shows the bar after the first scroll.
+    let path = '/';
+    if (typeof location !== 'undefined') {
+      path = location.pathname.replace(/^\/s\/[^/]+/, '') || '/';
+    }
+    const on = {
+      home: path === '/',
+      services: path.indexOf('/collision-repair-services/') === 0,
+      estimate: path.indexOf('/request-estimate/') === 0,
+      contact: path.indexOf('/contact-us/') === 0
+    };
+    const qn = {};
+    Object.keys(on).forEach((k) => { qn[k + 'Class'] = on[k] ? 'qn-a is-on' : 'qn-a'; qn[k + 'Current'] = on[k] ? 'page' : 'false'; });
+    return { year: new Date().getFullYear(), qn };
+  }
 }
 </script>
 </body>
