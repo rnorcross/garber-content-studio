@@ -229,7 +229,7 @@ const SITE_JS_VER = 'ws3';
  * raise the shop's number here: the next deploy then replaces the base pages whose file changed.
  * Edits made in the studio are kept on top of the new pages (run "Check edits" for that shop afterwards).
  */
-const PAGES_REV: Record<string, number> = { saginaw: 7, midland: 11, 'saginaw-gratiot': 10, 'bay-city': 9, rochester: 9, 'rf-collision': 10, 'ft-pierce': 11, 'green-cove': 9 };
+const PAGES_REV: Record<string, number> = { saginaw: 8, midland: 12, 'saginaw-gratiot': 11, 'bay-city': 10, rochester: 10, 'rf-collision': 11, 'ft-pierce': 12, 'green-cove': 10 };
 
 /**
  * Built pages whose address changed, old then new. Applied to every shop the next time its
