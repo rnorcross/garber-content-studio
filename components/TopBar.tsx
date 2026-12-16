@@ -5,7 +5,7 @@ import { shortName } from '@/lib/bs-names';
 
 export type Section =
   | 'library' | 'dealerships' | 'new' | 'media' | 'templates' | 'team' | 'account'
-  | 'overview' | 'bs-sites' | 'bs-leads' | 'bs-reports';
+  | 'overview' | 'bs-sites' | 'bs-leads' | 'bs-reports' | 'bs-traffic';
 
 // Line icons (24px grid, stroke only).
 const I: Record<string, string> = {
@@ -19,6 +19,7 @@ const I: Record<string, string> = {
   overview: 'M4 4h6v8H4zM14 4h6v5h-6zM14 13h6v7h-6zM4 16h6v4H4z',
   'bs-sites': 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18',
   'bs-leads': 'M4 4h16v12H5.17L4 17.17zM8 9h8M8 12h5',
+  'bs-traffic': 'M3 17l5-5 4 4 8-8M14 8h6v6',
 };
 
 function Icon({ d }: { d: string }) {
@@ -53,6 +54,7 @@ export default async function TopBar({ user, on, bs }: { user: SessionUser; on?:
       items: [
         ['bs-sites', '/body-shop/sites', 'Sites'],
         ['bs-leads', '/body-shop/leads', 'Leads'],
+        ['bs-traffic', '/body-shop/traffic', 'Traffic'],
       ],
     },
     {
