@@ -6,10 +6,12 @@ import { ensureBodyShop } from '@/lib/bodyshop';
 import { shortName } from '@/lib/bs-names';
 import { ensureTraffic, googleReady, serviceEmail, accessible } from '@/lib/google';
 import TrafficSetup from './TrafficSetup';
+import GscConnect from './GscConnect';
+import { gscConnection, oauthReady } from '@/lib/google-user';
 
 export const dynamic = 'force-dynamic';
 
-export default async function Setup() {
+export default async function Setup({ searchParams }: { searchParams: Promise<{ gsc?: string; msg?: string }> }) {
   const user = await requireAdmin();
   await ensureBodyShop();
   await ensureTraffic();
@@ -19,6 +21,8 @@ export default async function Setup() {
   const ready = googleReady();
   const found = ready ? await accessible() : { properties: [], sites: [], errors: [] as string[] };
   const email = serviceEmail();
+  const q = await searchParams;
+  const gscConn = await gscConnection();
 
   return (
     <>
@@ -47,8 +51,7 @@ export default async function Setup() {
             <div className="card card-pad stack" style={{ marginBottom: 16 }}>
               <div className="bs-card-title" style={{ marginTop: 0 }}>Step 2 · Let it read each shop’s data</div>
               <p className="sub" style={{ fontSize: 13.5 }}>
-                Add this address as a user on each shop’s GA4 property (<strong>Admin → Property access management → Viewer</strong>)
-                and on each Search Console property (<strong>Settings → Users and permissions → Add user, Restricted</strong>):
+                Add this address as a user on each shop’s GA4 property (<strong>Admin → Property access management → Viewer</strong>):
               </p>
               <code className="tr-email">{email ?? 'demo@example.test'}</code>
               <p className="sub" style={{ fontSize: 13 }}>
@@ -56,6 +59,7 @@ export default async function Setup() {
               </p>
               {found.errors.map((e) => <p key={e} className="bs-err">{e}</p>)}
             </div>
+            <GscConnect configured={oauthReady()} conn={gscConn} status={q.gsc ?? null} message={q.msg ?? null} sites={found.sites.length} />
             <TrafficSetup
               shops={shops.map((s) => ({ slug: s.slug, label: shortName(s), domain: s.domains.find((d) => !d.startsWith('www.')) ?? s.domains[0] ?? '', ga4: s.ga4_property ?? '', gsc: s.gsc_site ?? '' }))}
               properties={found.properties} sites={found.sites}

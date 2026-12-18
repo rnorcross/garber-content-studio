@@ -2,6 +2,7 @@ import { revalidatePath } from 'next/cache';
 import { sql } from '@/lib/db';
 import { route, json, fail } from '@/lib/api';
 import { ensureTraffic, clearTrafficCache } from '@/lib/google';
+import { removeGscConnection } from '@/lib/google-user';
 
 // Traffic setup: which GA4 property and Search Console site each shop reads from; and "refresh now".
 export const POST = route(async (req, user) => {
@@ -10,6 +11,12 @@ export const POST = route(async (req, user) => {
   if (b.action === 'refresh') {
     await clearTrafficCache();
     revalidatePath('/body-shop/traffic');
+    return json({ ok: true });
+  }
+  if (b.action === 'disconnect-gsc') {
+    if (user.role !== 'admin') return fail('Admins only', 403);
+    await removeGscConnection();
+    await clearTrafficCache();
     return json({ ok: true });
   }
   if (b.action === 'save') {

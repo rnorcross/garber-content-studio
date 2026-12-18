@@ -9,6 +9,7 @@
 // Google's quotas; a cached answer is reused for an hour.
 import { SignJWT, importPKCS8 } from 'jose';
 import { sql } from './db';
+import { gscUserToken } from './google-user';
 
 type Key = { client_email: string; private_key: string };
 
@@ -49,10 +50,12 @@ async function accessToken() {
   return token.value;
 }
 
-async function call(url: string, body?: unknown) {
+/** Search Console reads use the connected person's sign-in when there is one, else the service account. */
+async function call(url: string, body?: unknown, as: 'sa' | 'gsc' = 'sa') {
+  const bearer = (as === 'gsc' ? await gscUserToken() : null) ?? (await accessToken());
   const r = await fetch(url, {
     method: body ? 'POST' : 'GET',
-    headers: { authorization: `Bearer ${await accessToken()}`, ...(body ? { 'content-type': 'application/json' } : {}) },
+    headers: { authorization: `Bearer ${bearer}`, ...(body ? { 'content-type': 'application/json' } : {}) },
     body: body ? JSON.stringify(body) : undefined,
     cache: 'no-store',
   });
@@ -131,7 +134,7 @@ export async function gsc(site: string, body: { startDate: string; endDate: stri
   return cached(`gsc:${site}:${JSON.stringify(body)}`, 60, async () => {
     const j = await call(`https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site)}/searchAnalytics/query`, {
       startDate: body.startDate, endDate: body.endDate, dimensions: body.dimensions ?? [], rowLimit: body.rowLimit ?? 25000, dataState: 'final',
-    });
+    }, 'gsc');
     return (j.rows ?? []).map((r: any) => ({ keys: r.keys ?? [], clicks: r.clicks ?? 0, impressions: r.impressions ?? 0, ctr: r.ctr ?? 0, position: r.position ?? 0 }));
   });
 }
@@ -159,7 +162,7 @@ export async function accessible() {
     } while (pageToken);
   } catch (e: any) { errors.push(`Google Analytics: ${e.message}`); }
   try {
-    const j = await call('https://www.googleapis.com/webmasters/v3/sites');
+    const j = await call('https://www.googleapis.com/webmasters/v3/sites', undefined, 'gsc');
     sites = (j.siteEntry ?? []).filter((s: any) => s.permissionLevel !== 'siteUnverifiedUser').map((s: any) => ({ url: s.siteUrl, permission: s.permissionLevel }));
   } catch (e: any) { errors.push(`Search Console: ${e.message}`); }
   properties = properties.sort((a, b) => a.name.localeCompare(b.name));

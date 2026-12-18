@@ -514,3 +514,4 @@ body:has(.side) { padding-left: var(--side-w); }
 @media (max-width: 600px) { .card > .rp-table { min-width: 0; } .card > .rp-table th, .card > .rp-table td { padding: 9px 10px; white-space: normal; } }
 .tr-two > * { min-width: 0; }
 @media (max-width: 600px) { .rp-li-top { flex-wrap: wrap; } .rp-li-top span:first-child { white-space: normal; } }
+.ok-note { color: var(--ok); font-weight: 650; font-size: 13.5px; }
