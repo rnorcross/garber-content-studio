@@ -18,19 +18,20 @@ export default async function Leads({ searchParams }: { searchParams: Promise<Q>
   await ensureBodyShop();
   const q = await searchParams;
   // Older links used ?view=wordpress / ?tests=1; they still work.
-  const source = q.source === 'wordpress' || q.view === 'wordpress' ? 'wordpress' : q.source === 'tests' || q.tests === '1' ? 'tests' : 'live';
+  const source = q.source === 'wordpress' || q.view === 'wordpress' ? 'wordpress' : q.source === 'tests' || q.tests === '1' ? 'tests' : q.source === 'spam' ? 'spam' : 'live';
   const type = q.type === 'estimate' || q.type === 'contact' ? q.type : '';
   const site = (q.site ?? '').slice(0, 60);
   const from = day(q.from), to = day(q.to);
   const oldest = q.sort === 'oldest';
   const find = (q.q ?? '').trim().slice(0, 80);
   const wp = source === 'wordpress';
+  const spamView = source === 'spam';
 
   const sites = await sql<{ slug: string; name: string }[]>`select slug, name from bs_sites order by name`;
-  const rows = await sql<{ id: number; kind: string; test: boolean; status: string; response: string | null; attempts: number; created_at: string; payload: Lead; site: string; slug: string }[]>`
-    select l.id, l.kind, l.test, l.status, l.response, l.attempts, l.created_at, l.payload, s.name as site, s.slug
+  const rows = await sql<{ id: number; kind: string; test: boolean; status: string; response: string | null; attempts: number; created_at: string; payload: Lead; site: string; slug: string; spam_reason: string | null; spam_by: string | null }[]>`
+    select l.id, l.kind, l.test, l.status, l.response, l.attempts, l.created_at, l.payload, s.name as site, s.slug, l.spam_reason, l.spam_by
     from bs_leads l join bs_sites s on s.id = l.site_id
-    where l.status <> 'spam' and (l.status = 'imported') = ${wp} and (${source === 'tests'} or not l.test)
+    where ${spamView ? sql`(l.status = 'spam' or l.spam_reason is not null)` : sql`l.status <> 'spam' and l.spam_reason is null and (l.status = 'imported') = ${wp} and (${source === 'tests'} or not l.test)`}
       and (${type} = '' or l.kind = ${type})
       and (${site} = '' or s.slug = ${site})
       and (${from} = '' or l.created_at >= (${from || '2000-01-01'}::date)::timestamp at time zone 'America/Detroit')
@@ -62,7 +63,7 @@ export default async function Leads({ searchParams }: { searchParams: Promise<Q>
         <div className="card lead-card">
           <div className="lead-head">
             <div>
-              <h2 className="lead-h">{wp ? 'From WordPress' : source === 'tests' ? 'Submissions (including tests)' : 'Submissions'}</h2>
+              <h2 className="lead-h">{wp ? 'From WordPress' : spamView ? 'Spam' : source === 'tests' ? 'Submissions (including tests)' : 'Submissions'}</h2>
               <div className="sub">
                 {more ? `Newest ${LIMIT.toLocaleString()} shown` : shown.length.toLocaleString()} across {shops} {shops === 1 ? 'shop' : 'shops'}
                 {failed > 0 && <> · <span className="chip bad">{failed} failed to forward</span></>}
@@ -80,8 +81,9 @@ export default async function Leads({ searchParams }: { searchParams: Promise<Q>
               </div>
             )}
           </div>
-          {wp && <p className="bs-change-by" style={{ padding: '0 24px 10px' }}>Brought over from the old WordPress sites (Gravity Forms) with their original dates. Never forwarded.</p>}
-          <LeadList rows={JSON.parse(JSON.stringify(shown))} params={params} />
+          {wp && <p className="bs-change-by" style={{ padding: '0 24px 10px' }}>Brought over from the old WordPress sites (Gravity Forms) with their original dates. Never forwarded.{user.role === 'admin' && <> <a href="/body-shop/leads/spam-check">Find sales pitches and spam →</a></>}</p>}
+          {spamView && <p className="bs-change-by" style={{ padding: '0 24px 10px' }}>Sales pitches and junk. Left out of the inbox, Reports and Traffic. Open one and choose Not spam to put it back.{user.role === 'admin' && <> <a href="/body-shop/leads/spam-check">Check WordPress leads for spam →</a></>}</p>}
+          <LeadList rows={JSON.parse(JSON.stringify(shown))} params={params} admin={user.role === 'admin'} />
         </div>
       </main>
     </>

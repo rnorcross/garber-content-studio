@@ -515,3 +515,9 @@ body:has(.side) { padding-left: var(--side-w); }
 .tr-two > * { min-width: 0; }
 @media (max-width: 600px) { .rp-li-top { flex-wrap: wrap; } .rp-li-top span:first-child { white-space: normal; } }
 .ok-note { color: var(--ok); font-weight: 650; font-size: 13.5px; }
+
+/* Leads → Spam check */
+.sc-table td { vertical-align: top; }
+.sc-table tr { cursor: pointer; }
+.sc-table tr.sc-on td { background: color-mix(in srgb, var(--bad, #c0392b) 6%, transparent); }
+.sc-text { max-width: 520px; font-size: 13px; line-height: 1.45; white-space: normal; }

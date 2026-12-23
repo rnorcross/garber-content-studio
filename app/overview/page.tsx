@@ -60,7 +60,7 @@ export default async function Overview() {
   const [leads] = await sql<{ month: number; failed: number }[]>`
     select count(*) filter (where created_at >= date_trunc('month', now() at time zone ${TZ}) at time zone ${TZ})::int as month,
       count(*) filter (where status = 'failed')::int as failed
-    from bs_leads where not test and status not in ('spam', 'imported')`;
+    from bs_leads where not test and status not in ('spam', 'imported') and spam_reason is null`;
 
   // --- needs attention -----------------------------------------------------------------------
   const todos: Todo[] = [

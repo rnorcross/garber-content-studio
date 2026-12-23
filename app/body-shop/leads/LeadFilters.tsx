@@ -51,6 +51,7 @@ export default function LeadFilters({ params, sites }: { params: LeadParams; sit
           <option value="">Website leads</option>
           <option value="tests">Website + tests</option>
           <option value="wordpress">From WordPress</option>
+          <option value="spam">Spam</option>
         </select>
       </label>
       <div className="lf-pill"><Cal />

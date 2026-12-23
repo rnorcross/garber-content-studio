@@ -5,7 +5,7 @@ import { api } from '@/lib/client';
 import type { Lead } from '@/lib/bodyshop-leads';
 import { leadHref, type LeadParams } from './LeadFilters';
 
-type Row = { id: number; kind: string; test: boolean; status: string; response: string | null; attempts: number; created_at: string; payload: Lead; site: string; slug: string };
+type Row = { id: number; kind: string; test: boolean; status: string; response: string | null; attempts: number; created_at: string; payload: Lead; site: string; slug: string; spam_reason?: string | null; spam_by?: string | null };
 const fmt = (d: string) => new Date(d).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/Detroit' });
 
 /** What the person asked for, in a few words. */
@@ -28,18 +28,19 @@ function campaign(t: Record<string, string> = {}) {
 }
 
 function sourceChip(r: Row) {
+  if (r.spam_reason || r.status === 'spam') return <span className="chip bad">Spam</span>;
   if (r.status === 'imported') return <span className="chip">WordPress</span>;
   if (r.test) return <span className="chip warn">Test</span>;
   return <span className="chip">Website</span>;
 }
 
 function statusLine(r: Row) {
-  if (r.status === 'imported') return null;
+  if (r.status === 'imported' || r.status === 'spam' || r.spam_reason) return null;
   const [cls, label] = r.status === 'sent' ? ['ok', 'Forwarded'] : r.status === 'failed' ? ['bad', 'Not forwarded'] : ['warn', 'Sending'];
   return <span className={'lead-status ' + cls}>{label}</span>;
 }
 
-export default function LeadList({ rows, params }: { rows: Row[]; params: LeadParams }) {
+export default function LeadList({ rows, params, admin = false }: { rows: Row[]; params: LeadParams; admin?: boolean }) {
   const router = useRouter();
   const [open, setOpen] = useState<number | null>(null);
   const [busy, setBusy] = useState<number | null>(null);
@@ -85,7 +86,24 @@ export default function LeadList({ rows, params }: { rows: Row[]; params: LeadPa
                             {p.damage.photos.map((u) => <a key={u} href={u} target="_blank" rel="noreferrer"><img src={u} alt="" style={{ width: 110, height: 82, objectFit: 'cover', borderRadius: 8 }} /></a>)}
                           </div>
                         )}
-                        {r.status !== 'imported' && (
+                        {(r.spam_reason || r.status === 'spam') ? (
+                          <div className="row">
+                            <span className="bs-change-by">Spam{r.spam_reason ? `: ${r.spam_reason}` : ' (caught by the form’s bot trap)'}{r.spam_by ? ` · marked by ${r.spam_by}` : ''}</span>
+                            {admin && r.spam_reason && <button className="btn sm" disabled={busy === r.id} onClick={async () => {
+                              setBusy(r.id);
+                              try { await api('/api/body-shop/leads', { action: 'unspam', ids: [r.id] }); router.refresh(); } finally { setBusy(null); }
+                            }}>{busy === r.id ? 'Restoring…' : 'Not spam'}</button>}
+                          </div>
+                        ) : admin && (
+                          <div className="row">
+                            <button className="btn sm ghost" disabled={busy === r.id} onClick={async () => {
+                              setBusy(r.id);
+                              try { await api('/api/body-shop/leads', { action: 'spam', ids: [r.id], reason: 'Marked by hand' }); setOpen(null); router.refresh(); } finally { setBusy(null); }
+                            }}>{busy === r.id ? 'Marking…' : 'Mark as spam'}</button>
+                            <span className="bs-change-by">Leaves it out of the inbox, Reports and Traffic. It stays under Source → Spam.</span>
+                          </div>
+                        )}
+                        {r.status !== 'imported' && r.status !== 'spam' && !r.spam_reason && (
                           <div className="row">
                             <span className="bs-change-by">Forwarding: {r.response ?? 'not tried yet'} · {r.attempts} {r.attempts === 1 ? 'try' : 'tries'}</span>
                             <button className="btn sm" disabled={busy === r.id} onClick={async () => {

@@ -64,7 +64,7 @@ export default async function LeadReports({ searchParams }: { searchParams: Prom
       nullif(l.payload->'tracking'->>'utm_source', '') as src, nullif(l.payload->'tracking'->>'utm_medium', '') as med,
       (l.payload->'tracking' ? 'gclid') as gclid, (l.payload->'tracking' ? 'fbclid') as fbclid, nullif(l.payload->'tracking'->>'referrer', '') as ref
     from bs_leads l join bs_sites s on s.id = l.site_id
-    where not l.test and l.status <> 'spam' ${site ? sql`and s.slug = ${site}` : sql``}
+    where not l.test and l.status <> 'spam' and l.spam_reason is null ${site ? sql`and s.slug = ${site}` : sql``}
     order by l.created_at`;
 
   // ---- the period and the one it's compared with ------------------------------------------

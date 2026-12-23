@@ -138,7 +138,7 @@ export async function buildReport(shops: Shop[], p: Period) {
     const lr = await sql<{ slug: string; mk: string; day: string }[]>`
       select s.slug, to_char(l.created_at at time zone ${TZ}, 'YYYY-MM') as mk, to_char(l.created_at at time zone ${TZ}, 'YYYY-MM-DD') as day
       from bs_leads l join bs_sites s on s.id = l.site_id
-      where not l.test and l.status <> 'spam' and l.site_id in ${sql(ids)} and l.created_at >= ${`${months[0]}-01`}::date - interval '1 year'`;
+      where not l.test and l.status <> 'spam' and l.spam_reason is null and l.site_id in ${sql(ids)} and l.created_at >= ${`${months[0]}-01`}::date - interval '1 year'`;
     for (const l of lr) {
       const m = monthly.get(l.mk); if (m) m.leads++;
       const row = perShop.find((r) => r.slug === l.slug);
